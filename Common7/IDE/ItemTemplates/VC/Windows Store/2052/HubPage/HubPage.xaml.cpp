@@ -1,0 +1,92 @@
+﻿//
+// $safeitemname$.xaml.cpp
+// $safeitemname$ 类的实现
+//
+
+#include "pch.h"
+#include "$safeitemname$.xaml.h"
+
+using namespace $rootnamespace$;
+
+using namespace Platform;
+using namespace Platform::Collections;
+using namespace Windows::Foundation;
+using namespace Windows::Foundation::Collections;
+using namespace Windows::UI::Xaml;
+using namespace Windows::UI::Xaml::Controls;
+using namespace Windows::UI::Xaml::Controls::Primitives;
+using namespace Windows::UI::Xaml::Data;
+using namespace Windows::UI::Xaml::Input;
+using namespace Windows::UI::Xaml::Interop;
+using namespace Windows::UI::Xaml::Media;
+using namespace Windows::UI::Xaml::Navigation;
+
+//“中心页”项模板在 http://go.microsoft.com/fwlink/?LinkID=321224 上有介绍
+
+$safeitemname$::$safeitemname$()
+{
+	InitializeComponent();
+	SetValue(_defaultViewModelProperty, ref new Map<String^,Object^>(std::less<String^>()));
+	auto navigationHelper = ref new Common::NavigationHelper(this);
+	SetValue(_navigationHelperProperty, navigationHelper);
+	navigationHelper->LoadState += ref new Common::LoadStateEventHandler(this, &$safeitemname$::LoadState);
+
+}
+
+DependencyProperty^ $safeitemname$::_defaultViewModelProperty =
+	DependencyProperty::Register("DefaultViewModel",
+		TypeName(IObservableMap<String^,Object^>::typeid), TypeName($safeitemname$::typeid), nullptr);
+
+/// <summary>
+/// 用作普通视图模型。
+/// </summary>
+IObservableMap<String^, Object^>^ $safeitemname$::DefaultViewModel::get()
+{
+	return safe_cast<IObservableMap<String^, Object^>^>(GetValue(_defaultViewModelProperty));
+}
+
+DependencyProperty^ $safeitemname$::_navigationHelperProperty =
+	DependencyProperty::Register("NavigationHelper",
+	TypeName(Common::NavigationHelper::typeid), TypeName($safeitemname$::typeid), nullptr);
+
+/// <summary>
+/// 获取 <see cref="NavigationHelper"/> 的实现，该实现旨在
+/// 用作普通视图模型。
+/// </summary>
+Common::NavigationHelper^ $safeitemname$::NavigationHelper::get()
+{
+	return safe_cast<Common::NavigationHelper^>(GetValue(_navigationHelperProperty));
+}
+
+#pragma region Navigation support
+
+/// 此部分中提供的方法只是用于使
+/// NavigationHelper 可响应页面的导航方法。
+/// 
+/// 应将页面特有的逻辑放入用于
+/// <see cref="NavigationHelper::LoadState"/>
+/// 和 <see cref="NavigationHelper::SaveState"/> 的事件处理程序中。
+/// 除了在会话期间保留的页面状态之外
+/// LoadState 方法中还提供导航参数。
+
+void $safeitemname$::OnNavigatedTo(NavigationEventArgs^ e)
+{
+	this->NavigationHelper->OnNavigatedTo(e);
+}
+
+void $safeitemname$::OnNavigatedFrom(NavigationEventArgs^ e)
+{
+	this->NavigationHelper->OnNavigatedFrom(e);
+}
+
+#pragma endregion
+/// <summary>
+/// 
+/// </summary>
+void $safeitemname$::LoadState(Object^ sender, Common::LoadStateEventArgs^ e)
+{
+	(void) sender;	// 未使用的参数
+	(void) e;	// 未使用的参数
+
+	// TODO:  使用 DefaultViewModel->Insert("Groups", <value>) 设置可绑定组的集合
+}

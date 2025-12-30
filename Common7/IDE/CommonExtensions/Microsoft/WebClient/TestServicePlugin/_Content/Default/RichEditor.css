@@ -1,0 +1,18 @@
+﻿body
+{
+    font-family: Segoe UI, Tahoma, Arial, Verdana;
+    color: #000000;
+    background-color: #ffffff;
+    font-size: 75%;
+}
+
+body.invalid
+{
+    background-color: #ffffcc;
+}
+
+P
+{
+    line-height: 1.5em;
+    margin: 0;
+}

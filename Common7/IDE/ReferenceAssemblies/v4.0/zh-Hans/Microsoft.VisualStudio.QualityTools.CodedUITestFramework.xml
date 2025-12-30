@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <assembly>
+    <name>Microsoft.VisualStudio.QualityTools.CodedUITestFramework</name>
+  </assembly>
+  <members>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.CodedUITestAttribute">
+      <summary> 用于激活扩展，以便我们识别选件类，当单元测试扩展类。使用 [CodedUITest] 特性测试选件类指示它是编码的 UI 测试 </summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.CodedUITestAttribute.#ctor"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.CodedUITestAttribute.#ctor(Microsoft.VisualStudio.TestTools.UITesting.CodedUITestType)"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.CodedUITestAttribute.ExtensionId"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.CodedUITestAttribute.GetClientSide"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.CodedUITestAttribute.GetExecution"></member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.CodedUITestType">
+      <summary> 表示测试选件类的 CodedUITest 类型。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.CodedUITestType.Desktop">
+      <summary> 表示测试桌面应用程序的 CodedUITest 类型。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.CodedUITestType.WindowsStore">
+      <summary> 表示测试 Windows 应用程序存储应用程序的 CodedUITest 类型。</summary>
+    </member>
+  </members>
+</doc>

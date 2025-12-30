@@ -1,0 +1,182 @@
+﻿
+
+
+
+
+/*This file is auto generated from base css file*/
+/* General styles used by many widgets */
+.boxshadow
+{
+    box-shadow: 3px 3px 4px #e6e6e6;
+    -moz-box-shadow: 3px 3px 4px #e6e6e6;
+    -webkit-box-shadow: 3px 3px 4px #e6e6e6;
+}
+
+/* Styles associated with the watermark widget */
+.watermark
+{
+    color: #CCC;
+    font-style: italic;
+}
+
+/* Styles associated with the dropdown widget */
+.dropdown-popup
+{
+    position: fixed;
+    z-index: 1; /* required for IE */
+}
+.dropdown-input-main
+{
+    position: relative;
+}
+.dropdown-input-inputarea
+{
+    position: relative;
+    margin-right: 19px;
+}
+.dropdown-input-text
+{
+    background-color:transparent;
+    border: 0px;
+    left: 0px;
+    outline: 0px;
+    overflow: hidden;
+    padding: 0px;
+    position: absolute;
+    top: 0px;
+    margin: 0;
+}
+.dropdown-input-name 
+{
+    position: absolute;
+    width: 100%;
+}
+.dropdown-input-autocomplete
+{
+    color: #CCC;
+    width: 100%;
+}
+.dropdown-input-blank
+{
+    height: 15px;
+    background-color: #ffffff;
+
+    opacity: 0;
+    filter: alpha(opacity=0);
+    position: relative;
+}
+.dropdown-input-search
+{
+    background-repeat: no-repeat;
+    background-position: center;
+    bottom: 0px;
+    position: absolute;
+    right: 0px;
+    top: 0px;
+    width: 16px;
+}
+.dropdown-input-list-container
+{
+    background-color: #ffffff;
+    border: 1px solid #cccccc;
+
+    border-top: 0px;
+    display: none;
+    margin-left: 10px;
+    overflow: hidden;
+    position: absolute;
+    z-index: 100;
+}
+.dropdown-input-list-container .status-text
+{
+    color: #808080;
+    display: none;
+    font-size: 12px;
+    font-style: italic;
+    padding: 2px;
+    text-align: center;
+}
+.dropdown-input-list
+{
+    margin: 0px; 
+    list-style-type: none;
+    overflow: hidden;
+    padding: 1px;
+    position: relative;
+}
+.dropdown-input-list.overflow
+{
+    overflow-y: auto;
+}
+.dropdown-input-listitem
+{
+    border: 1px solid #fcfcfc;
+
+    cursor: pointer;
+    padding-left: 3px;
+    position: relative;
+}
+.dropdown-input-listitem-value
+{
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+.dropdown-input-listitem-delete
+{
+    /* TODO: Load the icon from a strip and remove delete.png from project and setup */
+    background-image: url('../../_content/delete.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    bottom: 0px;
+    display: none;
+    position: absolute;
+    right: 0px;
+    top: 0px;
+    width: 15px;
+}
+.dropdown-input-listitem.highlighted
+{
+    border: 1px solid #c5d6f1;
+    background-color: #dce6f4;
+    
+}
+.dropdown-input-listitem.highlighted.deletable .dropdown-input-listitem-value
+{
+    margin-right: 15px;
+}
+.dropdown-input-listitem.highlighted.deletable .dropdown-input-listitem-delete
+{
+    display: block;
+}
+
+/* Background image styles that are used by widgets */
+.img_magnify
+{
+    background: url('../../_content/common-icons.png') no-repeat -2028px 50% !important;
+}
+
+
+.img_expand
+{
+    background: url('../../_content/common-icons.png') no-repeat -400px 50% !important;
+}
+
+
+.img_collapse
+{
+    background: url('../../_content/common-icons.png') no-repeat -400px 50% !important;
+}
+
+
+.img_redx
+{
+    /* TODO: Load the icon from a strip and remove redx.png from project and setup */
+    background-image: url('../../_content/redx.png');
+}
+.img_grayx
+{
+    /* TODO: Load the icon from a strip and remove grayx.png from project and setup */
+    background-image: url('../../_content/grayx.png');
+}
+

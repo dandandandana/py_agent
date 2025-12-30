@@ -1,0 +1,518 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema targetNamespace="http://schemas.microsoft.com/vstudio/debugger/natvis/2010" xmlns="http://schemas.microsoft.com/vstudio/debugger/natvis/2010" attributeFormDefault="unqualified" elementFormDefault="qualified" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <!-- Definition of complex named types-->
+
+  <xs:simpleType name="GuidType">
+    <xs:annotation>
+      <xs:documentation>此类型的值如下所示: “01234567-89AB-CDEF-0123-456789ABCDEF”或“{01234567-89AB-CDEF-0123-456789ABCDEF}”。</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[{(]?[0-9A-Fa-f]{8}\-?[0-9A-Fa-f]{4}\-?[0-9A-Fa-f]{4}\-?[0-9A-Fa-f]{4}\-?[0-9A-Fa-f]{12}[})]?"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="StringType">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="1"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="ConditionType">
+    <xs:annotation>
+      <xs:documentation>指定此元素处于活动状态的条件。计算时，表达式应生成一个布尔值。</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:minLength value="1"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="ViewIncludeType">
+    <xs:annotation>
+      <xs:documentation>指定其中应显示该元素的用分号分隔的视图列表。   将通过
+      view(&lt;name&gt;)格式说明符来控制对象的视图</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:minLength value="1"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="ViewExcludeType">
+    <xs:annotation>
+      <xs:documentation>
+        指定其中应不显示该元素的用分号分隔的视图列表。   将通过
+        view(&lt;name&gt;)格式说明符来控制对象的视图
+      </xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:minLength value="1"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="TypeNameType">
+    <xs:annotation>
+      <xs:documentation>指定要可视化的类型的完全限定名。如果类型为模板类，则可能包含“*”作为模板参数的通配符。基元数据类型名称只允许用于 UIVisualizer 定义。</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:minLength value="1"/>
+    </xs:restriction>
+  </xs:simpleType>
+  
+  <xs:simpleType name="ModuleNameStringType">
+    <xs:annotation>
+      <xs:documentation>指定模块的名称。它只应包含模块名称，不应包含绝对路径或相对路径。</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:minLength value="1"/>
+      <xs:pattern value="([^\\^//])+"/> <!-- Prevent absolute or relative pathing, just the module name only-->
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="VersionStringType">      
+    <xs:annotation>
+      <xs:documentation>1.2.3.4 或 1.2 都是可接受的。</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:pattern value="([0-9])+\.([0-9])+(\.([0-9])+\.([0-9])+)?"/> <!--1.2.3.4 or 1.2 are acceptable -->
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:complexType name="AlternativeTypeType">
+    <xs:annotation>
+      <xs:documentation>指定将共享同一可视化工具的备用类型。</xs:documentation>
+    </xs:annotation>
+    <xs:attribute name="Name" type="TypeNameType" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="VersionType">
+    <xs:attribute name="Name" type="ModuleNameStringType" use="required"/>
+    <xs:attribute name="Min" type="VersionStringType" use="optional">
+      <xs:annotation>
+        <xs:documentation>指定最小版本号(含)。</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="Max" type="VersionStringType" use="optional">
+      <xs:annotation>
+        <xs:documentation>指定最大版本号(含)。</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+  </xs:complexType>
+
+  <xs:complexType name="DisplayStringType">
+    <xs:annotation>
+      <xs:documentation>指定要显示为可视化类型的对象值的字符串。它接受与表达式混合使用的任意字符串。大括号(即，{ 和 })中的所有内容将解释为表达式并进行计算。若要对大括号进行转义，您可键入两个大括号(即，{{ 或 }})。</xs:documentation>
+    </xs:annotation>
+    <xs:simpleContent>
+      <xs:extension base="xs:string">
+        <xs:attribute name="Condition" type="ConditionType" use="optional"/>
+        <xs:attribute name="IncludeView" type="ViewIncludeType" use="optional"/>
+        <xs:attribute name="ExcludeView" type="ViewExcludeType" use="optional"/>
+        <xs:attribute name="LegacyAddin" type="StringType" use="optional">
+          <xs:annotation>
+            <xs:documentation>如果旧版加载项存在，请指定旧版加载项的 dll。如果未指定完整路径，则 Visual Studio 将查看指定加载项的 .natvis 文件旁边的可视化工具目录。仍允许常规显示字符串与加载项结合使用，并且在加载项 dll 无法加载时将使用常规显示字符串作为回退。</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="Export" type="StringType" use="optional">
+          <xs:annotation>
+            <xs:documentation>如果旧版加载项存在，请指定旧版加载项实现的导出的名称。仅在同时指定了“LegacyAddin”时有效。</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+
+  <xs:complexType name="CustomVisualizerType">
+    <xs:annotation>
+      <xs:documentation>指定自定义此对象的调试器视图的可视化工具加载项。</xs:documentation>
+    </xs:annotation>
+    <xs:attribute name="VisualizerId" type="GuidType" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="StringViewType">
+    <xs:annotation>
+      <xs:documentation>指定其值将发送给内置文本可视化工具的表达式。</xs:documentation>
+    </xs:annotation>
+    <xs:simpleContent>
+      <xs:extension base="StringType">
+        <xs:attribute name="Condition" type="ConditionType" use="optional"/>
+        <xs:attribute name="IncludeView" type="ViewIncludeType" use="optional"/>
+        <xs:attribute name="ExcludeView" type="ViewExcludeType" use="optional"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+
+  <xs:complexType name="IndexNodeType">
+    <xs:simpleContent>
+      <xs:extension base="StringType">
+        <xs:attribute name="Condition" type="ConditionType" use="optional"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+
+  <xs:complexType name="ItemType">
+    <xs:annotation>
+      <xs:documentation>指定一个子元素。它只接受表达式，不接受任意字符串。如果表达式生成复杂类型值，则该子节点本身可由用户展开。</xs:documentation>
+    </xs:annotation>
+    <xs:simpleContent>
+      <xs:extension base="StringType">
+        <xs:attribute name="Name" type="StringType" use="required">
+          <xs:annotation>
+            <xs:documentation>子元素的名称，该名称将显示在调试器变量窗口中的名称列下。</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="Condition" type="ConditionType" use="optional"/>
+        <xs:attribute name="IncludeView" type="ViewIncludeType" use="optional"/>
+        <xs:attribute name="ExcludeView" type="ViewExcludeType" use="optional"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+
+  <xs:complexType name="ExpandedItemType">
+    <xs:annotation>
+      <xs:documentation>指定其子级将显示为当前节点的子级的子元素。在扩展时需要生成某个类型的平面视图的情况下使用。</xs:documentation>
+    </xs:annotation>
+    <xs:simpleContent>
+      <xs:extension base="StringType">
+        <xs:attribute name="Condition" type="ConditionType" use="optional"/>
+        <xs:attribute name="IncludeView" type="ViewIncludeType" use="optional"/>
+        <xs:attribute name="ExcludeView" type="ViewExcludeType" use="optional"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  
+  <xs:simpleType name="ArrayDirectionType">
+    <xs:annotation>
+      <xs:documentation>指定应如何展开多维数组索引。对行优先数组使用“Forward”，对列优先数组使用“Backward”。</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:normalizedString">
+      <xs:enumeration value="Forward"/>
+      <xs:enumeration value="Backward"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:complexType name="ExpandType">
+    <xs:annotation>
+      <xs:documentation>指定在调试器窗口中展开可视化类型的变量时要显示的子元素的列表。</xs:documentation>
+    </xs:annotation>
+    <xs:choice minOccurs="0" maxOccurs="unbounded">
+      <xs:element name="Item" minOccurs="0" maxOccurs="unbounded" type="ItemType"/>
+      <xs:element name="ArrayItems" minOccurs="0" maxOccurs="unbounded" type="ArrayItemsType"/>
+      <xs:element name="IndexListItems" minOccurs="0" maxOccurs="unbounded" type="IndexListItemsType"/>
+      <xs:element name="LinkedListItems" minOccurs="0" maxOccurs="unbounded" type="LinkedListItemsType"/>
+      <xs:element name="TreeItems" minOccurs="0" maxOccurs="unbounded" type="TreeItemsType"/>
+      <xs:element name="ExpandedItem" minOccurs="0" maxOccurs="unbounded" type="ExpandedItemType"/>
+      <xs:element name="Synthetic" minOccurs="0" maxOccurs="unbounded" type="SyntheticItemType"/>
+    </xs:choice>  
+  </xs:complexType>
+  
+  <xs:complexType name="SyntheticItemType">
+    <xs:annotation>
+      <xs:documentation>指定表达式不支持其值的子元素。节点值可使用“DisplayString”元素指定。节点的子级可使用“Expand”元素指定。</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="DisplayString" type="DisplayStringType"/>
+      <xs:element minOccurs="0" name="Expand" type="ExpandType"/>
+    </xs:sequence>
+    <xs:attribute name="Name" type="StringType" use="required">
+      <xs:annotation>
+        <xs:documentation>子元素的名称，该名称将显示在调试器窗口中的名称列下。</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="Expression" type="StringType" use="optional">
+      <xs:annotation>
+        <xs:documentation>当用户要在节点上使用“添加监视”命令单独跟踪节点值时用于检索该值的表达式。</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="Condition" type="ConditionType" use="optional"/>
+    <xs:attribute name="IncludeView" type="ViewIncludeType" use="optional"/>
+    <xs:attribute name="ExcludeView" type="ViewExcludeType" use="optional"/>
+  </xs:complexType>
+
+  <xs:complexType name="ValuePointerType">
+    <xs:simpleContent>
+      <xs:extension base="StringType">
+        <xs:attribute name="Condition" type="ConditionType" use="optional"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+
+  <xs:complexType name="ArrayItemsType">
+    <xs:annotation>
+      <xs:documentation>指定变量内容的数组视图。它假定数据元素在内存中是连续的。</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="Direction" type="ArrayDirectionType"/>
+      <xs:element minOccurs="0" maxOccurs="1" name="Rank" type="StringType">
+        <xs:annotation>
+          <xs:documentation>指定数组的秩。</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element maxOccurs="1" name="Size" type="StringType">
+        <xs:annotation>
+          <xs:documentation>指定数组的每个维度的大小。对于多维数组，您可指定使用隐式 $i 参数的表达式。该参数将被替换为维度索引以查找相应维度的数组的大小。</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element minOccurs="0" maxOccurs="1" name="LowerBound" type="StringType">
+        <xs:annotation>
+          <xs:documentation>指定数组的每个维度的下限。对于多维数组，您可指定使用隐式 $i 参数的表达式。该参数将被替换为维度索引以查找相应维度的数组的下限。</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element minOccurs="1" maxOccurs="unbounded" name="ValuePointer" type="ValuePointerType">
+        <xs:annotation>
+          <xs:documentation>指定指向数组的第一个元素的表达式。该表达式必须是一个元素类型的指针并且该元素类型不是 void*。</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+    </xs:sequence>
+    <xs:attribute name="Condition" type="ConditionType" use="optional"/>
+    <xs:attribute name="IncludeView" type="ViewIncludeType" use="optional"/>
+    <xs:attribute name="ExcludeView" type="ViewExcludeType" use="optional"/>
+  </xs:complexType>
+
+  <xs:complexType name="IndexListItemsType">
+    <xs:annotation>
+      <xs:documentation>指定变量的更通用形式的数组视图。当数据元素在内存中不连续并且您需要计算数据元素的索引时使用。</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element minOccurs="1" maxOccurs="unbounded" name="Size" type="IndexNodeType">
+        <xs:annotation>
+          <xs:documentation>指定索引列表的大小。</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element minOccurs="1" maxOccurs="unbounded" name="ValueNode" type="IndexNodeType">
+        <xs:annotation>
+          <xs:documentation>指定使用指向 ith 元素的隐式 $i 参数的表达式。</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+    </xs:sequence>
+    <xs:attribute name="Condition" type="StringType" use="optional"/>
+    <xs:attribute name="IncludeView" type="ViewIncludeType" use="optional"/>
+    <xs:attribute name="ExcludeView" type="ViewExcludeType" use="optional"/>
+  </xs:complexType>
+
+  <xs:complexType name="LinkedListItemsType">
+    <xs:annotation>
+      <xs:documentation>指定变量内容的链接列表视图。</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="Size" type="StringType">
+        <xs:annotation>
+          <xs:documentation>链接列表的大小。</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element maxOccurs="1" name="HeadPointer" type="StringType">
+        <xs:annotation>
+          <xs:documentation>指向链接列表的第一个节点的表达式。</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element maxOccurs="1" name="NextPointer" type="StringType">
+        <xs:annotation>
+          <xs:documentation>指向下一个元素的表达式。在链接列表节点而不是父链接列表类型的上下文中计算此表达式。</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element maxOccurs="1" name="ValueNode" type="StringType">
+        <xs:annotation>
+          <xs:documentation>指向链接列表节点的值的表达式。该值可保留为空或包含“this”以引用链接列表节点本身。在链接列表节点而不是父链接列表类型的上下文中计算此表达式。</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+    </xs:sequence>
+    <xs:attribute name="Condition" type="ConditionType" use="optional"/>
+    <xs:attribute name="IncludeView" type="ViewIncludeType" use="optional"/>
+    <xs:attribute name="ExcludeView" type="ViewExcludeType" use="optional"/>
+  </xs:complexType>
+
+  <xs:complexType name="TreeItemsType">
+    <xs:annotation>
+      <xs:documentation>指定变量内容的树视图。</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="Size" type="StringType">
+        <xs:annotation>
+          <xs:documentation>树的大小。</xs:documentation>
+        </xs:annotation>        
+      </xs:element>
+      <xs:element maxOccurs="1" name="HeadPointer" type="StringType">
+        <xs:annotation>
+          <xs:documentation>指向树头的表达式。</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element maxOccurs="1" name="LeftPointer" type="StringType">
+        <xs:annotation>
+          <xs:documentation>指向树节点的左侧子级的表达式。在树节点而不是父类型的上下文中计算此表达式。</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element maxOccurs="1" name="RightPointer" type="StringType">
+        <xs:annotation>
+          <xs:documentation>指向树节点的右侧子级的表达式。在树节点而不是父类型的上下文中计算此表达式。</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element maxOccurs="1" name="ValueNode" type="IndexNodeType">
+        <xs:annotation>
+          <xs:documentation>指向树节点值的表达式。该值可保留为空或包含“this”以引用树节点本身。在树节点而不是父类型的上下文中计算此表达式。</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+    </xs:sequence>
+    <xs:attribute name="Condition" type="ConditionType" use="optional"/>
+    <xs:attribute name="IncludeView" type="ViewIncludeType" use="optional"/>
+    <xs:attribute name="ExcludeView" type="ViewExcludeType" use="optional"/>
+  </xs:complexType>
+
+  <xs:complexType name="UIVisualizerItemType">
+    <xs:annotation>
+      <xs:documentation>指定可处理此类型对象的 UI 可视化工具。此 UI 可视化工具必须是之前在 natvis 文件中定义的。</xs:documentation>
+    </xs:annotation>
+    <xs:simpleContent>
+      <xs:extension base="xs:string">
+        <xs:attribute name="ServiceId" type="GuidType" use="required">
+          <xs:annotation>
+            <xs:documentation>可视化工具的服务 GUID。</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="Id" type="xs:int" use="required">
+          <xs:annotation>
+            <xs:documentation>指定可视化工具 ID。用于区分可视化工具服务提供的多个查看器。</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="Condition" type="ConditionType" use="optional"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+
+  <xs:complexType name="VisualizerType">
+    <xs:annotation>
+      <xs:documentation>指定自定义类型的调试器视图的可视化工具项。</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="AlternativeType" type="AlternativeTypeType"/>
+      <xs:element minOccurs="0" maxOccurs="1" name="Version" type="VersionType">
+        <xs:annotation>
+          <xs:documentation>指定此可视化工具的匹配的模块名称和版本。</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:choice minOccurs="0" maxOccurs="1">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="DisplayString" type="DisplayStringType"/>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="StringView" type="StringViewType"/>
+          <xs:element minOccurs="0" name="Expand" type="ExpandType"/>
+        </xs:sequence>
+        <xs:element minOccurs="0" maxOccurs="1" name="CustomVisualizer" type="CustomVisualizerType"/>
+        <xs:element minOccurs="0" maxOccurs="unbounded" name="UIVisualizer" type="UIVisualizerItemType"/>
+      </xs:choice>
+    </xs:sequence>
+    <xs:attribute name="Name" type="TypeNameType" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="UIVisualizerType">
+    <xs:annotation>
+      <xs:documentation>指定创建自己的接口以显示对象的 UI 可视化工具的详细信息。一个类型的可视化工具项需要引用 UI 可视化工具才能将该类型与 UI 可视化工具相关联。</xs:documentation>
+    </xs:annotation>
+    <xs:simpleContent>
+      <xs:extension base="xs:string">
+        <xs:attribute name="ServiceId" type="GuidType" use="required">
+          <xs:annotation>
+            <xs:documentation>指定可视化工具服务 GUID。该服务必须由还会实现 IVsCppDebugUIVisualizer 接口的 Visual Studio 包提供。调试器仅在用户请求此可视化服务时才加载此包。</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="Id" type="xs:int" use="required">
+          <xs:annotation>
+            <xs:documentation>指定可视化工具 ID。用于区分此可视化工具服务提供的多个查看器。</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="MenuName" type="xs:string" use="required">
+          <xs:annotation>
+            <xs:documentation>指定将在一个变量的 UI 可视化工具列表中显示的名称。</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="Description" type="xs:string" use="optional">
+          <xs:annotation>
+            <xs:documentation>指定此 UI 可视化工具的说明。</xs:documentation>
+          </xs:annotation>
+        </xs:attribute>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+
+  <xs:complexType name="HResultType">
+    <xs:annotation>
+      <xs:documentation>指定自定义 HRESULT 的调试器视图的可视化工具项。</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="AlternativeHResult" type="AlternativeTypeType">
+        <xs:annotation>
+          <xs:documentation>将共享同一可视化工具的其他 HResult 类型。</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element minOccurs="1" maxOccurs="1" name="HRValue" type="StringType">
+        <xs:annotation>
+          <xs:documentation>要自定义的 32 位 HRESULT 值。</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element minOccurs="0" maxOccurs="1" name="HRDescription" type="StringType">
+        <xs:annotation>
+          <xs:documentation>要在调试器窗口中显示的此 HRESULT 值的说明。</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+    </xs:sequence>
+    <xs:attribute name="Name" type="StringType" use="required">
+      <xs:annotation>
+        <xs:documentation>要在调试器窗口中显示的 HRESULT 值的名称。</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+  </xs:complexType>
+
+  <xs:complexType name="LocalizedStringType">
+    <xs:annotation>
+      <xs:documentation>定义可由接受字符串(如 Item 元素的 Name 特性 DisplayString)的 natvis 元素引用的本地化字符串资源。
+      使用 @&lt;id&gt;; 格式引用本地化字符串(如 @1001;)
+</xs:documentation>
+    </xs:annotation>
+    <xs:simpleContent>
+      <xs:extension base="xs:string">
+        <xs:attribute name="Id" use="required">
+          <xs:annotation>
+            <xs:documentation>本地化字符串的 ID。使用 @&lt;id&gt;; 格式引用此本地化字符串。</xs:documentation>
+          </xs:annotation>
+          <xs:simpleType>
+            <xs:restriction base="xs:unsignedInt">
+              <xs:minInclusive value="1"/>
+            </xs:restriction>
+          </xs:simpleType>
+        </xs:attribute>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  
+  <xs:complexType name="LocalizedStringsType">
+    <xs:annotation>
+      <xs:documentation>
+        指定可由 natvis 元素引用的本地化字符串的列表。在文件名与主文件相同的附属 natvis 文件中定义本地化字符串
+        并将其部署到主 natvis 文件旁边的区域设置特定文件夹中。调试器将从相应的附属文件中加载本地化资源。
+        在主 natvis 文件中定义本地化字符串以充当没有适用于区域设置的附属文件时的默认值。
+      </xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element minOccurs="1" maxOccurs="unbounded" name="LocalizedString" type="LocalizedStringType"/>
+    </xs:sequence>
+  </xs:complexType>
+  
+  <!-- Definition of complex elements-->
+
+  <xs:element name="AutoVisualizer">
+    <xs:annotation>
+      <xs:documentation>natvis 文件的根元素。</xs:documentation>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" maxOccurs="1" name="Version" type="VersionType">
+          <xs:annotation>
+            <xs:documentation>指定在此文件中未显式指定模块名称和版本的所有可视化工具的匹配的模块名称和版本。</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element minOccurs="0" maxOccurs="1" name="LocalizedStrings" type="LocalizedStringsType"/>
+        <xs:element minOccurs="0" maxOccurs="unbounded" name="UIVisualizer" type="UIVisualizerType"/>
+        <xs:choice minOccurs="0" maxOccurs="unbounded">
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="Type" type="VisualizerType"/>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="HResult" type="HResultType"/>
+      </xs:choice>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

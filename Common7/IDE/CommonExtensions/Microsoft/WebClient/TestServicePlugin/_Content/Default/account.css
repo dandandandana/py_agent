@@ -1,0 +1,532 @@
+﻿
+
+
+
+
+/*This file is auto generated from base css file in ..\account.css*/
+body  
+{
+    color: #333333; 
+    background-image: none;
+}
+
+div.error
+{
+    background-color:#e6b9b9; 
+    color:#FF0000; 
+    border:1px solid #cccccc;
+}
+
+span.error 
+{
+    color:#FF0000;
+}
+
+.hide  
+{
+    display:none;
+}
+
+input.hide 
+{
+    visibility:hidden;
+}
+
+/* ManagePreview\Index.aspx */
+a.remove-identity
+{
+    margin-left: 20px;
+}
+
+.signup-header
+{
+    font-weight: bold;
+    font-size: 14px;
+    margin-top: 15px;
+    margin-bottom: 5px;
+}
+
+.account-signup-header 
+{
+    font-size: 36px;
+    font-family: Segoe UI Light, Tahoma, Arial, Verdana;
+    color: #007acc;
+    margin-bottom: 30px;
+}
+
+.signup-home-header-main
+{
+    margin-top: 10px;
+    margin-bottom: 15px;
+}
+
+.signup-home-header-main span
+{
+    font-size: 56px;
+    font-family: Segoe UI Light, Tahoma, Arial, Verdana;
+}
+
+.signup-home-header-detail
+{
+    width: 570px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 15px;
+}
+
+.signup-home-header-detail span
+{
+    font-size: 14px;
+    font-family: Segoe UI Light, Tahoma, Arial, Verdana;
+}
+
+.tfs-domain 
+{
+    font-size: 16px;
+}
+
+.signup-error
+{
+    border: 1px solid #FFC000;
+    background-color: #ffffcc;
+    padding: 5px;
+    font-size: 11px;
+    text-align: left;
+    margin-top: 15px;
+    line-height: 18px;
+}
+
+.signup-error .account-name
+{
+    font-weight: bold;
+    margin-right: 4px;
+}
+
+/* SIGN UP PAGE */
+
+.identity-provider-error
+{
+    border: 1px solid #e6e6e6; 
+    background-color: #e6b9b9;
+    padding: 4px;
+    margin-bottom: 10px;
+}
+
+.signup-section
+{
+    width: 325px; 
+}
+
+.signup-server-url
+{
+    display: inline-block;
+    vertical-align: bottom;
+}
+
+.signup-server-url table
+{
+    width: 100%;
+}
+
+.signup-server-url .scheme
+{
+    width: 1%;
+    white-space: nowrap;
+    vertical-align: bottom;
+    padding-right: 4px;
+}
+
+.signup-section.invitation-code
+{
+    display: inline-block;
+}
+
+.signup-server-url .account-name
+{
+    width: 99%;
+}
+
+.signup-section input.requiredInfo
+{
+    width: 100%;
+}
+
+.terms-of-service 
+{
+    height: 150px; 
+    border: 1px solid #e6e6e6;
+    width: 740px;
+}
+
+.account-error
+{
+    padding: 0 10px; 
+    display: inline-block; 
+    color: #FF0000;
+    width: 450px; 
+}
+
+input.requiredInfo
+{
+    width:325px; 
+    height:24px;
+    font-family: Segoe UI, Tahoma, Arial, Verdana;
+    font-size: 16px;    
+    -moz-border-radius:3px;
+    -webkit-border-radius:3px;
+    border:1px solid #dddddd;
+    transition:border linear .4s,box-shadow linear .4s;
+    -moz-transition:border linear .4s,-moz-box-shadow linear .4s;
+    -webkit-transition:border linear .4s,-webkit-box-shadow linear .4s;
+}
+
+#input_SubmitButton
+{
+    margin-top: 35px;
+    margin-left: 0px;
+}
+
+#signup-form #input_SubmitButton
+{
+    margin-top: 20px;
+}
+
+/* Signup.aspx */
+.page-content 
+{
+    max-width: 960px;
+    min-width: 770px;
+    margin: 0px auto; 
+    height: 100%;
+    position: relative;
+}
+
+/* HEADER CONTROL */
+.account-header
+{
+    position: relative;
+    padding-top: 6px;
+    padding-left: 10px;
+}
+
+.account-header .menu-item
+{
+    margin-right: 0px;
+    padding-right: 0px;
+}
+
+.account-header .menu
+{
+    text-align: left;
+}
+
+.account-header .user-header
+{
+    position: absolute;
+    top: 1px;
+    right: 0;
+}
+
+
+.account-header .top-level-menu.menu-bar > .menu-item > .text
+{
+    max-width: none;
+}
+
+.account-header .top-level-menu.menu-bar > .menu-item
+{
+    max-width: none;
+}
+
+.invitation-code-signup
+{
+    border: 1px solid #c5d6f1;
+    background-color: #dce6f4;
+    padding: 5px;
+    font-size: 11px;
+    margin-top: 2px;
+    line-height: 18px;
+}
+
+.invitation-code-request
+{
+    border: 1px solid #c5d6f1;
+    background-color: #dce6f4;
+    padding: 5px;
+    font-size: 11px;
+    text-align: left;
+    line-height: 18px;
+}
+
+.invitation-code-request-warning
+{
+    background-color: #ffffcc;
+    border-color: #FFC000;
+}
+
+.invitation-code-request-input
+{
+    margin-top: 20px;
+}
+
+.invitation-request-button
+{
+    width: 125px;
+    font-size: 16px;
+}
+
+input.invitation-code-email
+{
+    vertical-align: bottom;
+    margin-right: 10px;
+    height: 30px;
+}
+
+.invitation-code-request-error
+{
+    text-align: left;
+    padding-top: 5px;
+    color: #FF0000;
+}
+
+.home-main-content
+{
+    text-align: center;
+}
+
+button.create-account-button
+{
+    height: 36px;
+    width: 200px;
+    font-size: 18px;
+    padding-left: 18px;
+    padding-right: 18px;
+    margin-top: 20px;
+    margin-left: 0px;
+}
+
+
+.home-signup-max-accounts
+{
+    min-height: 120px;
+}
+
+.account.main-container
+{
+    background-color: #222222;
+}
+
+.account.home.main-container
+{
+    background-color: transparent;
+}
+
+.account .header-section
+{
+    position: static;
+    height: 31px;
+    background-color: #68217a;
+    padding-left: 0;
+    padding-right: 3px;
+}
+
+
+.account .content-section
+{
+    position: static;
+    padding: 30px 40px 80px 40px;
+    min-height: 600px;
+    box-sizing: content-box; /* workaround for IE and Firefox: unable to respect min-height + padding for border-box */
+}
+
+.account.home .header-section
+{
+    display: none;
+}
+
+.account.home .content-section
+{
+    padding-top: 100px;
+    padding-bottom: 100px;
+}
+
+.account.home .footer-section
+{
+    padding: 0;
+    text-align: center;
+}
+
+/*  Invitation Codes*/
+.account .hub-title
+{
+    padding-left: 20px;
+    padding-bottom: 10px;
+}
+
+.code-errors
+{
+    margin-top: 5px;
+}
+
+.user-id-provider-combo
+{
+    width:325px; 
+    height:24px;
+    font-family: Segoe UI, Tahoma, Arial, Verdana;
+    font-size: 16px;
+}
+
+/* signup progress */
+.init-account-container
+{
+    font-size: 14px;
+    line-height: 24px;
+}
+
+.account-url 
+{
+    padding: 10px;
+    min-width: 300px;
+    font-size: 16px;
+    border: 1px solid #e6e6e6; 
+    background: #F0F0F0;
+    display: inline-block;
+}
+
+.account-progress
+{
+    padding: 10px;
+    font-size: 16px;
+    display: inline-block;
+    min-width: 50px;
+    text-align: center;
+}
+
+.account-progress.critical
+{
+    background: #C00000;
+    color: #ffffff;
+    border: 1px solid #e6e6e6; 
+}
+
+.account-progress.warning
+{
+    border: 1px solid #e6e6e6; 
+}
+
+.account-create-failure
+{
+    background-color: #ffffcc;
+    border: 1px solid #FFC000;
+    padding: 5px;
+}
+
+.account-message
+{
+    display: none;
+    color: #6D6D6D;
+    margin-top: 15px;
+}
+
+.create-account-desc strong
+{
+    font-weight: bold;
+}
+
+/* Sign in */
+.signin-main-content
+{
+    position: relative;
+    min-height: 100%;
+}
+
+.signin-title
+{
+    font-size: 24px;
+    line-height: 55px;
+}
+
+.signin-description
+{
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+.identity-provider-element
+{
+    height: 55px;
+    font-size: 24px;
+    width: 300px;
+    padding-left: 15px;
+    margin-top: 15px;
+    cursor: pointer;
+    border-bottom: 1px solid #D8D8D8;
+}
+
+.identity-provider-element > span
+{
+    line-height: 55px;
+    color: #808080;
+}
+
+.identity-provider-element.selected-identity-provider > span
+{
+    color: #ffffff;
+}
+
+.providerArea
+{
+    padding-top: 30px;
+    padding-left: 100px;
+}
+
+#staySignedIn
+{
+    margin-top: 15px;
+}
+
+#staySignedIn input,
+#staySignedIn label
+{
+    vertical-align: middle;
+}
+
+#staySignedIn label
+{
+    color: #000000;
+}
+
+.selected-identity-provider
+{
+    background-color: #442359;
+    border-bottom: 0;
+}
+
+.signin-arrow
+{
+    height: 34px;
+    width: 34px;
+    display: inline-block;
+    float: right;
+    margin: 11px;
+    outline: none;
+}
+
+.signin-arrow
+{
+    background: url('../../_content/signin-arrow.png') no-repeat -0px -0px !important;
+}
+
+.selected-identity-provider .signin-arrow
+{
+    background: url('../../_content/signin-arrow.png') no-repeat -0px -46px !important;
+}
+
+.account-logo
+{
+    height: 31px;
+    width: 249px;
+    background: url('../../_content/Header/tfservice.png') no-repeat -0px -0px !important;
+}
+
+

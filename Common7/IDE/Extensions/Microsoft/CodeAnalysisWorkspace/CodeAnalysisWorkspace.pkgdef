@@ -1,0 +1,13 @@
+﻿[$RootKey$\RuntimeConfiguration\dependentAssembly\codeBase\{AA4F6EF1-65E7-4398-9781-92E883F40E44}]
+"Name"="Microsoft.VisualStudio.Alm.Shared.CodeAnalysisClient"
+"PublicKeyToken"="b03f5f7f11d50a3a"
+"Culture"="neutral"
+"Version"="12.0.0.0"
+"CodeBase"="$PackageFolder$\Microsoft.VisualStudio.Alm.Shared.CodeAnalysisClient.dll"
+
+[$RootKey$\RuntimeConfiguration\dependentAssembly\codeBase\{FB55A760-766B-4DBB-BDEE-1AD6030DBC30}]
+"Name"="Microsoft.VisualStudio.Alm.Shared.CodeAnalysisServer"
+"PublicKeyToken"="b03f5f7f11d50a3a"
+"Culture"="neutral"
+"Version"="12.0.0.0"
+"CodeBase"="$PackageFolder$\Microsoft.VisualStudio.Alm.Shared.CodeAnalysisServer.dll"

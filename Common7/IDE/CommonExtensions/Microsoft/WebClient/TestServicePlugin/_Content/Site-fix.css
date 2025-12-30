@@ -1,0 +1,125 @@
+﻿.header-section .header-link {
+    color: #fff;
+    float: left;
+    margin-right: 10px;
+}
+
+    .header-section .header-link:hover {
+        color: lightgray;
+        text-decoration: none;
+    }
+
+.main.no-hubs > .header-section .nav-hubs {
+    display: none;
+}
+
+.main.no-hubs > .content-section {
+    top: 31px;
+}
+
+.main.no-header > .content-section {
+    top: 0;
+}
+
+.main > .content-section > .content {
+    margin: 10px 0 10px 20px;
+}
+
+.divided-section {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    overflow: hidden;
+}
+
+    .divided-section > .leftPane {
+        overflow: auto !important;
+    }
+
+        .divided-section > .leftPane > .content {
+            margin: 10px 0 10px 20px;
+        }
+
+    .divided-section > .rightPane {
+        overflow: auto !important;
+    }
+
+        .divided-section > .rightPane > .content {
+            margin: 10px;
+        }
+
+pre.wa-source {
+    border: 1px solid #000;
+    background-color: #333;
+    font-size: 11pt;
+    padding: 5px;
+    color: #b6ff00;
+    overflow: auto;
+}
+
+pre.wa-console {
+    border: 1px solid #000;
+    background-color: #333;
+    font-size: 11pt;
+    padding: 5px;
+    color: #fff;
+}
+
+pre.wa-control-example{
+    background-color: #fff;
+    font-size: 9pt;
+    font-family: 'Segoe UI Mono', 'Lucida Console', 'DejaVu Sans Mono', monospace;
+    padding: 5px;
+}
+
+.control-tree {
+    margin:0;
+    padding:0;
+}
+
+
+.control-tree > li{
+    display: none;
+}
+
+.control-example {
+    position: relative;
+    border: 1px solid #ddd;
+    margin: 15px 0;
+    padding: 30px 20px 15px;
+    background-color: #fff;
+}
+
+    .control-example:after {
+        position: absolute;
+        font-size: 12pt;
+        top: 0;
+        right: 0;
+        border: 1px solid #ddd;
+        border-right: 0;
+        border-top: 0;
+        padding: 5px;
+        border-bottom-left-radius: 5px;
+        -webkit-border-bottom-left-radius: 5px;
+        background-color: #ffd;
+        font-style: italic;
+    }
+
+    .control-example.demo > .grid {
+        border-color: #eee;
+    }
+
+
+    .control-example.demo:after {
+        content: "Demo";
+    }
+
+    .control-example.source {
+        padding:0;
+    }
+
+    .control-example.source:after {
+        content: "TypeScript Code";
+    }

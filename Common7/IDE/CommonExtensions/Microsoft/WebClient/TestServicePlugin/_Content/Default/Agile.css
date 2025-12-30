@@ -1,0 +1,1233 @@
+﻿
+
+
+
+
+/*This file is auto generated from base css file in ..\Agile.css*/
+/*
+This is the CSS file that holds common styles for the agile area
+*/
+
+/* ==============================================================*/
+/*General styles used across multiple agile pages*/
+/* ==============================================================*/
+
+.message-area
+{    
+    margin:10px; 
+    width:470px;
+    padding: 5px 8px 5px 8px;
+    float:left;
+}
+
+/*
+ * Used to give feedback to the end user that an element is clickable.
+ * Used in conjunction with jQuery click() handlers.
+ */
+.clickable
+{
+    cursor: pointer; 
+}
+
+/* ==============================================================*/
+/* Taskboard */
+/* ==============================================================*/
+
+.taskboard
+{
+    /* Make the taskboard control expand the parent area and show scroll bars on overflow */
+    position: absolute;
+    overflow: auto;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+#taskboard-data
+{
+    display: none;
+}
+
+/* Taskboard Structure and Gridlines */
+#taskboard-table
+{
+    border-collapse: collapse;
+    border-spacing:0;
+}
+
+.taskboard-cell
+{
+    vertical-align: top;
+    padding: 4px 0 0 4px;
+    border-width: 1px;
+    border-bottom-style: solid;
+    border-left-style: solid;
+    border-color: #D9D9D9;
+}
+
+th.taskboard-cell
+{
+    text-align: left;
+    padding: 0 6px 2px 6px;
+    border-top-style:none;
+}
+
+/* Specify the minimum width for columns */
+th.taskboard-cell, th.taskboard-cell .minTileWidth
+{
+    /* 2 tile minimum */
+    min-width: 274px; 
+    width: 274px;
+}
+
+th.taskboard-cell .minTileWidth
+{
+    height:1px;
+    float:right;
+}
+
+th.taskboard-parent
+{
+    /* With the 6px left-right padding this gives us the desired 155px column width */
+    min-width: 143px;
+    width: 143px;
+    margin-left: 0;
+    visibility:hidden;
+}
+
+tbody .taskboard-cell
+{
+    padding-bottom: 18px;
+}
+
+.taskboard-parent
+{
+    border-left-style: none;
+    padding-left:0;
+}
+
+.taskboard-parent .add-icon
+{
+    float:right;
+    margin-top: 3px;
+}
+
+
+/* Header Row */
+th .witRemainingWork
+{
+    margin-left: 6px;
+}
+
+th .witState
+{
+    font-weight: normal;
+    font-size: 10pt;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: #666666;
+}
+
+/* Task Board Pivot Item tile and contents */
+.tbPivotItem
+{
+    width: 143px;
+    margin: 0 6px 6px 0;
+}
+
+.tbPivotItem .witTitle
+{
+    /* font-family: Segoe UI, Arial, Tahoma, Verdana - Defined in Site.css */
+    font-size: 11pt;  
+    vertical-align:middle;
+    color: #404040;  
+}
+
+.tbPivotItem .clickableTitle
+{
+    /* a style for clickable tile in taskboard */
+    cursor: pointer;
+}
+
+.tbTile .clickableTitle
+{
+    /* a style for clickable tile in taskboard */
+    cursor: pointer;
+}
+
+/* Child Work Item tile and contents */
+.tbTile
+{
+    float: left;
+    width: 135px;
+    height: 85px;
+    margin: 0px 6px 6px 0px;
+    border: 1px solid transparent;
+    position: relative;
+
+    font-size: 9pt;
+    cursor: default;
+}
+
+.tbTile.focus
+{
+    
+}
+
+.tbTile .tbTileContent
+{
+    width: 100%;
+    height: 100%;
+    position: relative;
+    border-left: 6px solid #95B3D7;
+    padding: 4px 4px 4px 4px;
+    background-color: #DCE6F4;
+    border-top-right-radius: 15px;
+}
+
+.tbTile .witTitle
+{
+    margin-right: 6px; /* extra spacing to cater for the corner "slice" on the tile */
+    height: 60px;
+    color: #000000;
+}
+
+.tbTile .witExtra
+{
+    position: absolute;
+    left: 2px;
+    right: 4px;
+    bottom: 0px;
+    width: auto;
+}  
+
+.tbTile .tbStatusArea
+{
+    position: absolute;
+
+    left: 0px;    
+    right: 0px;
+    bottom: 0px;
+    width: auto;
+    text-align: center;
+}
+
+.tbTile .witRemainingWork
+{
+    float:left;
+    top: -2px;
+    
+    /* adjustment to line up the bottom of the Remaining Work text with the Assigned To text */
+    position: relative;
+    
+    overflow: hidden;
+}
+
+.tbTile .witRemainingWork.non-combo-behavior
+{  
+    padding-right: 0px;
+    height: 20px;
+    
+    /* Constraints on sizing so that we go no narrower than it takes to show "10"
+       and not so wide that we would push Assigned To onto the next line (extreme edge case) */
+    min-width: 16px;
+    max-width: 90px;   
+}
+
+.tbTile .witRemainingWork.combo-behavior
+{
+    padding-right: 2px;
+    /* Set an explicit with that is large enough to fit "999.99" */
+    width: 48px;
+}
+
+.tbTile .witAssignedTo
+{
+    white-space: nowrap;
+    text-align: right;
+	height: 20px;
+    /* prevent AssignedTo name being completely squeezed by other elements */
+    min-width: 10px;
+    color: #595959;
+}
+
+.tbTile .tbTileContent.tile-dimmed
+{
+    background-color: #F3F3F3;
+    border-left-color: #BFBFBF;
+}
+
+
+.tbTile .onTileEditTextDiv
+{
+    height: 100%;
+    width: 100%;
+}
+
+.taskboard-row-summary .tbPivotItem, 
+.taskboard-row-summary .tbPivotItem .witTitle
+{
+    width: auto;
+    line-height:22px;
+}
+
+.taskboard-row-summary
+{
+    cursor: pointer;
+}
+
+.taskboard-row-summary .taskboard-cell
+{
+    padding-bottom: 0;
+}
+
+tr.board-row-hidden
+{
+    display: none;   
+}
+
+.taskboard-last-row .taskboard-cell
+{
+    border-bottom: none;
+}
+
+.taskboard-expander
+{
+    width: 16px; /*TODO: Why is there a width and min-width specified?*/
+    min-width: 16px;
+    vertical-align: top;
+    padding: 11px 0 0 0;
+    border: none;
+    cursor: pointer;
+}
+
+.taskboard-row .minimize
+{
+    width: 16px;
+    height: 16px;
+    background: url('../../_content/tree-icons.png') no-repeat -252px -16px !important;
+}
+
+.taskboard-row .maximize
+{
+    width: 16px;
+    height: 16px;
+    background: url('../../_content/tree-icons.png') no-repeat -64px -16px !important;
+}
+
+.witExtra .onTileEditDiv
+{
+    min-height: 100%;
+    /* transparent border used so that on hover, can just change color */
+    border-style: solid;
+    border-width: thin;
+    border-color: transparent;
+}
+
+.witRemainingWork
+/* Common font specification for Remaining Work summary field */
+{
+    /* font-family: Segoe UI, Arial, Tahoma, Verdana - Defined in Site.css */
+    font-size: 10pt;
+    font-weight: bold;
+    white-space: nowrap;
+    color: #000000;
+}
+
+.witRemainingWork.onTileEditDiv
+{
+    /* Creates space between Remaining Work and the edge of the tile */
+	margin-left: 4px;
+}
+
+.witRemainingWork input
+{
+    /* Removes the border that is typically around input boxes */
+    border-style: none;  
+    /* Signifies that the field is editable */
+    background-color: #ffffff !important;
+    /* Should match the weight of the text before the input is created */
+    font-weight: bold;
+    margin-left: 0px;
+    padding: 0px;
+    border-width: 0px;
+    float: left;
+}
+
+.witAssignedTo.onTileEditDiv
+{
+    /* Creates a bit of space between Remaining Work and Assigned To */
+    padding-left: 3px;
+}
+
+.witAssignedTo input
+{
+    border-style: none;
+    text-align: left;
+    color: #595959;
+    background-color: #dce6f4 !important;
+    padding-bottom: 1px;
+    padding-right: 1px;
+    padding-left: 1px;
+    padding-top: 1px;
+}
+
+.witAssignedTo .combo-drop-popup
+{
+    text-align: left;
+    /* There is a bug in the combo which causes the dropdown to always default to min-width,
+    rather than expanding to include the largest name */
+    min-width: 140px;
+}
+
+.witExtra .hover
+{
+	 border-color: #ffffff;
+     background: #dce6f4;	
+}
+
+.combo input.invalid
+{
+    background-color: #ffffcc !important;
+}
+
+/* This is applied to the section of the taskboard which displays the "Loading..." message. */
+.tbLoading
+{
+    font-size: 10pt;
+    font-weight: bold;
+}
+
+.ellipsis
+{
+    overflow: hidden;
+    text-overflow: ellipsis;
+    -o-text-overflow: ellipsis;  
+    -ms-text-overflow: ellipsis;
+}
+
+.wordwrap
+{
+    overflow: hidden;
+    word-wrap: break-word;
+}
+
+/* Project navigation */
+#project-nav
+{
+    font-size: large;
+    text-transform: lowercase;
+    padding-left: 0;
+}
+
+#project-nav li
+{
+    display: inline;
+    margin-left: 10px;
+    color: #A6A6A6;
+}
+
+#project-nav a:visited
+{
+    text-decoration: none;
+}
+
+#project-nav a:hover
+{
+    text-decoration: underline;
+    color: #A6A6A6;
+}
+
+
+.tbTile .witSaving
+{
+    color: #FFFFFF;
+    background-color: #4D6082;
+}
+
+.tbTile .witError
+{
+    color: #FFFFFF;
+    background-color: #FF0000;
+}
+
+/* Used to highlight the cell we're moving to. */
+.dragHover
+{
+    background-color: #EBF1DE;
+    
+}
+
+/* Used when moving between rows to highlight the parent cell */
+.dragReparentHover
+{
+    background-color: #C3D69B; 
+       
+}
+
+/* Used to create green borders on the appropriate tiles */
+.rowReparentHover 
+{
+    border-bottom: solid 1px #C3D69B;
+}
+
+.rowReparentHoverFirst 
+{
+    border-top: solid 1px #C3D69B;
+}
+
+.rowReparentHoverLast 
+{
+    border-bottom-style: none;
+}
+
+.person-filter
+{
+    text-transform: none;
+}
+
+/* ==============================================================*/
+/* Backlog */
+/* ==============================================================*/
+
+.backlog-info li {
+    list-style-type: none;
+}
+
+.backlog-view .hub-splitter.splitter.horizontal > .leftPane
+{
+    width: 200px;
+}
+
+.backlog-view .hub-splitter.splitter.horizontal > .rightPane
+{
+    left: 200px;
+}
+
+.backlog-view .hub-splitter.splitter.horizontal > .handleBar
+{
+    left: 200px;
+}
+
+.main-content
+{
+    position: absolute;
+    left:0;
+    top:0;
+    right:0;
+    bottom:0;   
+    overflow: hidden;
+}
+
+.team-iteration-view
+{
+    position: absolute;
+    left: 16px;
+    top: 6px;
+    right: 0;
+    bottom: 0;
+    overflow: auto;
+}
+
+.team-iteration-view.tree-view .node.dragHover > a > div.node-content,
+.team-iteration-view.tree-view .node.focus > a > div.node-content
+{
+    
+}
+
+/*
+   When hovering over a tree view node ensure the background color of 
+   the div contained in it is updated with the drag hover color and 
+   the text color of the links contained in the div are updated to the foreground color.
+   This is most important for when hovering over the selected item.
+*/
+.team-iteration-view.tree-view .node.dragHover > a > div.node-content
+{
+    background-color: #EBF1DE;
+    color: #000000;
+}
+
+.backlog-nav-root
+{
+    text-transform: uppercase;
+}
+
+.add-panel
+{
+    margin-top: 5px;
+    padding: 6px;
+    margin-right: 10px;
+    border-left-width: 5px;
+    border-left-style: solid;
+    background-color: #e6e6e6;
+    border-left-color: #cccccc;
+    
+    min-width: 350px;
+    max-width: 600px;
+}
+
+.add-panel-row
+{
+    height: 2.2em;
+}
+
+.add-panel-buttoncell
+{
+    vertical-align: top;
+}
+
+.add-panel-table, 
+.add-panel-control
+{
+    border-spacing: 0px;
+    width: 100%;
+    border:none; 
+}
+
+.add-panel-labelcell
+{
+    width:40px;
+}
+
+.add-panel-label
+{    
+    white-space:nowrap;
+}
+
+.add-panel-controlcell
+{
+    width: 200px;
+}
+
+.add-panel-button
+{
+    float: right;
+    margin: 0; 
+    height:24px;   
+}
+
+.add-panel-wit-type-single
+{
+    font-weight: bold;
+    margin-left: 4px;
+}
+
+.add-panel-close-button
+{
+    float:right;
+    right:6px;
+    cursor:pointer;
+}
+
+.addpanel-title-row
+{
+    width: 100%;
+    border-spacing:0px;
+    border:none;    
+}
+
+.add-panel-title-row-button
+{
+    width: 40px;
+    padding: 0 0 0 6px;
+    white-space: nowrap;
+}
+
+.product-backlog-header
+{
+    margin-bottom: 5px;
+}
+
+.product-backlog-header .panel-region
+{
+    padding: 0 20px 0 20px;
+}
+
+.forecasting-input-container
+{
+    margin-top: 5px;
+    padding: 2px 6px 2px 6px;
+    background-color: #6e94ae;
+    color: #ffffff;
+    
+    /* The below styles are implemented so that the width of the Velocity Input matches the Add Panel. This is because the behaviour of
+       IE 8/9 and Firefox/Chrome differes when there is a border involved (note, that Add Panel has a border). IE 8/9 ignore the border 
+       when calculating width, Firefox/Chrome do not. */
+    min-width: 350px;
+    max-width: 600px;
+    border-left-width: 5px;
+    border-left-style: solid;
+    border-left-color: #6e94ae;
+}
+
+.forecasting-input-control-text
+{
+    border: 1px solid #6e94ae;
+}
+
+.forecasting-input-control-text-hover
+{
+    cursor: pointer;
+    background-color: #88abbd;
+    border: 1px solid #ffffff;
+}
+
+.forecasting-input-control
+{
+    font-weight: bold;
+    min-width: 1.9em;
+}
+
+.forecasting-input-control input
+{
+    height: 1.9em;
+}
+
+.forecasting-input-control-table
+{
+    height: 2.2em;
+}
+
+.forecasting-input-container.disabled tr 
+{
+    display: none;    
+}
+
+.forecasting-input-control-disabled-message-row 
+{
+    display: none;    
+}
+
+.forecasting-input-container.disabled .forecasting-input-control-disabled-message-row
+{
+     display: table-row;
+}
+
+.add-panel.disabled .combo > div.wrap > input.disabled,
+.add-panel.disabled .combo
+{
+    background-color: lightgrey; /*TODO Move this to a tt file*/
+}
+
+.forecasting-input-control-table label
+{
+    margin-right: 5px;
+    color: #ffffff;
+}
+
+.backlog-parent-effort
+{
+    color: #6D6D6D;
+}
+
+.grid-status-message
+{
+    margin-top: 5px;
+    padding-left: 10px;
+    padding-top: 4px;
+    padding-bottom: 4px;
+}
+
+.backlog .grid-cell
+{
+    /* We start with a 5px padding. Any time we add bordering to the grid-cell or grid-row we reduce
+        the padding by the width of the border to ensure the content doesn't shift position. */
+    border-style: none;
+    padding: 5px;
+}
+
+.backlog .grid-row-normal
+{
+    border-style: none;
+}
+
+.backlog .grid-row-selected .grid-cell, .backlog .grid-row-selected-blur .grid-cell
+{
+     
+}
+
+.backlog .grid-row-normal.grid-row-insertion-highlight-top
+{
+    border-top: 1px solid #808080;
+    border-top-color: #008000;
+    /* We need this to be !important to override the high-contrast row highlighting */
+    border-top-style: solid !important;
+}
+
+.backlog .grid-row-normal.grid-row-insertion-highlight-top > .grid-cell
+{
+    padding-top: 4px;
+}
+
+.backlog .grid-row-normal.grid-row-insertion-highlight-bottom
+{
+    border-bottom: 1px solid #808080;
+    border-bottom-color: #008000;
+    /* We need this to be !important to override the high-contrast row highlighting */
+    border-bottom-style: solid !important;
+}
+
+.productbacklog-grid-results.sprint-backlog.grid {
+    margin-top: 5px;
+}
+
+.backlog .grid-row-normal.grid-row-insertion-highlight-bottom
+{
+    padding-bottom: 4px;
+}
+
+.backlog .grid-gutter-row
+{
+     
+}
+
+.sprint-line-single > .grid-cell
+{
+    border-bottom: 1px solid #6e94ae; 
+    padding-bottom: 4px;
+}
+
+.sprint-line-double > .grid-cell
+{
+    border-bottom: 2px solid #6e94ae; 
+    padding-bottom: 3px;
+}
+
+.drag-drop-insert-before
+{
+    border-color: transparent;
+}
+
+.drag-drop-insert-before > .grid-cell
+{
+    border-top: 1px solid #808080;
+    padding-top: 4px;
+}
+
+/* The combination of the next two styles ensures that a full drop line is displayed with .full,
+    but a bottom border is not displayed when dropping as a child of a node (where the first cell,
+    and the order cell, which many times are the same but not always, should not have a border) */
+
+.drag-drop-insert-after > .grid-cell, .drag-drop-insert-after.full > .grid-cell:first-child, .drag-drop-insert-after.full > .grid-cell.order-cell
+{
+    border-bottom: 1px solid #808080;
+    padding-bottom: 4px;
+}
+
+.drag-drop-insert-after > .grid-cell:first-child, .drag-drop-insert-after > .grid-cell.order-cell
+{
+    border-bottom-style: none;
+    padding-bottom: 5px;
+}
+
+.drag-drop-new-sibling > .grid-cell.order-cell
+{
+    border-right: 1px solid #808080;
+}
+
+.drag-drop-new-parent > .grid-cell.order-cell
+{
+    background-color: #C3D69B;
+    border-bottom: 1px solid #808080;
+    padding-bottom: 4px;
+
+     
+}
+
+
+.drag-tile
+{    
+    height: 48px;
+    width: 76px;    
+    position: absolute;
+    font-size: 7pt;
+    cursor: default;    
+    margin: 6px 6px 6px 6px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    -o-text-overflow: ellipsis;  
+    -ms-text-overflow: ellipsis;
+    background-color: #C6DBF7;
+    padding: 3px;
+    filter:alpha(opacity=50);
+	-moz-opacity: 0.5;
+	opacity: 0.5;
+    
+}
+
+.new-workitem-row
+{
+    color: #6D6D6D;
+}
+
+.help-link
+{
+   display:inline;
+}
+
+/* Used to color the text in the forecast column. */
+.forecast-column-contents
+{
+    font-weight: bold;
+    color: #6e94ae;
+}
+
+/* ==============================================================*/
+/*sprint planning styles*/
+/* ==============================================================*/
+
+.sprint-title
+{
+    float: left;
+    max-width: 400px;
+}
+
+.sprint-title-right-container
+{
+    position: absolute;
+    top: 0px; /* compensate for padding in hub-title */
+    right: 0;
+}
+
+.sprint-dates-working-days
+{
+    float: left;
+}
+
+.sprint-date
+{
+    padding-left: 20px;
+    padding-right: 20px;    	
+    text-transform: none;
+}
+
+.sprint-working-days
+{
+    padding-left: 20px;
+    padding-right: 20px;    
+    text-transform: none;
+    text-align: right;
+}
+
+.iteration-main-content
+{
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    right: 200px;
+    bottom: 0px;   
+    overflow: hidden;
+}
+
+.capacity-scrollable
+{
+    overflow: auto;
+    position: absolute;
+    bottom: 0px;
+    top: 0px;
+    left: 16px;
+    right: 0px;
+    margin-top:  5px;
+}
+
+.capacity-display-name
+{
+    width: 150px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.header-cell
+{
+    color: #6D6D6D;
+    vertical-align: bottom;
+    white-space: nowrap;
+    padding: 0 6px 0 6px;
+}
+
+.capacity-input-header
+{
+    width: 60px;
+}
+
+.capacity-clear-row
+{
+    height: 6px;
+}
+
+.capacity-days-off-row-header
+{
+    min-width: 80px;
+}
+
+.capacity-row-header
+{
+    color: #6D6D6D;
+    text-align: right;
+}
+
+.capacity-input-row td,
+.capacity-input-team-row td
+{
+    padding-left:6px;
+}
+
+.capacity-activity-cell
+{
+    width: 120px;
+}
+
+.capacity-main-content
+{
+    position: absolute;
+    top: 0px;
+    bottom: 0px;
+    left: 0px;
+    right: 200px;
+}
+
+.capacity-message-area 
+{
+    float: left;
+    width: auto;
+}
+
+.capacity-pane-container 
+{
+    /* We default to display none and then toggle display based on user settings to avoid showing anything visually before
+        fully rendering. If we don't we end up seeing a bar across the screen prior to rendering. Additionally when the 
+        user settings have the capacity pane switched off we see a bar on the screen permanently */
+    display: none;
+}
+
+.capacity-pane
+{
+    border-left: 1px solid #cccccc;
+    width: 200px;
+    float: right;
+    height:  100%;
+    overflow: auto;
+    padding-top: 4px;
+}
+
+.capacity-expand-collapse
+{
+    background-repeat: no-repeat;
+    background-position: center;
+    width: 19px;
+    height: 19px;
+    cursor: pointer;
+}
+
+.grouped-progress-control
+{
+    margin-left: 5px;
+    margin-right: 5px;
+    margin-bottom: 5px;
+}
+
+.capacity-pane-progress-group-heading-table
+{
+    width: 100%;
+    margin: 0 5px 0 5px;
+}
+
+.capacity-pane-progress-expand-collapse-cell
+{
+    vertical-align: top;
+    width: 1%; /* allows the heading cell to expand to fit */
+}
+
+.capacity-pane-progress-group-heading
+{
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.capacity-pane-progress-control
+{
+    padding: 5px;
+    overflow: hidden;
+}
+
+.capacity-pane-progress-group
+{
+    margin-bottom: 10px;
+}
+
+.capacity-days-off
+{
+    display: inline-block;
+    padding-right: 5px;
+    white-space: nowrap;
+}
+
+.activity-grouped-progress-control
+{
+    border-bottom: 1px solid #DDDDDD;
+}
+
+.activity-grouped-progress-control.collapsed
+{
+    border-bottom: none;
+}
+
+.team-capacity-control
+{
+    border-bottom: 1px solid #DDDDDD;
+}
+
+.team-capacity-control.collapsed
+{
+    border-bottom: none;
+}
+
+.user-story-grid-row
+{
+    font-weight: bold;
+}
+
+.days-off-dialog-container
+{
+    padding: 10px 10px 10px 10px;
+}
+
+.days-off-dialog-dates-table-container
+{
+    max-height: 200px;
+    overflow: auto;
+}
+
+.days-off-dialog-dates-table-container > table
+{
+    width: 100%;
+}
+
+.days-off-dialog-icon-header-cell
+{
+    width: 1px;
+}
+
+.days-off-dialog-date-header-cell
+{
+    width: 33%;
+}
+
+.days-off-dialog-days-off-header-cell
+{
+    width: 33%;
+    text-align: right;
+}
+
+.days-off-dialog-link-container
+{
+    padding-top: 10px;
+    padding-left: 3px;
+}
+
+.days-off-dialog-link-container .add-icon
+{
+    margin: 0 4px 0 0;
+}
+
+.days-off-dialog-days-off-count
+{
+    text-align: right;
+}
+
+.days-off-dialog-total-days-off-container
+{
+    text-align: right;
+    float: right;
+    font-weight: bold;
+}
+
+.days-off-dialog-total-days-off-text
+{
+    display: inline-block;
+}
+
+.days-off-dialog-total-days-off-count
+{
+    padding-left: 3px;
+    min-width: 30px;
+    display: inline-block;
+}
+
+/* ==============================================================*/
+/*save discard control styles*/
+/* ==============================================================*/
+
+.save-discard-save-button
+{
+    margin-right: 10px;
+}
+
+.save-discard-control
+{
+    padding-top: 10px;
+    padding-bottom: 10px;
+    float:left;
+}
+
+.hub-view.board-view .hub-title,
+.hub-view.backlog-view .hub-title
+{
+    padding-right:400px;
+}
+
+/* ==============================================================*/
+/*chart control styles*/
+/* ==============================================================*/
+
+/*
+a Class for the small chart container 
+*/
+.small-chart-container 
+{
+    height: 40px;
+    width: 140px;
+}
+
+.small-chart-group-container
+{
+    position: absolute;
+    top: 5px; /* compensate for padding in hub-title */
+    right: 20px;
+}
+
+.sprint-title-right-container .small-chart-container
+{
+    float:right;
+}
+
+.small-chart-group-container .small-chart-container
+{
+    float:left;
+}
+
+/*
+a class for large chart container
+*/
+.large-chart-container
+{
+    overflow: hidden; /*prevent scroll bars*/    
+}
+
+/* Displays an operation in progress indicator on a given container */
+.in-progress-container
+{
+    /* TODO (bamodio): Get rid of this style and use the JS StatusIndicator control instead, this will improve maintainability */
+    background-image: url('../../_content/big-progress.gif') ;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Sprint Dates control */
+.sprint-date.dates-set:hover {
+    color: #007acc;
+    cursor: pointer;
+}
+

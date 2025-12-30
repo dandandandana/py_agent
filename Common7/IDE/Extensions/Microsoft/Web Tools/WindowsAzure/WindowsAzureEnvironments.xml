@@ -1,0 +1,266 @@
+﻿<AzureEnvironments xmlns="http://schemas.datacontract.org/2004/07/Microsoft.WindowsAzure.Client" xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+
+  <AzureEnvironment>
+    <Hostname>management.core.windows.net</Hostname>
+    <AzureWebsiteDomain>azurewebsites.net</AzureWebsiteDomain>
+    <AzureWebsiteLocations>
+      <AzureEnvironmentLocation>
+        <InvariantName>east asia</InvariantName>
+      </AzureEnvironmentLocation>
+      <AzureEnvironmentLocation>
+        <InvariantName>east us</InvariantName>
+      </AzureEnvironmentLocation>
+      <AzureEnvironmentLocation>
+        <InvariantName>north europe</InvariantName>
+      </AzureEnvironmentLocation>
+      <AzureEnvironmentLocation>
+        <InvariantName>west europe</InvariantName>
+      </AzureEnvironmentLocation>
+      <AzureEnvironmentLocation>
+        <InvariantName>west us</InvariantName>
+      </AzureEnvironmentLocation>
+    </AzureWebsiteLocations>
+    <ClearDBLocations>
+      <AzureEnvironmentLocation>
+        <InvariantName>east asia</InvariantName>
+      </AzureEnvironmentLocation>
+      <AzureEnvironmentLocation>
+        <InvariantName>east us</InvariantName>
+      </AzureEnvironmentLocation>
+      <AzureEnvironmentLocation>
+        <InvariantName>north europe</InvariantName>
+      </AzureEnvironmentLocation>
+      <AzureEnvironmentLocation>
+        <InvariantName>west europe</InvariantName>
+      </AzureEnvironmentLocation>
+      <AzureEnvironmentLocation>
+        <InvariantName>west us</InvariantName>
+      </AzureEnvironmentLocation>
+    </ClearDBLocations>
+    <SqlAzureDomain>database.windows.net</SqlAzureDomain>
+    <SqlAzureLocations>
+      <AzureEnvironmentLocation>
+        <InvariantName>east asia</InvariantName>
+      </AzureEnvironmentLocation>
+      <AzureEnvironmentLocation>
+        <InvariantName>east us</InvariantName>
+      </AzureEnvironmentLocation>
+      <AzureEnvironmentLocation>
+        <InvariantName>north europe</InvariantName>
+      </AzureEnvironmentLocation>
+      <AzureEnvironmentLocation>
+        <InvariantName>west europe</InvariantName>
+      </AzureEnvironmentLocation>
+      <AzureEnvironmentLocation>
+        <InvariantName>west us</InvariantName>
+      </AzureEnvironmentLocation>
+    </SqlAzureLocations>
+    <AzurePortalDomain>manage.windowsazure.com</AzurePortalDomain>
+    <AzurePortalLinks>
+      <Link>
+        <LinkId>configure</LinkId>
+        <Destination>/#Workspaces/WebsiteExtension/Website/{0}/configure</Destination>
+      </Link>
+      <Link>
+        <LinkId>dashboard</LinkId>
+        <Destination>/#Workspaces/WebsiteExtension/Website/{0}/dashboard</Destination>
+      </Link>
+      <Link>
+        <LinkId>monitoring</LinkId>
+        <Destination>/#Workspaces/WebsiteExtension/Website/{0}/monitoring</Destination>
+      </Link>
+      <Link>
+        <LinkId>scale</LinkId>
+        <Destination>/#Workspaces/WebsiteExtension/Website/{0}/scale</Destination>
+      </Link>
+      <Link>
+        <LinkId>store</LinkId>
+        <Destination>/#Workspaces/StoreExtension/openStore</Destination>
+      </Link>
+    </AzurePortalLinks>
+    <AzureWebSiteDefaultLocation>
+      <InvariantName>west us</InvariantName>
+    </AzureWebSiteDefaultLocation>
+  </AzureEnvironment>
+
+  <AzureEnvironment>
+    <Hostname>managementnext.rdfetest.dnsdemo4.com</Hostname>
+    <AzureWebsiteDomain>antares-int.windows-int.net</AzureWebsiteDomain>
+    <AzureWebsiteLocations>
+      <AzureEnvironmentLocation>
+        <InvariantName>north europe</InvariantName>
+      </AzureEnvironmentLocation>
+      <AzureEnvironmentLocation>
+        <InvariantName>south central us</InvariantName>
+      </AzureEnvironmentLocation>
+    </AzureWebsiteLocations>
+    <ClearDBLocations>
+      <AzureEnvironmentLocation>
+        <InvariantName>east asia</InvariantName>
+      </AzureEnvironmentLocation>
+      <AzureEnvironmentLocation>
+        <InvariantName>east us</InvariantName>
+      </AzureEnvironmentLocation>
+      <AzureEnvironmentLocation>
+        <InvariantName>north europe</InvariantName>
+      </AzureEnvironmentLocation>
+      <AzureEnvironmentLocation>
+        <InvariantName>west europe</InvariantName>
+      </AzureEnvironmentLocation>
+      <AzureEnvironmentLocation>
+        <InvariantName>west us</InvariantName>
+      </AzureEnvironmentLocation>
+    </ClearDBLocations>
+    <SqlAzureDomain>ssmsawacluster4.windowsazure.mscds.com</SqlAzureDomain>
+    <SqlAzureLocations>
+      <AzureEnvironmentLocation>
+        <InvariantName>north central us</InvariantName>
+      </AzureEnvironmentLocation>
+    </SqlAzureLocations>
+    <AzurePortalDomain>auxnext.windows.azure-test.net</AzurePortalDomain>
+    <AzurePortalLinks>
+      <Link>
+        <LinkId>configure</LinkId>
+        <Destination>/#Workspaces/WebsiteExtension/Website/{0}/configure</Destination>
+      </Link>
+      <Link>
+        <LinkId>dashboard</LinkId>
+        <Destination>/#Workspaces/WebsiteExtension/Website/{0}/dashboard</Destination>
+      </Link>
+      <Link>
+        <LinkId>monitoring</LinkId>
+        <Destination>/#Workspaces/WebsiteExtension/Website/{0}/monitoring</Destination>
+      </Link>
+      <Link>
+        <LinkId>scale</LinkId>
+        <Destination>/#Workspaces/WebsiteExtension/Website/{0}/scale</Destination>
+      </Link>
+      <Link>
+        <LinkId>store</LinkId>
+        <Destination>/#Workspaces/StoreExtension/openStore</Destination>
+      </Link>
+    </AzurePortalLinks>
+    <AzureWebSiteDefaultLocation>
+       <InvariantName>north europe</InvariantName>
+    </AzureWebSiteDefaultLocation>
+  </AzureEnvironment>
+  
+  <AzureEnvironment>
+    <Hostname>management.rdfetest.dnsdemo4.com</Hostname>
+    <AzureWebsiteDomain>antdir0.antares-test.windows-int.net</AzureWebsiteDomain>
+    <AzureWebsiteLocations>
+      <AzureEnvironmentLocation>
+        <InvariantName>north europe</InvariantName>
+      </AzureEnvironmentLocation>
+      <AzureEnvironmentLocation>
+        <InvariantName>south central us</InvariantName>
+      </AzureEnvironmentLocation>
+    </AzureWebsiteLocations>
+    <ClearDBLocations>
+      <AzureEnvironmentLocation>
+        <InvariantName>north europe</InvariantName>
+      </AzureEnvironmentLocation>
+      <AzureEnvironmentLocation>
+        <InvariantName>south central us</InvariantName>
+      </AzureEnvironmentLocation>
+      <AzureEnvironmentLocation>
+        <InvariantName>west us</InvariantName>
+      </AzureEnvironmentLocation>
+    </ClearDBLocations>
+    <SqlAzureDomain>bigbean.windowsazure.mscds.com</SqlAzureDomain>
+    <SqlAzureLocations>
+      <AzureEnvironmentLocation>
+        <InvariantName>east us</InvariantName>
+      </AzureEnvironmentLocation>
+    </SqlAzureLocations>
+    <AzurePortalDomain>auxcurrent.windows.azure-test.net</AzurePortalDomain>
+    <AzurePortalLinks>
+      <Link>
+        <LinkId>configure</LinkId>
+        <Destination>/#Workspaces/WebsiteExtension/Website/{0}/configure</Destination>
+      </Link>
+      <Link>
+        <LinkId>dashboard</LinkId>
+        <Destination>/#Workspaces/WebsiteExtension/Website/{0}/dashboard</Destination>
+      </Link>
+      <Link>
+        <LinkId>monitoring</LinkId>
+        <Destination>/#Workspaces/WebsiteExtension/Website/{0}/monitoring</Destination>
+      </Link>
+      <Link>
+        <LinkId>scale</LinkId>
+        <Destination>/#Workspaces/WebsiteExtension/Website/{0}/scale</Destination>
+      </Link>
+      <Link>
+        <LinkId>store</LinkId>
+        <Destination>/#Workspaces/StoreExtension/openStore</Destination>
+      </Link>
+    </AzurePortalLinks>
+    <AzureWebSiteDefaultLocation>
+      <InvariantName>north europe</InvariantName>
+    </AzureWebSiteDefaultLocation>
+  </AzureEnvironment>
+  
+  <AzureEnvironment>
+    <Hostname>management-preview.core.windows-int.net</Hostname>
+    <AzureWebsiteDomain>ant-intapp.windows-int.net</AzureWebsiteDomain>
+    <AzureWebsiteLocations>
+      <AzureEnvironmentLocation>
+        <InvariantName>east us</InvariantName>
+      </AzureEnvironmentLocation>
+      <AzureEnvironmentLocation>
+        <InvariantName>west us</InvariantName>
+      </AzureEnvironmentLocation>
+    </AzureWebsiteLocations>
+    <ClearDBLocations>
+      <AzureEnvironmentLocation>
+        <InvariantName>east asia</InvariantName>
+      </AzureEnvironmentLocation>
+      <AzureEnvironmentLocation>
+        <InvariantName>east us</InvariantName>
+      </AzureEnvironmentLocation>
+      <AzureEnvironmentLocation>
+        <InvariantName>north europe</InvariantName>
+      </AzureEnvironmentLocation>
+      <AzureEnvironmentLocation>
+        <InvariantName>west europe</InvariantName>
+      </AzureEnvironmentLocation>
+      <AzureEnvironmentLocation>
+        <InvariantName>west us</InvariantName>
+      </AzureEnvironmentLocation>
+    </ClearDBLocations>
+    <SqlAzureDomain>sqldogfood.sqlazurelabs.com</SqlAzureDomain>
+    <SqlAzureLocations>
+      <AzureEnvironmentLocation>
+        <InvariantName>northwest us</InvariantName>
+      </AzureEnvironmentLocation>
+    </SqlAzureLocations>
+        <AzurePortalDomain>windows.azure-preview.com</AzurePortalDomain>
+    <AzurePortalLinks>
+      <Link>
+        <LinkId>configure</LinkId>
+        <Destination>/#Workspaces/WebsiteExtension/Website/{0}/configure</Destination>
+      </Link>
+      <Link>
+        <LinkId>dashboard</LinkId>
+        <Destination>/#Workspaces/WebsiteExtension/Website/{0}/dashboard</Destination>
+      </Link>
+      <Link>
+        <LinkId>monitoring</LinkId>
+        <Destination>/#Workspaces/WebsiteExtension/Website/{0}/monitoring</Destination>
+      </Link>
+      <Link>
+        <LinkId>scale</LinkId>
+        <Destination>/#Workspaces/WebsiteExtension/Website/{0}/scale</Destination>
+      </Link>
+      <Link>
+        <LinkId>store</LinkId>
+        <Destination>/#Workspaces/StoreExtension/openStore</Destination>
+      </Link>
+    </AzurePortalLinks>
+    <AzureWebSiteDefaultLocation>
+      <InvariantName>east us</InvariantName>
+    </AzureWebSiteDefaultLocation>
+  </AzureEnvironment>
+  
+</AzureEnvironments>

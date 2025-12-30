@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Baseline xmlns="http://schemas.microsoft.com/vs/profiler/PerfCounters/1.0">
+  <Category _locID="category.General" _locAttrData="Name" Name="常规">
+	<Counter _locID="counter.InstructionsRetired" _locAttrData="DisplayName, Description" Name="InstructionsRetired" Description="该事件对已撤消的指令进行计数。" Reload="100000" DisplayName="Instructions Retired"/>
+
+	<Counter _locID="counter.NonHaltedCycles" _locAttrData="DisplayName, Description" Name="NonHaltedCycles" Description="该事件对特定核心上的时钟信号正在运行(未暂停)时的核心时钟周期进行计数。" Reload="100000" DisplayName="Non Halted Cycles"/>
+  </Category>
+
+  <Category _locID="category.MemoryEvents" _locAttrData="Name" Name="内存事件">
+	<Counter _locID="counter.L2References" _locAttrData="DisplayName, Description" Name="L2References" Description="此事件对来自核心的、引用 L2 级缓存中的缓存行的每个请求进行计数。" Reload="100000" DisplayName="L2 References"/>
+
+	<Counter _locID="counter.L2Misses" _locAttrData="DisplayName, Description" Name="L2Misses" Description="此事件对引用 L2 级缓存时的每个缓存未命中进行计数" Reload="100000" DisplayName="L2 Misses"/>
+  </Category>
+
+  <Category _locID="category.FrontEndEvents" _locAttrData="Name" Name="前端事件">
+	<Counter _locID="counter.ITLBMisses" _locAttrData="DisplayName, Description" Name="ITLBMisses" Description="该事件对指令转换旁视缓冲(Instruction Translation Lookaside Buffer，ITLB)的未命中进行计数。" Reload="100000" DisplayName="ITLB Misses"/>
+  </Category>
+
+  <Category _locID="category.BranchEvents" _locAttrData="Name" Name="分支事件">
+	<Counter _locID="counter.BranchesRetired" _locAttrData="DisplayName, Description" Name="BranchesRetired" Description="该事件对已撤消的分支指令进行计数。" Reload="100000" DisplayName="Branches Retired"/>
+
+	<Counter _locID="counter.MispredictedBranches" _locAttrData="DisplayName, Description" Name="MispredictedBranches" Description="该事件对已撤消的误报分支指令进行计数。" Reload="100000" DisplayName="Mispredicted Branches"/>
+</Category>
+
+</Baseline>

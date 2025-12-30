@@ -1,0 +1,126 @@
+﻿.hub-pivot > .cutomFilters
+{
+    position: relative;
+    top: 4px;
+    right: 20px;
+    font-size: 12px;
+    float: right;   
+}
+
+#test-run-filter span
+{
+    text-decoration: none;
+    padding-right: 3px;
+    vertical-align: middle;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#test-run-filter span.filterLabel
+{
+    color: #808080; /*[{plugin-inactive-color}]*/
+}
+#intermittenterrordetails {
+    border:none;
+}
+
+#test-run-filter span.text
+{
+    font-weight: 600;
+}
+
+#topbandtext {
+    float: left;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    -o-text-overflow: ellipsis;
+    white-space: nowrap;
+    width: auto;
+    max-width:85%;
+}
+
+#topbandlinks {
+}
+
+#headerdiv {
+    overflow:hidden;
+    text-overflow: ellipsis;
+    -o-text-overflow: ellipsis;
+    white-space: nowrap;
+    background-color: #fcf7cd;
+    empty-cells:hide;
+    border:1px solid #d46b12;
+    color:#212121;
+    text-align:left;
+    height:27px;
+    padding:4px 4px 4px 10px;
+    margin:5px 10px 5px 10px;
+}
+
+.test-outcome
+{
+    height: 17px;
+    width: 2px;
+    float: left;
+}
+
+.icon-test-aborted
+{
+    background: url('../_content/Images/TestAborted.png') no-repeat 0px 0px !important; /*[url({TestAborted}) no-repeat 0px 0px !important]*/
+}
+
+.test-outcome-0, .test-outcome-1
+{
+    background-color:#808080;
+}
+.test-outcome-2
+{
+    background-color:#6699CC;
+}
+.test-outcome-3, .test-outcome-5, .test-outcome-6
+{
+    background-color:#FF3333;
+}
+.test-outcome-4
+{
+    background-color:#669933;
+}
+
+.test-outcome-status-text
+{
+    margin-left: 10px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    display: block;
+}
+.tree-view {
+    margin-top: 8px;
+}
+
+.hub-pivot-content {
+    overflow: hidden;
+}
+#grid-host{
+    position: absolute;
+    top: 38px; /* height of toolbar*/
+    bottom: 0px;
+    width: 100%;
+}
+.grid {
+    height: 100%;
+}
+.left-hub-content {
+    top: 15px;
+}
+.left-hub-content:hover {
+    overflow-y: auto;
+}
+.hub-view.explorer {
+    top: 0px;
+}
+.main-container > .main .tree-view > ul.tree-children > li.node > a.node-link > div.node-content {
+    color: #000000 !Important; /*[{plugin-color} !Important]*/
+    font-weight: bold;
+}

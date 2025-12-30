@@ -1,0 +1,452 @@
+﻿<?xml version="1.0" encoding="utf-8"?>    
+<CounterSet Name="SharePoint 2010 WFE" CounterSetType="Fixed" LocId="CounterSet_SharePoint2010WFE" >
+      <CounterCategories>
+        <CounterCategory Name=".NET CLR Networking">
+          <Counters>
+            <Counter Name="Bytes Received" />
+            <Counter Name="Bytes Sent" />
+            <Counter Name="Connections Established" />
+            <Counter Name="Datagrams Received" />
+            <Counter Name="Datagrams Sent" />
+          </Counters>
+          <Instances>
+            <Instance Name="_global_" />
+          </Instances>
+        </CounterCategory>
+        <CounterCategory Name=".NET CLR Memory">
+          <Counters>
+            <Counter Name="# Bytes in all Heaps" />
+            <Counter Name="# GC Handles" />
+            <Counter Name="# Gen 0 Collections" />
+            <Counter Name="# Gen 1 Collections" />
+            <Counter Name="# Gen 2 Collections" />
+            <Counter Name="# Induced GC" />
+            <Counter Name="# of Pinned Objects" />
+            <Counter Name="# of Sink Blocks in use" />
+            <Counter Name="# Total committed Bytes" />
+            <Counter Name="# Total reserved Bytes" />
+            <Counter Name="% Time in GC" />
+            <Counter Name="Allocated Bytes/sec" />
+            <Counter Name="Finalization Survivors" />
+            <Counter Name="Gen 0 heap size" />
+            <Counter Name="Gen 0 Promoted Bytes/Sec" />
+            <Counter Name="Gen 1 heap size" />
+            <Counter Name="Gen 1 Promoted Bytes/Sec" />
+            <Counter Name="Gen 2 heap size" />
+            <Counter Name="Large Object Heap size" />
+            <Counter Name="Process ID" />
+            <Counter Name="Promoted Finalization-Memory from Gen 0" />
+            <Counter Name="Promoted Memory from Gen 0" />
+            <Counter Name="Promoted Memory from Gen 1" />
+          </Counters>
+          <Instances>
+            <Instance Name="w3wp" />
+          </Instances>
+        </CounterCategory>
+        <CounterCategory Name="Network Interface">
+          <Counters>
+            <Counter Name="Bytes Received/sec" />
+            <Counter Name="Bytes Sent/sec" />
+            <Counter Name="Current Bandwidth" />
+            <Counter Name="Output Queue Length">
+              <ThresholdRules>
+                <ThresholdRule Classname="Microsoft.VisualStudio.TestTools.WebStress.Rules.ThresholdRuleCompareConstant, Microsoft.VisualStudio.QualityTools.LoadTest, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+                  <RuleParameters>
+                    <RuleParameter Name="AlertIfOver" Value="True" />
+                    <RuleParameter Name="WarningThreshold" Value="2" />
+                    <RuleParameter Name="CriticalThreshold" Value="5" />
+                  </RuleParameters>
+                </ThresholdRule>
+              </ThresholdRules>
+            </Counter>
+            <Counter Name="Packets Received/sec" />
+            <Counter Name="Packets Sent/sec" />
+          </Counters>
+          <Instances>
+            <Instance Name="*" />
+          </Instances>
+        </CounterCategory>
+        <CounterCategory Name="PhysicalDisk">
+          <Counters>
+            <Counter Name="% Disk Read Time" />
+            <Counter Name="% Disk Time" />
+            <Counter Name="% Disk Write Time" />
+            <Counter Name="% Idle Time" />
+            <Counter Name="Avg. Disk Bytes/Read" />
+            <Counter Name="Avg. Disk Bytes/Transfer" />
+            <Counter Name="Avg. Disk Bytes/Write" />
+            <Counter Name="Avg. Disk Queue Length">
+              <ThresholdRules>
+                <ThresholdRule Classname="Microsoft.VisualStudio.TestTools.WebStress.Rules.ThresholdRuleCompareConstant, Microsoft.VisualStudio.QualityTools.LoadTest, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+                  <RuleParameters>
+                    <RuleParameter Name="AlertIfOver" Value="True" />
+                    <RuleParameter Name="WarningThreshold" Value="10" />
+                    <RuleParameter Name="CriticalThreshold" Value="15" />
+                  </RuleParameters>
+                </ThresholdRule>
+              </ThresholdRules>
+            </Counter>
+            <Counter Name="Avg. Disk Read Queue Length" />
+            <Counter Name="Avg. Disk sec/Read" />
+            <Counter Name="Avg. Disk sec/Transfer" />
+            <Counter Name="Avg. Disk sec/Write" />
+            <Counter Name="Avg. Disk Write Queue Length" />
+            <Counter Name="Current Disk Queue Length" />
+            <Counter Name="Disk Bytes/sec" />
+            <Counter Name="Disk Read Bytes/sec" />
+            <Counter Name="Disk Reads/sec" />
+            <Counter Name="Disk Transfers/sec" />
+            <Counter Name="Disk Write Bytes/sec" />
+            <Counter Name="Disk Writes/sec" />
+            <Counter Name="Split IO/Sec" />
+          </Counters>
+          <Instances>
+            <Instance Name="*" />
+          </Instances>
+        </CounterCategory>
+        <CounterCategory Name="Process">
+          <Counters>
+            <Counter Name="% Processor Time" />
+            <Counter Name="Page Faults/sec" />
+            <Counter Name="Page File Bytes" />
+            <Counter Name="Page File Bytes Peak" />
+            <Counter Name="Private Bytes" />
+            <Counter Name="Virtual Bytes" />
+            <Counter Name="Virtual Bytes Peak" />
+            <Counter Name="Working Set" />
+            <Counter Name="Working Set Peak" />
+          </Counters>
+          <Instances>
+            <Instance Name="lsass" />
+            <Instance Name="w3wp" />
+            <Instance Name="OWSTIMER" />
+          </Instances>
+        </CounterCategory>
+        <CounterCategory Name="SharePoint Foundation">
+          <Counters>
+            <Counter Name="Active Heap Count" />
+            <Counter Name="Active Threads" />
+            <Counter Name="Current Page Requests" />
+            <Counter Name="Executing Sql Queries" />
+            <Counter Name="Executing Time/Page Request" />
+            <Counter Name="Global Heap Size" />
+            <Counter Name="Incoming Page Requests Rate" />
+            <Counter Name="Native Heap Count" />
+            <Counter Name="Native Heap Size" />
+            <Counter Name="Object Cache Always Live Count" />
+            <Counter Name="Object Cache Always Live Size" />
+            <Counter Name="Object Cache Expired Count" />
+            <Counter Name="Object Cache Expired Size" />
+            <Counter Name="Object Cache GC Count" />
+            <Counter Name="Object Cache GC Size" />
+            <Counter Name="Object Cache Hit Count" />
+            <Counter Name="Object Cache Live Count" />
+            <Counter Name="Object Cache Live Size" />
+            <Counter Name="Object Cache Miss Count" />
+            <Counter Name="Object Cache Resurrected Count" />
+            <Counter Name="Reject Page Requests Rate" />
+            <Counter Name="Responded Page Requests Rate" />
+            <Counter Name="Sql Query Executing  time" />
+          </Counters>
+          <Instances>
+            <Instance Name="*" />
+          </Instances>
+        </CounterCategory>
+        <CounterCategory Name=".NET CLR Interop">
+          <Counters>
+            <Counter Name="# of CCWs" />
+            <Counter Name="# of marshalling" />
+            <Counter Name="# of Stubs" />
+          </Counters>
+          <Instances>
+            <Instance Name="_Global_" />
+          </Instances>
+        </CounterCategory>
+        <CounterCategory Name=".NET CLR JIT">
+          <Counters>
+            <Counter Name="# of Methods Jitted" />
+            <Counter Name="% Time in Jit">
+              <ThresholdRules>
+                <ThresholdRule Classname="Microsoft.VisualStudio.TestTools.WebStress.Rules.ThresholdRuleCompareConstant, Microsoft.VisualStudio.QualityTools.LoadTest">
+                  <RuleParameters>
+                    <RuleParameter Name="AlertIfOver" Value="True" />
+                    <RuleParameter Name="WarningThreshold" Value="25" />
+                    <RuleParameter Name="CriticalThreshold" Value="50" />
+                  </RuleParameters>
+                </ThresholdRule>
+              </ThresholdRules>
+            </Counter>
+          </Counters>
+          <Instances>
+            <Instance Name="_Global_" />
+          </Instances>
+        </CounterCategory>
+        <CounterCategory Name=".NET CLR Loading">
+          <Counters>
+            <Counter Name="Bytes in Loader Heap" />
+            <Counter Name="Current appdomains" />
+            <Counter Name="Current Assemblies" />
+            <Counter Name="Current Classes Loaded" />
+            <Counter Name="Rate of appdomains" />
+            <Counter Name="Rate of appdomains unloaded" />
+            <Counter Name="Total # of Load Failures" />
+            <Counter Name="Rate of Assemblies" />
+            <Counter Name="Rate of Classes Loaded" />
+          </Counters>
+          <Instances>
+            <Instance Name="_Global_" />
+          </Instances>
+        </CounterCategory>
+        <CounterCategory Name=".NET CLR LocksAndThreads">
+          <Counters>
+            <Counter Name="# of current logical Threads" />
+            <Counter Name="# of current physical Threads" />
+            <Counter Name="Contention Rate / sec">
+              <ThresholdRules>
+                <ThresholdRule Classname="Microsoft.VisualStudio.TestTools.WebStress.Rules.ThresholdRuleCompareConstant, Microsoft.VisualStudio.QualityTools.LoadTest">
+                  <RuleParameters>
+                    <RuleParameter Name="AlertIfOver" Value="True" />
+                    <RuleParameter Name="WarningThreshold" Value="10" />
+                    <RuleParameter Name="CriticalThreshold" Value="100" />
+                  </RuleParameters>
+                </ThresholdRule>
+              </ThresholdRules>
+            </Counter>
+            <Counter Name="Current Queue Length">
+              <ThresholdRules>
+                <ThresholdRule Classname="Microsoft.VisualStudio.TestTools.WebStress.Rules.ThresholdRuleCompareConstant, Microsoft.VisualStudio.QualityTools.LoadTest">
+                  <RuleParameters>
+                    <RuleParameter Name="AlertIfOver" Value="True" />
+                    <RuleParameter Name="WarningThreshold" Value="5" />
+                    <RuleParameter Name="CriticalThreshold" Value="10" />
+                  </RuleParameters>
+                </ThresholdRule>
+              </ThresholdRules>
+            </Counter>
+          </Counters>
+          <Instances>
+            <Instance Name="_Global_" />
+          </Instances>
+        </CounterCategory>
+        <CounterCategory Name=".NET CLR Memory">
+          <Counters>
+            <Counter Name="# Bytes in all Heaps" />
+            <Counter Name="# GC Handles" />
+            <Counter Name="# Gen 0 Collections" />
+            <Counter Name="# Gen 1 Collections" />
+            <Counter Name="# Gen 2 Collections" />
+            <Counter Name="# Induced GC" />
+            <Counter Name="# of Pinned Objects" />
+            <Counter Name="# of Sink Blocks in use" />
+            <Counter Name="# Total committed Bytes" />
+            <Counter Name="# Total reserved Bytes" />
+            <Counter Name="% Time in GC">
+              <ThresholdRules>
+                <ThresholdRule Classname="Microsoft.VisualStudio.TestTools.WebStress.Rules.ThresholdRuleCompareConstant, Microsoft.VisualStudio.QualityTools.LoadTest">
+                  <RuleParameters>
+                    <RuleParameter Name="AlertIfOver" Value="True" />
+                    <RuleParameter Name="WarningThreshold" Value="10" />
+                    <RuleParameter Name="CriticalThreshold" Value="25" />
+                  </RuleParameters>
+                </ThresholdRule>
+              </ThresholdRules>
+            </Counter>
+            <Counter Name="Gen 0 heap size" />
+            <Counter Name="Gen 1 heap size" />
+            <Counter Name="Gen 2 heap size" />
+            <Counter Name="Large Object Heap size" />
+          </Counters>
+          <Instances>
+            <Instance Name="_Global_" />
+          </Instances>
+        </CounterCategory>
+        <CounterCategory Name=".NET CLR Remoting">
+          <Counters>
+            <Counter Name="Remote Calls/sec" />
+            <Counter Name="Total Remote Calls" />
+          </Counters>
+          <Instances>
+            <Instance Name="_Global_" />
+          </Instances>
+        </CounterCategory>
+        <CounterCategory Name=".NET CLR Security">
+          <Counters>
+            <Counter Name="% Time in RT checks">
+              <ThresholdRules>
+                <ThresholdRule Classname="Microsoft.VisualStudio.TestTools.WebStress.Rules.ThresholdRuleCompareConstant, Microsoft.VisualStudio.QualityTools.LoadTest">
+                  <RuleParameters>
+                    <RuleParameter Name="AlertIfOver" Value="True" />
+                    <RuleParameter Name="WarningThreshold" Value="5" />
+                    <RuleParameter Name="CriticalThreshold" Value="10" />
+                  </RuleParameters>
+                </ThresholdRule>
+              </ThresholdRules>
+            </Counter>
+            <Counter Name="Stack Walk Depth" />
+            <Counter Name="Total Runtime Checks" />
+          </Counters>
+          <Instances>
+            <Instance Name="_Global_" />
+          </Instances>
+        </CounterCategory>
+        <CounterCategory Name="Memory">
+          <Counters>
+            <Counter Name="% Committed Bytes In Use" />
+            <Counter Name="Available MBytes" />
+            <ThresholdRules>
+              <ThresholdRule Classname="Microsoft.VisualStudio.TestTools.WebStress.Rules.ThresholdRuleCompareConstant, Microsoft.VisualStudio.QualityTools.LoadTest, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+                <RuleParameters>
+                  <RuleParameter Name="AlertIfOver" Value="False" />
+                  <RuleParameter Name="WarningThreshold" Value="512" />
+                  <RuleParameter Name="CriticalThreshold" Value="512" />
+                </RuleParameters>
+              </ThresholdRule>
+            </ThresholdRules>
+            <Counter Name="Page Faults/sec" />
+            <Counter Name="Pages/sec" />
+            <Counter Name="Pool Paged Bytes" />
+            <Counter Name="Pool Nonpaged bytes" />
+          </Counters>
+        </CounterCategory>
+        <CounterCategory Name="Processor">
+          <Counters>
+            <Counter Name="% Processor Time">
+              <ThresholdRules>
+                <ThresholdRule Classname="Microsoft.VisualStudio.TestTools.WebStress.Rules.ThresholdRuleCompareConstant, Microsoft.VisualStudio.QualityTools.LoadTest">
+                  <RuleParameters>
+                    <RuleParameter Name="AlertIfOver" Value="True" />
+                    <RuleParameter Name="WarningThreshold" Value="80" />
+                    <RuleParameter Name="CriticalThreshold" Value="95" />
+                  </RuleParameters>
+                </ThresholdRule>
+              </ThresholdRules>
+            </Counter>
+            <Counter Name="% Privileged Time" />
+            <Counter Name="% User Time" />
+          </Counters>
+          <Instances>
+            <Instance Name="_Total" />
+          </Instances>
+        </CounterCategory>
+        <CounterCategory Name="System">
+          <Counters>
+            <Counter Name="Context Switches/sec" />
+            <Counter Name="Processes" />
+            <Counter Name="Processor Queue Length" />
+            <Counter Name="Threads" />
+          </Counters>
+        </CounterCategory>
+        <CounterCategory Name="ASP.NET">
+          <Counters>
+            <Counter Name="Application Restarts" />
+            <Counter Name="Applications Running" />
+            <Counter Name="Audit Failure Events Raised" />
+            <Counter Name="Audit Success Events Raised" />
+            <Counter Name="Error Events Raised" />
+            <Counter Name="Infrastructure Error Events Raised" />
+            <Counter Name="Request Error Events Raised" />
+            <Counter Name="Request Execution Time" />
+            <Counter Name="Request Wait Time">
+              <ThresholdRules>
+                <ThresholdRule Classname="Microsoft.VisualStudio.TestTools.WebStress.Rules.ThresholdRuleCompareConstant, Microsoft.VisualStudio.QualityTools.LoadTest">
+                  <RuleParameters>
+                    <RuleParameter Name="AlertIfOver" Value="True" />
+                    <RuleParameter Name="WarningThreshold" Value="500" />
+                    <RuleParameter Name="CriticalThreshold" Value="1000" />
+                  </RuleParameters>
+                </ThresholdRule>
+              </ThresholdRules>
+            </Counter>
+            <Counter Name="Requests Current" />
+            <Counter Name="Requests Disconnected" />
+            <Counter Name="Requests Queued">
+              <ThresholdRules>
+                <ThresholdRule Classname="Microsoft.VisualStudio.TestTools.WebStress.Rules.ThresholdRuleCompareConstant, Microsoft.VisualStudio.QualityTools.LoadTest">
+                  <RuleParameters>
+                    <RuleParameter Name="AlertIfOver" Value="True" />
+                    <RuleParameter Name="WarningThreshold" Value="1" />
+                    <RuleParameter Name="CriticalThreshold" Value="10" />
+                  </RuleParameters>
+                </ThresholdRule>
+              </ThresholdRules>
+            </Counter>
+            <Counter Name="Requests Rejected" />
+            <Counter Name="State Server Sessions Abandoned" />
+            <Counter Name="State Server Sessions Active" />
+            <Counter Name="State Server Sessions Timed Out" />
+            <Counter Name="State Server Sessions Total" />   
+            <Counter Name="Worker Process Restarts" />
+            <Counter Name="Worker Processes Running" />
+          </Counters>
+        </CounterCategory>
+        <CounterCategory Name="ASP.NET Applications">
+          <Counters>
+            <Counter Name="Anonymous Requests/Sec" />
+            <Counter Name="Cache API Entries" />
+            <Counter Name="Cache API Hit Ratio" />
+            <Counter Name="Cache API Turnover Rate" />
+            <Counter Name="Cache Total Entries" />
+            <Counter Name="Cache Total Hit Ratio" />
+            <Counter Name="Cache Total Turnover Rate" />
+            <Counter Name="Compilations Total" />
+            <Counter Name="Debugging Requests" />
+            <Counter Name="Errors Total/Sec">
+              <ThresholdRules>
+                <ThresholdRule Classname="Microsoft.VisualStudio.TestTools.WebStress.Rules.ThresholdRuleCompareCounters, Microsoft.VisualStudio.QualityTools.LoadTest">
+                  <RuleParameters>
+                    <RuleParameter Name="AlertIfOver" Value="True" />
+                    <RuleParameter Name="WarningThreshold" Value="0.01" />
+                    <RuleParameter Name="CriticalThreshold" Value="0.10" />
+                    <RuleParameter Name="DependentCounter" Value="Requests/Sec" />
+                  </RuleParameters>
+                </ThresholdRule>
+              </ThresholdRules>
+            </Counter>
+            <Counter Name="Errors Unhandled During Execution/Sec">
+              <ThresholdRules>
+                <ThresholdRule Classname="Microsoft.VisualStudio.TestTools.WebStress.Rules.ThresholdRuleCompareCounters, Microsoft.VisualStudio.QualityTools.LoadTest">
+                  <RuleParameters>
+                    <RuleParameter Name="AlertIfOver" Value="True" />
+                    <RuleParameter Name="WarningThreshold" Value="0.01" />
+                    <RuleParameter Name="CriticalThreshold" Value="0.10" />
+                    <RuleParameter Name="DependentCounter" Value="Requests/Sec" />
+                  </RuleParameters>
+                </ThresholdRule>
+              </ThresholdRules>
+            </Counter>
+            <Counter Name="Output Cache Entries" />
+            <Counter Name="Output Cache Hit Ratio" />
+            <Counter Name="Output Cache Turnover rate" />
+            <Counter Name="Pipeline Instance Count" />
+            <Counter Name="Requests Executing" />
+            <Counter Name="Requests In Application Queue" />
+            <Counter Name="Requests Succeeded" />
+            <Counter Name="Requests/Sec" />
+            <Counter Name="Sessions Active" />
+            <Counter Name="Transactions/Sec" />
+          </Counters>
+          <Instances>
+            <Instance Name="__Total__" />
+          </Instances>
+        </CounterCategory>
+        <CounterCategory Name="Web Service">
+          <Counters>
+            <Counter Name="Bytes Received/sec" />
+            <Counter Name="Bytes Sent/sec" />
+            <Counter Name="Connection Attempts/sec" />
+            <Counter Name="Current Connections" />
+            <Counter Name="Get Requests/sec" />
+            <Counter Name="ISAPI Extension Requests/sec" />
+            <Counter Name="Post Requests/sec" />
+            <Counter Name="Total Method Requests/sec" />
+          </Counters>
+          <Instances>
+            <Instance Name="_Total" />
+          </Instances>
+        </CounterCategory>
+      </CounterCategories>
+      <DefaultCountersForAutomaticGraphs>
+        <DefaultCounter CategoryName="Processor" CounterName="% Processor Time" InstanceName="_Total" GraphName="" />
+        <DefaultCounter CategoryName="Memory" CounterName="Available MBytes" InstanceName="" GraphName="" />
+      </DefaultCountersForAutomaticGraphs>
+    </CounterSet>

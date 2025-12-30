@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CodeSnippets xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
+  <CodeSnippet Format="1.0.0">
+    <Header>
+      <Title>添加 DependencyProperty 注册(附加)</Title>
+      <Author>Microsoft Corporation</Author>
+      <Description>添加注册附加 DependencyProperty 的代码。此代码段必须被添加到从 DependencyObject 派生的类。</Description>
+      <Shortcut>wpfdpa</Shortcut>
+      <SnippetTypes>
+        <SnippetType>Expansion</SnippetType>
+      </SnippetTypes>
+    </Header>
+    <Snippet>
+      <Declarations>
+        <Literal>
+          <ID>propertyType</ID>
+          <ToolTip>替换为属性的类型。</ToolTip>
+          <Default>string</Default>
+        </Literal>
+        <Literal>
+          <ID>propertyName</ID>
+          <ToolTip>替换为属性的名称。</ToolTip>
+          <Default>Prop1</Default>
+        </Literal>
+        <Literal>
+          <ID>defaultValue</ID>
+          <ToolTip>替换为属性的默认值。</ToolTip>
+          <Default>Nothing</Default>
+        </Literal>
+         <Object>
+          <ID>ownertype</ID>
+          <Type>Control</Type>
+          <ToolTip>替换为此代码段要添加到的类的名称。</ToolTip>
+          <Default>Window1</Default>
+        </Object>
+      </Declarations>
+      <Code Language="VB">
+        <![CDATA[
+          Public Shared Function Get$propertyName$(ByVal element As DependencyObject) As $propertyType$
+              If element Is Nothing Then
+                  Throw New ArgumentNullException("element")
+              End If
+
+              Return element.GetValue($propertyName$Property)
+          End Function
+
+          Public Shared Sub Set$propertyName$(ByVal element As DependencyObject, ByVal value As $propertyType$)
+              If element Is Nothing Then
+                  Throw New ArgumentNullException("element")
+              End If
+
+              element.SetValue($propertyName$Property, value)
+          End Sub
+
+          Public Shared ReadOnly $propertyName$Property As _
+                                 DependencyProperty = DependencyProperty.RegisterAttached("$propertyName$", _
+                                 GetType($propertyType$), GetType($ownertype$), _
+                                 New PropertyMetadata($defaultValue$))
+          ]]>
+      </Code>
+    </Snippet>
+  </CodeSnippet>
+</CodeSnippets>

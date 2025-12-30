@@ -1,0 +1,145 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <assembly>
+    <name>Microsoft.VisualStudio.Profiler</name>
+  </assembly>
+  <members>
+    <member name="T:Microsoft.VisualStudio.Profiler.DataCollection">
+      <summary>使用 DataCollection 类，可以通过编程方式控制在分析 .vsp 文件的过程中收集的数据量。要通过编程方式控制数据收集，请在托管代码中使用 DataCollection 类的方法和属性。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.Profiler.DataCollection.CommentMarkAtProfile(System.Int64,System.Int32,System.String!System.Runtime.CompilerServices.IsConst)">
+      <summary>CommentMarkAtProfile 方法在 .vsp 文件中插入时间戳值、数值标记和注释字符串。时间戳值可用于同步外部事件。对包含 CommentMarkAtProfile 函数的线程进行的分析必须为 ON，才能插入标记和注释。</summary>
+      <returns>返回值 MarkOperationResult 是一个枚举。</returns>
+      <param name="timestamp">表示时间戳值的 64 位整数。</param>
+      <param name="markId">要插入的数值标记。该标记必须大于或等于 0（零）。</param>
+      <param name="markText">指向要插入的文本字符串的指针。该字符串的长度必须小于 256 个字符（包括 NULL 结束符）。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.Profiler.DataCollection.CommentMarkProfile(System.Int32,System.String!System.Runtime.CompilerServices.IsConst)">
+      <summary>CommentMarkProfile 方法在 .vsp 文件中插入数值标记和文本字符串。对包含 CommentMarkProfile 函数的线程进行的分析必须为 ON，才能插入标记和注释。</summary>
+      <returns>返回值 MarkOperationResult 是一个枚举。</returns>
+      <param name="markId">要插入的数值标记。该标记必须大于或等于 0（零）。</param>
+      <param name="markText">指向要插入的文本字符串的指针。该字符串的长度必须小于 256 个字符（包括 NULL 结束符）。</param>
+    </member>
+    <member name="P:Microsoft.VisualStudio.Profiler.DataCollection.CurrentId">
+      <summary>在调用 NameProfile、StartProfile、StopProfile、SuspendProfile 和 ResumeProfile 时，CurrentId 属性会返回线程 ID 或进程 ID 的伪标记。使用此属性可使方法在当前线程或进程（而不是具体指示的线程或进程）上运行。</summary>
+      <returns>进程或线程标识符的无符号整数值。</returns>
+    </member>
+    <member name="M:Microsoft.VisualStudio.Profiler.DataCollection.MarkProfile(System.Int32)">
+      <summary>MarkProfile 方法在 .vsp 文件中插入分析标记。对包含 MarkProfile 函数的线程进行的分析必须为 ON，才能插入标记。</summary>
+      <returns>返回值 MarkOperationResult 是一个枚举。</returns>
+      <param name="markId">要插入的标记。该标记必须大于或等于 0（零）。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.Profiler.DataCollection.NameProfile(System.String!System.Runtime.CompilerServices.IsConst,Microsoft.VisualStudio.Profiler.ProfileLevel,System.UInt32)">
+      <summary>NameProfile 方法会将字符串分配给指定的进程或线程。</summary>
+      <returns>返回值 NameOperationResult 是一个枚举。</returns>
+      <param name="profileName">分析元素的名称。</param>
+      <param name="profileLevel">标识在 elementId 中指定的标识符的执行级别。</param>
+      <param name="elementId">分析级别标识符。使用系统生成的进程或线程标识符。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.Profiler.DataCollection.ResumeProfile(Microsoft.VisualStudio.Profiler.ProfileLevel,System.UInt32)">
+      <summary>ResumeProfile 方法递减指定分析级别的挂起/继续计数器的值。</summary>
+      <returns>返回值 ProfileOperationResult 是一个枚举。</returns>
+      <param name="profileLevel">标识在 elementId 中指定的标识符的执行级别。</param>
+      <param name="elementId">系统生成的进程或线程标识符。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.Profiler.DataCollection.StartProfile(Microsoft.VisualStudio.Profiler.ProfileLevel,System.UInt32)">
+      <summary>StartProfile 方法将指定分析级别的计数器设置为 1（开启）。</summary>
+      <returns>返回值 ProfileOperationResult 是一个枚举。</returns>
+      <param name="profileLevel">标识在 elementId 中指定的标识符的执行级别。</param>
+      <param name="elementId">系统生成的进程或线程标识符。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.Profiler.DataCollection.StopProfile(Microsoft.VisualStudio.Profiler.ProfileLevel,System.UInt32)">
+      <summary>StopProfile 方法将指定分析级别的计数器设置为 0（关闭）。</summary>
+      <returns>返回值 ProfileOperationResult 是一个枚举。</returns>
+      <param name="profileLevel">标识在 elementId 中指定的标识符的执行级别。</param>
+      <param name="elementId">系统生成的进程或线程标识符。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.Profiler.DataCollection.SuspendProfile(Microsoft.VisualStudio.Profiler.ProfileLevel,System.UInt32)">
+      <summary>SuspendProfile 方法递增指定分析级别的挂起/继续计数器的值。</summary>
+      <returns>返回值 ProfileOperationResult 是一个枚举。</returns>
+      <param name="profileLevel">标识在 elementId 中指定的标识符的执行级别。</param>
+      <param name="elementId">系统生成的进程或线程标识符。</param>
+    </member>
+    <member name="T:Microsoft.VisualStudio.Profiler.MarkOperationResult">
+      <summary>CommentMarkAtProfile、CommentMarkProfile 和 MarkProfile 使用 MarkOperationResult 枚举返回成功或失败。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.Profiler.MarkOperationResult.ErrorMarkerReserved">
+      <summary>该参数小于或等于 0。这些值是保留的。未记录标记和注释。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.Profiler.MarkOperationResult.ErrorModeNever">
+      <summary>调用该函数时，分析模式设置为 NEVER。未记录标记和注释。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.Profiler.MarkOperationResult.ErrorModeOff">
+      <summary>调用该函数时，全局分析级别设置为 OFF。未记录标记和注释。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.Profiler.MarkOperationResult.ErrorNoSupport">
+      <summary>在此上下文中不支持标记。未记录标记和注释。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.Profiler.MarkOperationResult.ErrorOutOfMemory">
+      <summary>内存不可用于记录事件。未记录标记和注释。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.Profiler.MarkOperationResult.ErrorTextTooLong">
+      <summary>字符串长度超过最大 256 个字符的限制。注释字符串被截断，并记录了标记和注释。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.Profiler.MarkOperationResult.OK">
+      <summary>调用成功。</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.Profiler.NameOperationResult">
+      <summary>NameProfile 方法返回 NameOperationResult 枚举以指示成功或失败。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.Profiler.NameOperationResult.ErrorIdDoesNotExist">
+      <summary>指定的分析元素不存在。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.Profiler.NameOperationResult.ErrorInvalidName">
+      <summary>名称无效。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.Profiler.NameOperationResult.ErrorLevelDoesNotExist">
+      <summary>指定的分析级别不存在。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.Profiler.NameOperationResult.ErrorNoSupport">
+      <summary>不支持指定的操作。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.Profiler.NameOperationResult.ErrorOutOfMemory">
+      <summary>内存不可用于记录事件。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.Profiler.NameOperationResult.ErrorRedefinition">
+      <summary>已经为分析元素分配了名称。此函数中的名称被忽略。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.Profiler.NameOperationResult.ErrorTextTruncated">
+      <summary>包括 null 字符在内的名称文本超过 32 个字符，所以被截断。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.Profiler.NameOperationResult.OK">
+      <summary>名称已成功注册。</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.Profiler.ProfileLevel">
+      <summary>ProfileLevel 枚举用于指示可以应用性能数据收集的三个级别之一。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.Profiler.ProfileLevel.Global">
+      <summary>全局级别设置影响分析运行中的所有进程和线程。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.Profiler.ProfileLevel.Process">
+      <summary>进程级别设置影响指定进程包含的所有线程。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.Profiler.ProfileLevel.Thread">
+      <summary>线程分析级别设置影响指定的线程。</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.Profiler.ProfileOperationResult">
+      <summary>ResumeProfile、StartProfile、StopProfile 和 SuspendProfile 使用 ProfileOperationResult 枚举返回成功或失败。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.Profiler.ProfileOperationResult.ErrorIdDoesNotExist">
+      <summary>分析元素不存在。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.Profiler.ProfileOperationResult.ErrorLevelDoesNotExist">
+      <summary>指定的分析级别不存在。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.Profiler.ProfileOperationResult.ErrorModeNever">
+      <summary>调用该函数时，分析模式设置为 NEVER。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.Profiler.ProfileOperationResult.ErrorNotYetImplemented">
+      <summary>分析函数调用、分析级别或者调用和级别的组合尚未实现。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.Profiler.ProfileOperationResult.OK">
+      <summary>调用成功。</summary>
+    </member>
+  </members>
+</doc>

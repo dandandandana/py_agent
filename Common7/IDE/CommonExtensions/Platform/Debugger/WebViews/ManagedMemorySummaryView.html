@@ -1,0 +1,54 @@
+﻿<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Type" content="text/html" />
+    <script type="text/javascript" src="plugin.js"></script>
+    <script type="text/javascript" src="ManagedMemoryHelpers.js"></script>
+    <script type="text/javascript" src="ManagedSummaryViewer.js"></script>
+    <link id="ManagedMemorySummaryView.css" rel="stylesheet" href="ManagedMemorySummaryView.css" type="text/css" data-plugin-theme="true" />
+
+    <script id="SnapshotTileTemplate" type="text/html">
+        <div class="snapshotTile snapshotTileTaken">
+            <div class="snapshotTileInner">
+                <div id="snapshotTileHeader" class="snapshotTileHeader" tabindex="0">
+                    <div id="snapshotTileTitle" class="snapshotTileTitle"></div>
+                    <div id="snapshotTakenDate" class="snapshotTakenDate"></div>
+                </div>
+                <div class="snapshotTileGrid">
+                    <div class="middleRow inactiveLink">
+                        <a id="snapshotSize" class="snapshotLink" href="#"></a>
+                        <div class="snapshotArrowDiv"></div>
+                    </div>
+                    <div class="middleRow rightColumn inactiveLink">
+                        <a id="snapshotCount" class="snapshotLink" href="#"></a>
+                        <div class="snapshotArrowDiv"></div>
+                    </div>
+                    <div id="countDiffDiv" class="bottomRow rightAlign inactiveLink">
+                        <a id="countDiffLink" class="snapshotLink" href="#"></a>
+                        <div id="countDiffImage" class="snapshotArrowDiv"></div>
+                    </div>
+                    <div id="sizeDiffDiv" class="bottomRow rightColumn inactiveLink">
+                        <a id="sizeDiffLink" class="snapshotLink" href="#"></a>
+                        <div id="sizeDiffImage" class="snapshotArrowDiv"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </script>
+
+</head>
+<body>
+    <div id="snapshotContainer">
+        <div id="takeSnapshotTile" class="snapshotTile snapshotTileBlank">
+            <div class="snapshotTileInner">
+                <button id="takeSnapshotButton" class="takeSnapshotButton">
+                    <div id="takeSnapshotIcon" class="takeSnapshotIcon"></div>
+                    <div id="takeSnapshotCaption" class="takeSnapshotCaption"></div>
+                </button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

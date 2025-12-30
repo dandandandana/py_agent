@@ -1,0 +1,19 @@
+<PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011">
+  <Metadata>
+    <Identity Id="5B6F8815-036D-4B4E-9B09-B2ED5AC79508" Version="1.0" Language="en-US" Publisher="Microsoft" />
+    <DisplayName>CodeAnalysisWorkspace</DisplayName>
+    <Description xml:space="preserve">Manifest for adding Roslyn out of process workspace components</Description>
+  </Metadata>
+  <Installation InstalledByMsi="true" SystemComponent="true">
+    <InstallationTarget Id="Microsoft.VisualStudio.Ultimate" Version="12.0" />
+  </Installation>
+  <Dependencies>
+    <Dependency Id="Microsoft.Framework.NDP" DisplayName="Microsoft .NET Framework" Version="4.5" />
+    <Dependency Id="Microsoft.VisualStudio.MPF.12.0" DisplayName="Visual Studio MPF 12.0" Version="12.0" />
+  </Dependencies>
+  <Assets>
+    <Asset Type="Microsoft.VisualStudio.VsPackage" Path="CodeAnalysisWorkspace.pkgdef" />
+    <Asset Type="Microsoft.VisualStudio.Assembly" Path="Microsoft.VisualStudio.Alm.Shared.CodeAnalysisServer.dll" />
+    <Asset Type="Microsoft.VisualStudio.MefComponent" Path="Microsoft.VisualStudio.Alm.Shared.CodeAnalysisClient.dll" />
+  </Assets>
+</PackageManifest>

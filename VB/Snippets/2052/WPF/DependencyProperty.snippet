@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CodeSnippets xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
+	<CodeSnippet Format="1.0.0">
+		<Header>
+			<Title>添加 DependencyProperty 注册</Title>
+			<Author>Microsoft Corporation</Author>
+			<Description>添加注册读写 DependencyProperty 的代码。此代码段必须被添加到从 DependencyObject 派生的类。</Description>
+			<Shortcut>wpfdp</Shortcut>
+			<SnippetTypes>
+				<SnippetType>Expansion</SnippetType>
+			</SnippetTypes>
+		</Header>
+		<Snippet>
+			<Declarations>
+				<Literal>
+					<ID>propertyType</ID>
+					<ToolTip>替换为属性的类型。</ToolTip>
+					<Default>string</Default>
+				</Literal>
+				<Literal>
+					<ID>propertyName</ID>
+					<ToolTip>替换为属性的名称。</ToolTip>
+					<Default>Prop1</Default>
+				</Literal>
+         <Object>
+          <ID>ownertype</ID>
+          <Type>Control</Type>
+          <ToolTip>替换为此代码段要添加到的类的名称。</ToolTip>
+          <Default>Window1</Default>
+        </Object>
+				<Literal>
+					<ID>defaultValue</ID>
+					<ToolTip>替换为属性的默认值。</ToolTip>
+					<Default>Nothing</Default>
+				</Literal>
+			</Declarations>
+			<Code Language="VB">
+				<![CDATA[
+          Public Property $propertyName$ As $propertyType$
+              Get
+                Return GetValue($propertyName$Property)
+              End Get
+              
+              Set(ByVal value As $propertyType$)
+                  SetValue($propertyName$Property, value)
+              End Set
+          End Property
+
+          Public Shared ReadOnly $propertyName$Property As DependencyProperty = _
+                                 DependencyProperty.Register("$propertyName$", _
+                                 GetType($propertyType$), GetType($ownerType$), _
+                                 New PropertyMetadata($defaultValue$))
+          ]]>
+			</Code>
+		</Snippet>
+	</CodeSnippet>
+</CodeSnippets>

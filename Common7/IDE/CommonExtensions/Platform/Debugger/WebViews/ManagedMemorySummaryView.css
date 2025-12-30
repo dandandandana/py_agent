@@ -1,0 +1,202 @@
+.snapshotContainer {
+    overflow: auto;
+    color: #000000; /*[{plugin-color}]*/
+}
+
+    .snapshotContainer a:focus {
+        outline: 1px dotted #999999; /*[1px dotted {vs-designer-selection-dots-color}]*/
+    }
+
+.snapshotTile {
+    position: relative;
+    float: left;
+    min-width: 200px;
+    height: 85px;
+    margin-left: 10px;
+    margin-bottom: 10px;
+}
+
+    .snapshotTile > .snapshotTileInner {
+        display: -ms-grid;
+        -ms-grid-rows: auto auto auto;
+        -ms-grid-columns: 1fr;
+        height: 100%;
+        width: 100%;
+        position: relative;
+        box-sizing: border-box;
+        margin: 10px;
+    }
+
+.snapshotTileInner > .snapshotTileHeader {
+    background-color: #CCCEDB; /*[{vs-command-bar-options-background-color}]*/
+    border: 1px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    -ms-grid-row: 1;
+    width: 100%;
+    position: relative;
+    display: -ms-grid;
+    -ms-grid-columns: auto auto 1fr;
+    -ms-grid-rows: auto;
+    margin-bottom: 5px;
+}
+
+    .snapshotTileInner > .snapshotTileHeader > .snapshotTileTitle {
+        padding-left: 5px;
+        display: inline-block;
+        -ms-grid-column: 1;
+    }
+
+    .snapshotTileInner > .snapshotTileHeader > .snapshotTakenDate {
+        padding-left: 5px;
+        float: right;
+        display: inline-block;
+        -ms-grid-column: 2;
+    }
+
+.snapshotTileInner > .snapshotTileGrid {
+    -ms-grid-row: 2;
+    display: -ms-grid;
+    -ms-grid-rows: auto auto;
+    -ms-grid-columns: auto 16px 1fr auto;
+    margin-left: 5px;
+    margin-bottom: 5px;
+    color: #3399FF; /*[{vs-panel-hyperlink-color}]*/
+}
+
+    .snapshotTileInner > .snapshotTileGrid .snapshotLink {
+        display: inline-block;
+    }
+
+    .snapshotTileInner > .snapshotTileGrid .snapshotArrowDiv {
+        display: inline-block;
+        background-size: 10px 11px;
+        height: 11px;
+        width: 10px;
+    }
+
+    .snapshotTileInner > .snapshotTileGrid .heapDecreaseIcon {
+        background: url('mma_icons.png') no-repeat -115px -19px !important; /* [url({vs-mma-icons}) no-repeat -115px -19px !important] */
+        vertical-align:middle;
+        margin-right:5px;
+    }
+
+    .snapshotTileInner > .snapshotTileGrid .heapIncreaseIcon {
+        background: url('mma_icons.png') no-repeat -67px -18px !important; /* [url({vs-mma-icons}) no-repeat -67px -18px !important] */
+        vertical-align:middle;
+        margin-right:5px;
+    }
+
+    .snapshotTileInner > .snapshotTileGrid a {
+        white-space: nowrap;
+    }
+
+    .snapshotTileInner > .snapshotTileGrid a:link {
+        color: #3399FF; /*[{vs-panel-hyperlink-color}]*/
+    }
+
+    .snapshotTileInner > .snapshotTileGrid a:visited {
+        color: #3399FF; /*[{vs-panel-hyperlink-color}]*/
+    }
+
+    .snapshotTileInner > .snapshotTileGrid a:hover {
+        color: #3399FF; /*[{vs-panel-hyperlink-color}]*/
+    }
+
+    .snapshotTileInner > .snapshotTileGrid a:active {
+        color: #3399FF; /*[{vs-panel-hyperlink-color}]*/
+    }
+
+    .snapshotTileInner > .snapshotTileGrid .snapshotTakenDate {
+        -ms-grid-columnspan: 2;
+    }
+
+    .snapshotTileInner > .snapshotTileGrid .middleRow {
+        margin-top: 4px;
+        -ms-grid-row: 2;
+    }
+
+    .snapshotTileInner > .snapshotTileGrid .bottomRow {
+        margin-top: 4px;
+        -ms-grid-row: 3;
+    }
+
+    .snapshotTileInner > .snapshotTileGrid .rightColumn {
+        -ms-grid-column: 4;
+    }
+
+    .snapshotTileInner > .snapshotTileGrid .rightAlign {
+        -ms-grid-column-align: end;
+    }
+
+    .snapshotTileInner > .snapshotTileGrid .inactiveLink {
+        color: #999999; /*[{vs-start-page-text-heading-color}]*/
+        text-align: right;
+    }
+
+.snapshotTileTaken > .snapshotTileInner {
+    background-color: #E7E8EC; /*[{vs-tool-window-background-color}]*/
+    border: 1px solid #CCCEDB; /*[1px solid {vs-combo-box-popup-border-color}]*/
+}
+
+.snapshotTileBlank {
+    border: none;
+    background-color: transparent;
+}
+
+    .snapshotTileBlank > .snapshotTileInner {
+        display: table;
+        width: 100%;
+        height: 100%;
+        box-sizing: border-box;
+        background-color: transparent;
+        padding: 0;
+    }
+
+        .snapshotTileBlank > .snapshotTileInner .takeSnapshotButton {
+            display: table-cell;
+            text-align: center;
+            vertical-align: middle;
+            border-width: 1px;
+            border-style: solid;
+            padding: 0;
+            background-image: none;
+            background-color: #EFEFF2; /*[{vs-command-bar-options-background-color}]*/
+            border-color: #CCCEDB; /*[{vs-command-bar-split-button-separator-color}]*/
+            color: #000000; /*[{plugin-color}]*/
+        }
+
+            .snapshotTileBlank > .snapshotTileInner .takeSnapshotButton:hover:enabled {
+                background-color: #EFEFF2; /*[{vs-tab-title-link}]*/
+                border-color: #DBDDE6; /*[{vs-combo-box-border-color}]*/
+            }
+
+            .snapshotTileBlank > .snapshotTileInner .takeSnapshotButton:focus:enabled {
+                background-color: #EFEFF2; /*[{vs-tab-title-link}]*/
+            }
+
+            .snapshotTileBlank > .snapshotTileInner .takeSnapshotButton:active:enabled {
+                background-color: #007ACC; /*[{vs-tab-title-link}]*/
+                border-color: #3399FF; /*[{vs-command-bar-selected-border-color}]*/
+            }
+
+            .snapshotTileBlank > .snapshotTileInner .takeSnapshotButton:disabled {
+                background-color: #FAFAFA; /*[{vs-tab-title-link}]*/
+                color: #000000; /*[{vs-dropdown-disabled-border-color}]*/
+            }
+
+            .snapshotTileBlank > .snapshotTileInner .takeSnapshotButton .takeSnapshotIcon {
+                background: url('mma_icons.png') no-repeat 0px 0px !important; /* [url({vs-mma-icons}) no-repeat 0px 0px !important] */
+                background-size: 48px 48px;
+                width: 48px;
+                height: 48px;
+                margin-left: auto;
+                margin-right: auto;
+                margin-top: -5%;
+            }
+
+            .snapshotTileBlank > .snapshotTileInner .takeSnapshotButton .takeSnapshotCaption {
+                margin-top: -10px;
+                margin-left: auto;
+                margin-right: auto;
+            }

@@ -1,0 +1,763 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <assembly>
+    <name>Microsoft.VisualStudio.QualityTools.LoadTestFramework</name>
+  </assembly>
+  <members>
+    <member name="T:Microsoft.VisualStudio.TestTools.LoadTesting.HeartbeatEventArgs">
+      <summary>提供数据的  <see cref="E:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTest.HeartBeat" />事件。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.HeartbeatEventArgs.ElapsedSeconds">
+      <summary>获取运行开始后的秒数，包括预热期。</summary>
+      <returns>运行开始后的秒数。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.HeartbeatEventArgs.IsWarmupComplete">
+      <summary>获取一个指示预热期是否已结束的值。</summary>
+      <returns>如果预热时间间隔是完整的; 否则为则返回 false。</returns>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.LoadTesting.ICounterProvider">
+      <summary>定义一个接口的实现的  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.IThresholdRule" />接口可用于获取当前值的性能计数器，除正在测试的性能计数器。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.LoadTesting.ICounterProvider.GetCounterValue(System.String,System.String,System.String,System.String)">
+      <summary>获取性能计数器的当前值。</summary>
+      <returns>A  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.PerformanceCounterValue" />对象。</returns>
+      <param name="machineName">从中收集性能计数器值的计算机的名称。</param>
+      <param name="categoryName">性能计数器的类别名称。</param>
+      <param name="counterName">性能计数器的名称。</param>
+      <param name="instanceName">性能计数器实例的名称。</param>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.LoadTesting.ILoadTestPlugin">
+      <summary>定义一个接口，实现此接口的目的是为了允许用户编写的类处理运行负载测试以及其中所包含的测试时发生的事件。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.LoadTesting.ILoadTestPlugin.Initialize(Microsoft.VisualStudio.TestTools.LoadTesting.LoadTest)">
+      <summary>初始化负载测试插件。</summary>
+      <param name="loadTest">要执行的负载测试。</param>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.LoadTesting.InvalidLoadProfileException">
+      <summary>此类表示负载测试插件在分配时出现的异常  <see cref="P:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestScenario.LoadProfile" />的属性  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestScenario" />到  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestLoadProfile" />用无效或不一致的一组属性值。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.LoadTesting.InvalidLoadProfileException.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.InvalidLoadProfileException" />用系统提供的描述错误的消息。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.LoadTesting.InvalidLoadProfileException.#ctor(System.Runtime.Serialization.SerializationInfo,System.Runtime.Serialization.StreamingContext)">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.InvalidLoadProfileException" />类的序列化数据。</summary>
+      <param name="info">承载序列化对象数据的对象。</param>
+      <param name="context">关于来源和目标的上下文信息</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.LoadTesting.InvalidLoadProfileException.#ctor(System.String)">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.InvalidLoadProfileException" />使用描述错误的指定消息。</summary>
+      <param name="message">描述该异常的消息。需要此构造函数的调用方才能确保此字符串已针对当前系统区域性进行了本地化。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.LoadTesting.InvalidLoadProfileException.#ctor(System.String,System.Exception)">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.InvalidLoadProfileException" />用指定的错误消息和对导致此异常的内部异常的引用。</summary>
+      <param name="message">描述该异常的消息。需要此构造函数的调用方才能确保此字符串已针对当前系统区域性进行了本地化。</param>
+      <param name="innerException">导致当前异常的异常。如果<paramref name="innerException" />参数不为 null，则在处理内部异常的 catch 块中引发当前异常。</param>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.LoadTesting.IThresholdRule">
+      <summary>用于在负载测试运行期间监视性能计数器的值，以在性能计数器的值超过阈值时发出警告或严重警报。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.LoadTesting.IThresholdRule.CheckCounterValue(Microsoft.VisualStudio.TestTools.LoadTesting.PerformanceCounterValue,Microsoft.VisualStudio.TestTools.LoadTesting.ICounterProvider)">
+      <summary>根据阈值检查一个或多个计数器样本的值，并返回指示计数器相对于规则参数所指定的阈值参数的状态的结果。</summary>
+      <returns>A  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.ThresholdRuleResult" />枚举。</returns>
+      <param name="counterValue">性能计数器的计算值。</param>
+      <param name="counterProvider">提供有关性能计数器值的信息。</param>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.IThresholdRule.ViolationMessage">
+      <summary>获取描述规则冲突的消息。</summary>
+      <returns>描述规则冲突的消息。</returns>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTest">
+      <summary>表示正在运行的负载测试。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTest.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTest" />类。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTest.Abort">
+      <summary>停止所有代理上的负载测试。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTest.Abort(System.Exception)">
+      <summary>停止所有代理上的负载测试并指定导致中止的异常。</summary>
+      <param name="exception"><see cref="T:System.Exception" />，导致负载测试中止。</param>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTest.Context">
+      <summary>获取  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestContext" />为当前负载测试运行。</summary>
+      <returns>A  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestContext" />对象。</returns>
+    </member>
+    <member name="E:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTest.Heartbeat">
+      <summary>每秒发生一次。</summary>
+    </member>
+    <member name="E:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTest.LoadTestAborted">
+      <summary>当负载测试中止时发生。</summary>
+    </member>
+    <member name="E:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTest.LoadTestFinished">
+      <summary>当负载测试在代理上停止运行时发生。</summary>
+    </member>
+    <member name="E:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTest.LoadTestStarting">
+      <summary>在代理上开始运行负载测试之前发生。</summary>
+    </member>
+    <member name="E:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTest.LoadTestWarmupComplete">
+      <summary>预热期结束后发生。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTest.Name">
+      <summary>获取负载测试的名称。</summary>
+      <returns>名称  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTest" />.</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTest.RunSettings">
+      <summary>获取用于当前负载测试运行的运行设置。</summary>
+      <returns>A  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestRunSettings" />对象。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTest.Scenarios">
+      <summary>获取负载测试中的方案的集合。</summary>
+      <returns>一套  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestScenario" />中包含的对象  <see cref="T:System.Collections.IList" />.</returns>
+    </member>
+    <member name="E:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTest.TestFinished">
+      <summary>当负载测试中包含的一个测试的迭代完成时发生。</summary>
+    </member>
+    <member name="E:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTest.TestSelected">
+      <summary>发生一个所包含的测试的迭代的每一次  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTest" />选择。</summary>
+    </member>
+    <member name="E:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTest.TestStarting">
+      <summary>当负载测试中包含的一个测试的迭代启动时发生。</summary>
+    </member>
+    <member name="E:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTest.ThresholdExceeded">
+      <summary>当超出阈值规则时发生。</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestAbortedEventArgs">
+      <summary>提供数据的  <see cref="E:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTest.LoadTestAborted" />事件。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestAbortedEventArgs.Exception">
+      <summary>获取引起中止负载测试的异常。</summary>
+      <returns><see cref="T:System.Exception" />对象。</returns>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestConstantLoadProfile">
+      <summary>表示具有常量负载模式的负载测试的负载配置文件。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestConstantLoadProfile.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestConstantLoadProfile" />类。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestConstantLoadProfile.GetLoad(System.Int32)">
+      <summary>应在负载测试的当前时间使用的用户负载根据值的返回  <paramref name="elapsedSeconds" />作为参数传递的负载测试开始以来。</summary>
+      <param name="elapsedSeconds">以秒为单位，在负载测试开始以来的时间。</param>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestConstantLoadProfile.MaxUserCount">
+      <summary>获取或设置最大用户计数。最大用户计数等同于<see cref="P:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestConstantLoadProfile.UserCount" /> 的 <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestConstantLoadProfile" /> 类。</summary>
+      <returns>最大用户计数。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestConstantLoadProfile.MinUserCount">
+      <summary>获取或设置最小用户计数。最小用户计数等同于<see cref="P:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestConstantLoadProfile.UserCount" /> 的 <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestConstantLoadProfile" /> 类。</summary>
+      <returns>最小用户计数。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestConstantLoadProfile.UserCount">
+      <summary>获取或设置使用常量负载模式情况下的虚拟用户数目。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestConstantLoadProfile.Validate">
+      <summary>引发  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.InvalidLoadProfileException" />LoadProfile 对象是否无效或不一致的属性。</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestContext">
+      <summary>封装负载测试在其中运行的上下文的相关信息。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestContext.Add(System.Collections.Generic.KeyValuePair{System.String,System.Object})">
+      <summary>添加  <see cref="T:System.Collections.Generic.KeyValuePair`2" />项  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestContext" />.</summary>
+      <param name="item"><see cref="T:System.Collections.Generic.KeyValuePair`2" />添加到  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestContext" />.</param>
+      <exception cref="T:System.NotSupportedException">
+        <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestContext" /> 是只读的。</exception>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestContext.Add(System.String,System.Object)">
+      <summary>将具有所提供键和值的元素添加  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestContext" />.</summary>
+      <param name="key">作为要添加的元素的键的唯一标识符。</param>
+      <param name="value">作为要添加的元素的值的对象。</param>
+      <exception cref="T:System.ArgumentNullException">
+        <paramref name="key" /> 为空值。</exception>
+      <exception cref="T:System.ArgumentException">元素具有相同的  <paramref name="key" />已经位于  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestContext" />.</exception>
+      <exception cref="T:System.NotSupportedException"><see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestContext" />是只读的。</exception>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestContext.AgentCount">
+      <summary>获取负载测试运行中使用的代理总数。</summary>
+      <returns>负载测试中使用的代理数。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestContext.AgentId">
+      <summary>获取当前代理的从一开始的索引。</summary>
+      <returns>当前代理的从一开始的索引。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestContext.AgentName">
+      <summary>获取当前代理的名称。</summary>
+      <returns>当前代理的名称。</returns>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestContext.Clear">
+      <summary>移除所有项从  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestContext" />.</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestContext.Contains(System.Collections.Generic.KeyValuePair{System.String,System.Object})">
+      <summary>确定是否  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestContext" />包含特定值。</summary>
+      <returns>如果在中找到该项，则  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestContext" />; 否则为则返回 false。</returns>
+      <param name="item">要在  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestContext" />.</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestContext.ContainsKey(System.String)">
+      <summary>指示是否  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestContext" />包含具有指定的键的元素。</summary>
+      <returns>true  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestContext" />所包含的元素具有  <paramref name="key" />; 否则为则返回 false。</returns>
+      <param name="key">要在  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestContext" />.</param>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestContext.ControllerName">
+      <summary>获取作为负载测试运行的控制器的计算机的名称。</summary>
+      <returns>作为负载测试运行的控制器的计算机的名称。</returns>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestContext.CopyTo(System.Collections.Generic.KeyValuePair{System.String,System.Object}[],System.Int32)">
+      <summary>中的元素复制  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestContext" />到一个数组中从特定的数组索引开始。</summary>
+      <param name="array">一维数组，它是从复制的元素的目标  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestContext" />.该数组的索引必须从零开始。</param>
+      <param name="arrayIndex">数组中从零开始的索引，在此处开始复制。</param>
+      <exception cref="T:System.ArgumentNullException">
+        <paramref name="array" /> 为空值。</exception>
+      <exception cref="T:System.ArgumentOutOfRangeException">
+        <paramref name="arrayIndex" /> 小于 0。</exception>
+      <exception cref="T:System.ArgumentException">
+        <paramref name="array" /> 是多维的。-在源中的元素数 <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestContext" /> 从可用空间大于 <paramref name="arrayIndex" /> 到目标数组的末尾。</exception>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestContext.Count">
+      <summary>获取包含在中的元素数  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestContext" />对象。</summary>
+      <returns>中包含的元素数  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestContext" />.</returns>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestContext.GetEnumerator">
+      <summary>返回一个枚举数循环访问  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestContext" />.</summary>
+      <returns><see cref="T:System.Collections.Generic.IEnumerator`1" />，可用于循环访问  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestContext" />.</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestContext.IsLocalRun">
+      <summary>获取一个值，该值指示测试是在本地还是在远程运行。</summary>
+      <returns>如果在本地 ； 运行测试，则返回 true 否则为则返回 false。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestContext.IsReadOnly">
+      <summary>获取一个值，该值指示是否  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestContext" />是只读的。</summary>
+      <returns>它将始终返回 false。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestContext.Item(System.String)">
+      <summary>获取或设置  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestContext" />具有指定的键的元素。</summary>
+      <returns>具有指定键的元素。</returns>
+      <param name="key">要获取或设置的元素的键。</param>
+      <exception cref="T:System.ArgumentNullException">
+        <paramref name="key" /> 为空值。</exception>
+      <exception cref="T:System.Collections.Generic.KeyNotFoundException">已检索该属性和  <paramref name="key" />找不到。</exception>
+      <exception cref="T:System.NotSupportedException">设置该属性和  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestContext" />是只读的。</exception>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestContext.Keys">
+      <summary>获取  <see cref="T:System.Collections.Generic.ICollection`1" />，它包含的键  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestContext" />元素。</summary>
+      <returns>一个泛型  <see cref="T:System.Collections.Generic.ICollection`1" />，它包含的键  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestContext" />.</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestContext.LoadTestRunId">
+      <summary>获取与该载入测试运行相关联的 ID。设置内部 set 访问器。</summary>
+      <returns>运行 ID。</returns>
+      <exception cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestRunIdNotSetException">未设置运行 ID。</exception>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestContext.Remove(System.Collections.Generic.KeyValuePair{System.String,System.Object})">
+      <summary>移除从某个特定对象的第一个匹配项  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestContext" />.</summary>
+      <returns>如果该项目已成功删除从  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestContext" />; 否则为则返回 false。此方法也返回 false，如果在最初找不到该项目<see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestContext" />。</returns>
+      <param name="item">要删除的对象  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestContext" />.</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestContext.Remove(System.String)">
+      <summary>移除具有指定的键的元素  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestContext" />.</summary>
+      <returns>如果成功，该元素已移除。 否则为则返回 false。此方法也返回 false，如果<paramref name="key" /> 在最初未找到 <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestContext" />。</returns>
+      <param name="key">要移除的元素的键。</param>
+      <exception cref="T:System.ArgumentNullException">
+        <paramref name="key" /> 为空值。</exception>
+      <exception cref="T:System.NotSupportedException">
+        <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestContext" /> 是只读的。</exception>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestContext.System#Collections#IEnumerable#GetEnumerator"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestContext.TryGetValue(System.String,System.Object@)">
+      <summary>获取与指定的键关联的值。</summary>
+      <returns>如果它包含具有指定的元素，则 true   <paramref name="key" />; 否则为则返回 false。</returns>
+      <param name="key">要查找的键。</param>
+      <param name="value">被引用的对象，它获取键值，如果找到，则为 ； 否则，它获取的类型的默认值<paramref name="value" />参数。此参数可在未经初始化的情况下进行传递。</param>
+      <exception cref="T:System.ArgumentNullException">
+        <paramref name="key" /> 为空值。</exception>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestContext.Values">
+      <summary>获取  <see cref="T:System.Collections.Generic.ICollection`1" />，它包含在值  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestContext" />元素。</summary>
+      <returns>一个泛型  <see cref="T:System.Collections.Generic.ICollection`1" />，它包含的值  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestContext" />元素。</returns>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestGoalBasedLoadProfile">
+      <summary>表示具有基于目标负载模式的负载测试的负载配置文件。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestGoalBasedLoadProfile.#ctor">
+      <summary>初始化 LoadTestGoalBasedLoadProfile 类的新实例。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestGoalBasedLoadProfile.CategoryName">
+      <summary>获取或设置要监视的性能计数器类别。</summary>
+      <returns>要监视的性能计数器类别的名称。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestGoalBasedLoadProfile.CounterName">
+      <summary>获取或设置要监视的性能计数器。</summary>
+      <returns>要监视的性能计数器的名称。</returns>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestGoalBasedLoadProfile.GetLoad(System.Int32)">
+      <summary>基于自作为参数传递的负载测试开始以来的 elapsedSeconds 值，返回应该在负载测试的当前时间使用的用户负载。</summary>
+      <param name="elapsed">以秒为单位，在负载测试开始以来的时间。</param>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestGoalBasedLoadProfile.HigherValuesBetter">
+      <summary>来说，较低的值指示较高的资源使用率性能计数器性能计数器所指定的类别和计数器属性时，此布尔值设置为 true。</summary>
+      <returns>如果较低的值指示较高的利用率 ； 否则为则返回 false。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestGoalBasedLoadProfile.InitialUserCount">
+      <summary>获取或设置初始用户计数。指在负载测试开始时，基于指定的目标调节用户负载之前，要运行的虚拟用户的数目。</summary>
+      <returns>初始用户计数。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestGoalBasedLoadProfile.InstanceName">
+      <summary>获取或设置要监视的性能计数器实例。</summary>
+      <returns>要监视的性能计数器实例。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestGoalBasedLoadProfile.MachineName">
+      <summary>获取或设置要监视的计算机的名称。</summary>
+      <returns>要监视的计算机的名称。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestGoalBasedLoadProfile.MaxTargetValue">
+      <summary>获取或设置目标上限。负载将会增加或减少以使计数器低于此值。</summary>
+      <returns>目标上限。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestGoalBasedLoadProfile.MaxUserCount">
+      <summary>获取或设置最大用户计数。达到目标后负载不能超过该值。</summary>
+      <returns>最大用户计数。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestGoalBasedLoadProfile.MaxUserCountDecrease">
+      <summary>获取或设置最大数量，将根据此数量来减小用户负载。</summary>
+      <returns>作为减小用户负载依据的最大数量。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestGoalBasedLoadProfile.MaxUserCountIncrease">
+      <summary>获取或设置最大数量，以根据此数量来增加用户负载。</summary>
+      <returns>作为增加用户负载依据的最大数量。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestGoalBasedLoadProfile.MinTargetValue">
+      <summary>获取或设置基于目标的负载模式的目标下限。</summary>
+      <returns>目标下限。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestGoalBasedLoadProfile.MinUserCount">
+      <summary>获取或设置最小用户计数。负载不能低于该值，即便是为了达到目标也不得如此。</summary>
+      <returns>最小用户计数。</returns>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestGoalBasedLoadProfile.RestoreUserCountAfterRestart(System.Int32)">
+      <summary>将当前（重启后）的用户计数还原到重启前的值。</summary>
+      <param name="userCountToRestore">要更新当前用户计数的重启之前的用户计数。</param>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestGoalBasedLoadProfile.StopAdjustingAtGoal">
+      <summary>true 指示测试必须停止调节用户负载。 false 指示测试必须继续调整用户负载测试中的，如果所需的目标区域中保留指定的性能计数器值。</summary>
+      <returns>，如果当前正在运行的测试停止调整用户负载，则为 true。错误，如果运行测试将继续以调整测试中的用户负载。</returns>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestGoalBasedLoadProfile.Validate">
+      <summary>如果 LoadProfile 对象具有不一致或无效的属性，则会引发 InvalidLoadProfileException。同时还会显示一条适当的消息。</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestLoadProfile">
+      <summary>为负载测试配置文件提供抽象基类。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestLoadProfile.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestLoadProfile" />类。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestLoadProfile.CheckIfProfileCanBeModified(System.String)">
+      <summary>如果配置文件属性尚未准备好进行修改，则引发异常。</summary>
+      <param name="propertyName">要设置成的属性名称。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestLoadProfile.Copy">
+      <summary>返回当前对象的副本，以便可以修改并分配给  <see cref="P:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestScenario.LoadProfile" />属性。</summary>
+      <returns>当前对象的副本。</returns>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestLoadProfile.GetLoad(System.Int32)">
+      <summary>在派生类中重写时，返回用户负载，该用户负载应在基于负载测试开始后的几秒进行的负载测试的当前时间使用。</summary>
+      <returns>基于负载测试开始以来的秒数，在负载测试的当前时间使用的用户负载。</returns>
+      <param name="elapsedSeconds">自负载测试开始以来的秒数。</param>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestLoadProfile.MaxUserCount">
+      <summary>获取或设置用户可以返回的最大数目  <see cref="M:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestLoadProfile.GetLoad(System.Int32)" />方法。</summary>
+      <returns>最大用户计数。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestLoadProfile.MinUserCount">
+      <summary>获取或设置由扩展的 LoadTestLoadProfile 类的 GetLoad 方法能返回的最小用户数。</summary>
+      <returns>最小用户计数不断返回的  <see cref="M:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestLoadProfile.GetLoad(System.Int32)" />方法。</returns>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestLoadProfile.RestoreUserCountAfterRestart(System.Int32)">
+      <summary>将当前用户计数还原到重启前的值。</summary>
+      <param name="userCountToRestore">上次重新启动前的用户计数。</param>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestLoadProfile.ScenarioName">
+      <summary>获取或设置负载配置文件实现所控制的负载测试中的方案的名称。</summary>
+      <returns>负载配置文件实现所控制的负载测试中的方案的名称。</returns>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestLoadProfile.Validate">
+      <summary>在派生类中重写时，验证此对象的所有属性的值是否都有效且一致。</summary>
+      <exception cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.InvalidLoadProfileException">一个或多个属性值不一致或无效。</exception>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestRunIdNotSetException">
+      <summary>当用户在设置运行 ID 之前试图访问负载测试运行 ID 时引发的异常。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestRunIdNotSetException.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestRunIdNotSetException" />类。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestRunIdNotSetException.#ctor(System.Runtime.Serialization.SerializationInfo,System.Runtime.Serialization.StreamingContext)">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestRunIdNotSetException" />进行序列化的类。</summary>
+      <param name="info">A  <see cref="T:System.Runtime.Serialization.SerializationInfo" />对象。</param>
+      <param name="context">A  <see cref="T:System.Runtime.Serialization.StreamingContext" />对象。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestRunIdNotSetException.#ctor(System.String)">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestRunIdNotSetException" />类通过使用所提供的消息。</summary>
+      <param name="message">描述该异常的消息。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestRunIdNotSetException.#ctor(System.String,System.Exception)">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestRunIdNotSetException" />使用所提供的消息和内部异常的类。</summary>
+      <param name="message">描述该异常的消息。</param>
+      <param name="innerException">导致当前异常的异常。</param>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestRunSettings">
+      <summary>描述负载测试运行设置中使用的当前负载测试运行时，在负载测试编辑器中定义。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestRunSettings.Description">
+      <summary>获取运行描述。</summary>
+      <returns>运行描述。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestRunSettings.Name">
+      <summary>获取负载测试中运行设置的名称。</summary>
+      <returns>负载测试中运行设置的名称。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestRunSettings.RunDuration">
+      <summary>获取负载测试运行时，就是的秒数，不包括  <see cref="P:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestRunSettings.WarmupTime" />.</summary>
+      <returns>负载测试运行的秒数。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestRunSettings.WarmupTime">
+      <summary>获取预热周期中的秒数。</summary>
+      <returns>预热期的秒数。</returns>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestScenario">
+      <summary>表示负载测试中包含的方案。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestScenario.CurrentLoad">
+      <summary>获取或设置此方案的并发用户负载的当前值。</summary>
+      <returns>并发用户负载的当前值。</returns>
+      <exception cref="T:System.ArgumentOutOfRangeException">设置为小于 0 的值。</exception>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestScenario.DelayBetweenIterations">
+      <summary>获取或设置负载测试中测试之间的延迟。</summary>
+      <returns>负载测试中不同测试之间的延迟时间。</returns>
+    </member>
+    <member name="E:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestScenario.LoadChanged">
+      <summary>在运行负载测试时，如果此方案的当前用户负载发生了变化，则会发生此事件。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestScenario.LoadProfile">
+      <summary>获取或设置此方案用户负载的配置文件。</summary>
+      <returns>用户负载的配置文件。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestScenario.Name">
+      <summary>获取方案的名称，因为它定义在负载测试编辑器中。</summary>
+      <returns>在负载测试编辑器中定义作为其方案的名称。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestScenario.TestNames">
+      <summary>获取在方案中包含的测试名称数组。</summary>
+      <returns><see cref="T:System.Collections.IEnumerable" />的测试名称的集合。</returns>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestStepLoadProfile">
+      <summary>表示具有分级负载模式的负载测试的负载配置文件。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestStepLoadProfile.#ctor">
+      <summary>初始化 LoadTestStepLoadProfile 类的新实例。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestStepLoadProfile.GetLoad(System.Int32)">
+      <summary>基于自作为参数传递的负载测试开始以来的 elapsedSeconds 值，返回应该在负载测试的当前时间使用的用户负载。</summary>
+      <param name="elapsed">以秒为单位，在负载测试开始以来的时间。</param>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestStepLoadProfile.InitialUserCount">
+      <summary>获取或设置使用分级负载模式情况下的初始用户计数。</summary>
+      <returns>初始用户计数。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestStepLoadProfile.MaxUserCount">
+      <summary>获取或设置使用分级负载模式情况下的最大用户计数。</summary>
+      <returns>最大用户计数。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestStepLoadProfile.StepDuration">
+      <summary>获取或设置不同分级之间的时间间隔（单位为秒）。</summary>
+      <returns>不同分级之间的时间间隔（单位为秒）。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestStepLoadProfile.StepRampTime">
+      <summary>获取或设置每一步所占用的时间，以逐渐添加由单步用户计数所指定的用户。</summary>
+      <returns>每一步所占用的时间，据此逐渐添加由单步用户计数所指定的用户。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestStepLoadProfile.StepUserCount">
+      <summary>获取或设置使用分级负载模式情况下要在每一步中增加的用户数目。</summary>
+      <returns>要在每一步中增加的用户数目。</returns>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestStepLoadProfile.Validate">
+      <summary>如果 LoadProfile 对象具有无效或不一致的属性，则会引发 InvalidLoadProfileException。</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestUserContext">
+      <summary>封装有关运行负载测试的用户上下文的信息。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestUserContext.Add(System.Collections.Generic.KeyValuePair{System.String,System.Object})">
+      <summary>添加  <see cref="T:System.Collections.Generic.KeyValuePair`2" />LoadTestUserContext 项。</summary>
+      <param name="item"><see cref="T:System.Collections.Generic.KeyValuePair`2" />LoadTestUserContext 向添加。</param>
+      <exception cref="T:System.NotSupportedException">LoadTestUserContext 是只读的。</exception>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestUserContext.Add(System.String,System.Object)">
+      <summary>将具有所提供键和值的元素添加  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestUserContext" />.</summary>
+      <param name="key">作为要添加的元素的键的唯一标识符。</param>
+      <param name="value">作为要添加的元素的值的对象。</param>
+      <exception cref="T:System.ArgumentNullException">
+        <paramref name="key" /> 为空值。</exception>
+      <exception cref="T:System.ArgumentException">元素具有相同的  <paramref name="key" />已经位于  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestUserContext" />.</exception>
+      <exception cref="T:System.NotSupportedException"><see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestUserContext" />是只读的。</exception>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestUserContext.Clear">
+      <summary>移除所有项从  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestUserContext" />.</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestUserContext.CompletedTestCount">
+      <summary>获取或设置由表示的虚拟用户已完成的测试的数目  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestUserContext" />对象开始以来的负载测试。</summary>
+      <returns>自负载测试开始运行以来虚拟用户已完成的测试数目。</returns>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestUserContext.Contains(System.Collections.Generic.KeyValuePair{System.String,System.Object})">
+      <summary>确定是否  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestUserContext" />包含特定值。</summary>
+      <returns>如果在中找到该项，则  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestUserContext" />; 否则为则返回 false。</returns>
+      <param name="item">要在  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestUserContext" />.</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestUserContext.ContainsKey(System.String)">
+      <summary>指示是否  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestUserContext" />包含具有指定的键的元素。</summary>
+      <returns>true  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestUserContext" />所包含的元素中具有键 ； 否则为则返回 false。</returns>
+      <param name="key">要在  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestUserContext" />.</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestUserContext.CopyTo(System.Collections.Generic.KeyValuePair{System.String,System.Object}[],System.Int32)">
+      <summary>中的元素复制  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestUserContext" />到一个数组中从特定的数组索引开始。</summary>
+      <param name="array">一维数组，它是从复制的元素的目标  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestUserContext" />.该数组的索引必须从零开始。</param>
+      <param name="arrayIndex">数组中从零开始的索引，在此处开始复制。</param>
+      <exception cref="T:System.ArgumentNullException">
+        <paramref name="array" /> 为空值。</exception>
+      <exception cref="T:System.ArgumentOutOfRangeException">
+        <paramref name="arrayIndex" /> 小于 0。</exception>
+      <exception cref="T:System.ArgumentException">
+        <paramref name="array" /> 是多维的。-在源中的元素数 <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestUserContext" /> 从可用空间大于 <paramref name="arrayIndex" /> 到目标数组的末尾。</exception>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestUserContext.Count">
+      <summary>获取包含在中的元素数  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestUserContext" />对象。</summary>
+      <returns>中包含的元素数  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestUserContext" />对象。</returns>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestUserContext.GetEnumerator">
+      <summary>返回一个枚举数循环访问  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestUserContext" />.</summary>
+      <returns><see cref="T:System.Collections.Generic.IEnumerator`1" />，可用于循环访问  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestUserContext" />.</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestUserContext.InitializeTestContext">
+      <summary>获取或设置关联的虚拟用户已完成，但 InitializeTest 次用户上下文的状态  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestUserContext" />对象。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestUserContext.IsNewUser">
+      <summary>获取一个值，该值指示是否是新创建的虚拟用户在运行当前测试。</summary>
+      <returns>true 表示新创建的虚拟用户正在运行当前测试 ； 否则为则返回 false。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestUserContext.IsReadOnly">
+      <summary>获取一个值，该值指示是否  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestUserContext" />是只读的。</summary>
+      <returns>它将始终返回 false。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestUserContext.Item(System.String)">
+      <summary>获取或设置  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestUserContext" />具有指定的键的元素。</summary>
+      <returns>具有指定键的元素。</returns>
+      <param name="key">获取或设置的元素的键。</param>
+      <exception cref="T:System.ArgumentNullException">
+        <paramref name="key" /> 为空值。</exception>
+      <exception cref="T:System.Collections.Generic.KeyNotFoundException">已检索该属性和  <paramref name="key" />找不到。</exception>
+      <exception cref="T:System.NotSupportedException">设置该属性和  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestUserContext" />是只读的。</exception>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestUserContext.Keys">
+      <summary>获取  <see cref="T:System.Collections.ICollection" />，它包含的键  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestUserContext" />元素。</summary>
+      <returns>一个泛型  <see cref="T:System.Collections.ICollection" />，它包含的键  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestUserContext" />.</returns>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestUserContext.LoadTestUserContextKey">
+      <summary>代表中的一个键  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestUserContext" />.</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestUserContext.Remove(System.Collections.Generic.KeyValuePair{System.String,System.Object})">
+      <summary>移除从某个特定对象的第一个匹配项  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestUserContext" />.</summary>
+      <returns>如果该项目已成功删除从  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestUserContext" />; 否则为则返回 false。此方法也返回 false，如果在最初找不到该项目<see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestUserContext" />。</returns>
+      <param name="item">要删除的对象  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestUserContext" />.</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestUserContext.Remove(System.String)">
+      <summary>返回一个值，该值指示是否必须适合特定对象的第一个匹配项从  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestUserContext" />对象。</summary>
+      <returns>如果指定对象的第一个匹配项，则必须删除它 ； 否则为则返回 false。</returns>
+      <param name="key">用作要移除元素的键的唯一标识符。</param>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestUserContext.ScenarioName">
+      <summary>获取或设置创建所表示的虚拟用户在负载测试方案名称  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestUserContext" />.</summary>
+      <returns>所创建的虚拟用户在负载测试方案的名称由  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestUserContext" />.</returns>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestUserContext.System#Collections#IEnumerable#GetEnumerator">
+      <summary>返回一个循环访问 LoadTestUserContext 元素集合的枚举器。</summary>
+      <returns>枚举数。</returns>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestUserContext.TryGetValue(System.String,System.Object@)">
+      <summary>获取与指定的键关联的值。</summary>
+      <returns>如果它包含具有指定的元素，则 true   <paramref name="key" />; 否则为则返回 false。</returns>
+      <param name="key">要查找的键。</param>
+      <param name="value">被引用的对象，它获取键值，如果找到，则为 ； 否则，它获取的类型的默认值<paramref name="value" />参数。此参数可在未经初始化的情况下进行传递。</param>
+      <exception cref="T:System.ArgumentNullException">
+        <paramref name="key" /> 为空值。</exception>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestUserContext.UserId">
+      <summary>获取负载测试方案中的用户的 UserId。</summary>
+      <returns>负载测试方案中的用户的 UserId。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestUserContext.Values">
+      <summary>获取  <see cref="T:System.Collections.ICollection" />，它包含在值  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestUserContext" />元素。</summary>
+      <returns>一个泛型  <see cref="T:System.Collections.ICollection" />，它包含的值  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestUserContext" />元素。</returns>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.LoadTesting.PerformanceCounterValue">
+      <summary>包含负载测试运行期间收集的性能计数器的计算值。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.LoadTesting.PerformanceCounterValue.#ctor(System.String,System.String,System.String,System.String,System.Single)">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.PerformanceCounterValue" />类。</summary>
+      <param name="machineName">从中收集性能计数器值的计算机的名称。</param>
+      <param name="categoryName">性能计数器的类别。</param>
+      <param name="counterName">性能计数器的名称。</param>
+      <param name="instanceName">性能计数器实例的名称。</param>
+      <param name="value">性能计数器的采样值。</param>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.PerformanceCounterValue.CategoryName">
+      <summary>获取性能计数器的类别。</summary>
+      <returns>性能计数器的类别。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.PerformanceCounterValue.CounterName">
+      <summary>获取性能计数器的名称。</summary>
+      <returns>性能计数器的名称。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.PerformanceCounterValue.InstanceName">
+      <summary>获取性能计数器实例的名称。</summary>
+      <returns>性能计数器实例的名称。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.PerformanceCounterValue.MachineName">
+      <summary>获取从中收集性能计数器值的计算机的名称。</summary>
+      <returns>从中收集性能计数器值的计算机的名称。</returns>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.LoadTesting.PerformanceCounterValue.ToString">
+      <summary>返回有关信息  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.PerformanceCounterValue" />并将其值的属性。</summary>
+      <returns>有关信息  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.PerformanceCounterValue" />并将其值的属性。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.PerformanceCounterValue.Value">
+      <summary>获取性能计数器的采样值。</summary>
+      <returns>性能计数器的采样值。</returns>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.LoadTesting.TestFinishedEventArgs">
+      <summary>提供数据的  <see cref="E:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTest.TestFinished" />事件。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.TestFinishedEventArgs.IsInitializeTest">
+      <summary>获取一个值，该值指示已完成的测试是否为在负载测试方案的测试组合中指定的 InitializeTest。</summary>
+      <returns>如果已完成测试组合中的测试的负载测试方案中 ； 指定了 InitializeTest，则 true 否则为则返回 false。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.TestFinishedEventArgs.IsTerminateTest">
+      <summary>获取一个值，该值指示已完成的测试是否为在负载测试方案的测试组合中指定的 TerminateTest。</summary>
+      <returns>如果已完成测试组合中的测试的负载测试方案中 ； 指定了 TerminateTest，则 true 否则为则返回 false。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.TestFinishedEventArgs.Result">
+      <summary>获取已完成测试的结果。</summary>
+      <returns>已完成测试的结果。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.TestFinishedEventArgs.ScenarioName">
+      <summary>获取已完成测试的方案名称。</summary>
+      <returns>已完成测试的方案名称。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.TestFinishedEventArgs.TestName">
+      <summary>获取已完成测试的名称。</summary>
+      <returns>已完成测试的名称。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.TestFinishedEventArgs.UserContext">
+      <summary>获取  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestUserContext" />，它表示运行已完成的测试的虚拟用户。</summary>
+      <returns><see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestUserContext" />，它表示运行已完成的测试的虚拟用户。</returns>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.LoadTesting.TestIterationResult">
+      <summary>描述在负载测试中运行单个测试用例的结果。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.TestIterationResult.Duration">
+      <summary>获取测试的持续时间。</summary>
+      <returns>A  <see cref="T:System.TimeSpan" />结构。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.TestIterationResult.EndTime">
+      <summary>获取测试完成时的时间。</summary>
+      <returns>A  <see cref="T:System.DateTime" />对象。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.TestIterationResult.ErrorMessage">
+      <summary>获取与失败关联的错误消息(如果有的话）。</summary>
+      <returns>与失败关联的错误信息。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.TestIterationResult.ErrorStackTrace">
+      <summary>获取与失败关联的堆栈跟踪（如果有的话）。</summary>
+      <returns>与失败关联的堆栈跟踪。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.TestIterationResult.Passed">
+      <summary>获取一个指示测试是否通过的值。</summary>
+      <returns>如果通过测试 ； 否则为则返回 false。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.TestIterationResult.StartTime">
+      <summary>获取测试启动时的时间。</summary>
+      <returns>A  <see cref="T:System.DateTime" />对象。</returns>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.LoadTesting.TestSelectedEventArgs">
+      <summary>包含参数  <see cref="E:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTest.TestSelected" />事件。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.TestSelectedEventArgs.IsInitializeTest">
+      <summary>获取一个值，该值指示所选的测试是否为在负载测试方案的测试组合中指定的 InitializeTest。</summary>
+      <returns>如果所选的测试组合中的测试的负载测试方案中 ； 指定了 InitializeTest，则 true 否则为则返回 false。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.TestSelectedEventArgs.IsTerminateTest">
+      <summary>获取一个值，该值指示所选的测试是否为在负载测试方案的测试组合中指定的 TerminateTest。</summary>
+      <returns>如果所选的测试组合中的测试的负载测试方案中 ； 指定了 TerminateTest，则 true 否则为则返回 false。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.TestSelectedEventArgs.ScenarioName">
+      <summary>获取包含所选测试的方案的名称。</summary>
+      <returns>方案名称。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.TestSelectedEventArgs.TestName">
+      <summary>获取或设置所选测试的名称。</summary>
+      <returns>所选测试的名称。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.TestSelectedEventArgs.UserContext">
+      <summary>获取  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestUserContext" />，表示虚拟用户都运行选定的测试。</summary>
+      <returns><see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestUserContext" />，表示虚拟用户都运行选定的测试。</returns>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.LoadTesting.TestStartingEventArgs">
+      <summary>包含参数  <see cref="E:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTest.TestStarting" />事件。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.TestStartingEventArgs.IsInitializeTest">
+      <summary>获取一个值，该值指示正在启动的测试是否为在负载测试方案的测试组合中指定的 InitializeTest。</summary>
+      <returns>如果这就是测试开始可指定在负载测试方案中的测试组合 ； InitializeTest 否则为假。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.TestStartingEventArgs.IsTerminateTest">
+      <summary>获取一个值，该值指示正在启动的测试是否为在负载测试方案的测试组合中指定的 TerminateTest。</summary>
+      <returns>如果这就是测试开始可指定在负载测试方案中的测试组合 ； TerminateTest 否则为假。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.TestStartingEventArgs.ScenarioName">
+      <summary>获取包含正在启动的测试的方案的名称。</summary>
+      <returns>方案名称。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.TestStartingEventArgs.TestContextProperties">
+      <summary>获取  <see cref="T:System.Collections.Generic.IDictionary`2" />，它包含可用于在负载测试的各个测试数据</summary>
+      <returns>An <see cref="T:System.Collections.Generic.IDictionary`2" />.</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.TestStartingEventArgs.TestIterationNumber">
+      <summary>获取一个值，该值表示在特定代理上的负载测试内已经运行的测试的数量。</summary>
+      <returns>测试迭代的数量。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.TestStartingEventArgs.TestName">
+      <summary>获取正在启动的测试的名称。</summary>
+      <returns>正在启动的测试的名称。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.TestStartingEventArgs.UserContext">
+      <summary>获取  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestUserContext" />表示正在运行测试的虚拟用户正在启动。</summary>
+      <returns><see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTestUserContext" />表示正在运行测试的虚拟用户正在启动。</returns>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.LoadTesting.ThresholdExceededEventArgs">
+      <summary>提供数据的  <see cref="E:Microsoft.VisualStudio.TestTools.LoadTesting.LoadTest.ThresholdExceeded" />事件。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.ThresholdExceededEventArgs.CounterValue">
+      <summary>获取超过阈值的性能计数器样本的完整名称（计算机、类别、计数器和实例）和值。</summary>
+      <returns>A  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.PerformanceCounterValue" />对象。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.LoadTesting.ThresholdExceededEventArgs.ThresholdResult">
+      <summary>获取一个值，该值指示如果  <see cref="F:Microsoft.VisualStudio.TestTools.LoadTesting.ThresholdRuleResult.Critical" />或  <see cref="F:Microsoft.VisualStudio.TestTools.LoadTesting.ThresholdRuleResult.Warning" />超出阈值级别了。</summary>
+      <returns>A  <see cref="T:Microsoft.VisualStudio.TestTools.LoadTesting.ThresholdRuleResult" />枚举值。</returns>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.LoadTesting.ThresholdRuleResult">
+      <summary>指定对性能计数器样本应用阈值规则的结果。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.LoadTesting.ThresholdRuleResult.Critical">
+      <summary>等于 2。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.LoadTesting.ThresholdRuleResult.OK">
+      <summary>等于 0。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.LoadTesting.ThresholdRuleResult.Warning">
+      <summary>等于 1。</summary>
+    </member>
+  </members>
+</doc>

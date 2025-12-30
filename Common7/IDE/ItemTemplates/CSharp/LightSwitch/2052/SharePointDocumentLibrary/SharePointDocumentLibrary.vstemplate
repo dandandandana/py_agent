@@ -1,0 +1,35 @@
+﻿<VSTemplate Version="3.0.0" Type="Item" xmlns="http://schemas.microsoft.com/developer/vstemplate/2005" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://schemas.microsoft.com/developer/vstemplate/2005">
+  <TemplateData>
+    <ProjectType>CSharp</ProjectType>
+    <Hidden>true</Hidden>
+  </TemplateData>
+  <TemplateContent>
+    <ProjectItem ReplaceParameters="true" TargetFileName="$ProjectItemName$\$ListInstanceFolder$\Elements.xml" OpenInEditor="false">Instance\Elements.xml</ProjectItem>
+    <ProjectItem ReplaceParameters="true" TargetFileName="$ProjectItemName$\$ListInstanceFolder$\SharePointProjectItem.spdata" OpenInEditor="false">Instance\SharePointProjectItem.spdata</ProjectItem>
+    <ProjectItem ReplaceParameters="true" TargetFileName="$ProjectItemName$\EditDlg.htm" OpenInEditor="false">EditDlg.htm</ProjectItem>
+    <ProjectItem ReplaceParameters="true" TargetFileName="$ProjectItemName$\Elements.xml" OpenInEditor="false">Elements.xml</ProjectItem>
+    <ProjectItem ReplaceParameters="true" TargetFileName="$ProjectItemName$\FileDlg.htm" OpenInEditor="false">FileDlg.htm</ProjectItem>
+    <ProjectItem ReplaceParameters="true" TargetFileName="$ProjectItemName$\Repair.aspx" OpenInEditor="false">Repair.aspx</ProjectItem>
+    <ProjectItem ReplaceParameters="true" TargetFileName="$ProjectItemName$\Schema.xml" OpenInEditor="false">Schema.xml</ProjectItem>
+    <ProjectItem ReplaceParameters="true" TargetFileName="$ProjectItemName$\SharePointProjectItem.spdata" OpenInEditor="false">SharePointProjectItem.spdata</ProjectItem>
+    <ProjectItem ReplaceParameters="true" TargetFileName="$ProjectItemName$\Upload.aspx" OpenInEditor="false">Upload.aspx</ProjectItem>
+    <CustomParameters>
+      <CustomParameter Name="$BaseTemplateType$" Value="101"/>
+      <CustomParameter Name="$ListDisplayName$" Value="$fileinputname$"/>
+      <CustomParameter Name="$ListInstanceFolder$" Value="$fileinputname$Instance"/>
+      <CustomParameter Name="$ListInstanceName$" Value="$fileinputname$Instance"/>
+      <CustomParameter Name="$ListInstanceTitle$" Value="$fileinputname$"/>
+      <CustomParameter Name="$ListInstanceUrl$" Value="$fileinputname$"/>
+      <CustomParameter Name="$ListSchemaUrl$" Value="$fileinputname$"/>
+      <CustomParameter Name="$loc_ListInstanceDescription$" _locID="$loc_ListInstanceDescription$" _locAttrData="Value" Value="My List Instance" />
+      <CustomParameter Name="$loc_ListTemplateDescription$" _locID="$loc_ListTemplateDescription$" _locAttrData="Value" Value="My List Definition" />
+      <CustomParameter Name="$loc_NameAttributeComment$" _locID="$loc_NameAttributeComment$" _locAttrData="Value" Value="Do not change the value of the Name attribute below. If it does not match the folder name of the List project item, an error will occur when the project is run." />
+      <CustomParameter Name="$ProjectItemName$" Value="$fileinputname$"/>
+      <CustomParameter Name="$TemplateType$" Value="10000"/>
+    </CustomParameters>
+  </TemplateContent>
+  <WizardExtension>
+    <Assembly>Microsoft.LightSwitch.Design.VSTemplateWizard, Version=12.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, Custom=null</Assembly>
+    <FullClassName>Microsoft.LightSwitch.Design.VSTemplateWizard.DocumentLibraryWizard</FullClassName>
+  </WizardExtension>
+</VSTemplate>

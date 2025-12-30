@@ -1,0 +1,195 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<xs:schema xmlns:dsp="urn:Microsoft.VisualStudio.Data.Tools.Permissions" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="urn:Microsoft.VisualStudio.Data.Tools.Permissions" version="1" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <!--Simple Types-->
+  <xs:simpleType name="ActionType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="DENY" />
+      <xs:enumeration value="DENY CASCADE" />
+      <xs:enumeration value="GRANT" />
+      <xs:enumeration value="GRANT WITH GRANT" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="ChildObjectNameType">
+    <xs:restriction base="xs:string" />
+  </xs:simpleType>
+  <xs:simpleType name="ChildObjectTreatmentType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="INCLUDE" />
+      <xs:enumeration value="EXCLUDE" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="GranteeType">
+    <xs:restriction base="xs:string" />
+  </xs:simpleType>
+  <xs:simpleType name="GrantorType">
+    <xs:restriction base="xs:string" />
+  </xs:simpleType>
+  <xs:simpleType name="ObjectNameType">
+    <xs:restriction base="xs:string">
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="ObjectTypeType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="APPLICATION ROLE" />
+      <xs:enumeration value="ASSEMBLY" />
+      <xs:enumeration value="ASYMMETRIC KEY" />
+      <xs:enumeration value="CERTIFICATE" />
+      <xs:enumeration value="CONTRACT" />
+      <xs:enumeration value="ENDPOINT" />
+      <xs:enumeration value="FULL-TEXT CATALOG" />
+      <xs:enumeration value="LOGIN" />
+      <xs:enumeration value="MESSAGE TYPE" />
+      <xs:enumeration value="OBJECT" />
+      <!-- table, view, table-valued function, stored procedure, extended stored procedure, scalar function, aggregate function, service queue, or synonym -->
+      <xs:enumeration value="REMOTE SERVICE BINDING" />
+      <xs:enumeration value="ROLE" />
+      <xs:enumeration value="ROUTE" />
+      <xs:enumeration value="SCHEMA" />
+      <xs:enumeration value="SERVICE" />
+      <xs:enumeration value="SYMMETRIC KEY" />
+      <xs:enumeration value="SYSTEM OBJECTS" />
+      <xs:enumeration value="TYPE" />
+      <xs:enumeration value="USER" />
+      <xs:enumeration value="XML SCHEMA COLLECTION" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="PermissionType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="ADMINISTER BULK OPERATIONS" />
+      <xs:enumeration value="ALTER ANY APPLICATION ROLE" />
+      <xs:enumeration value="ALTER ANY ASSEMBLY" />
+      <xs:enumeration value="ALTER ANY ASYMMETRIC KEY" />
+      <xs:enumeration value="ALTER ANY CERTIFICATE" />
+      <xs:enumeration value="ALTER ANY CONNECTION" />
+      <xs:enumeration value="ALTER ANY CONTRACT" />
+      <xs:enumeration value="ALTER ANY CREDENTIAL" />
+      <xs:enumeration value="ALTER ANY DATABASE AUDIT" />
+      <xs:enumeration value="ALTER ANY DATABASE DDL TRIGGER" />
+      <xs:enumeration value="ALTER ANY DATABASE EVENT NOTIFICATION" />
+      <xs:enumeration value="ALTER ANY DATABASE" />
+      <xs:enumeration value="ALTER ANY DATASPACE" />
+      <xs:enumeration value="ALTER ANY ENDPOINT" />
+      <xs:enumeration value="ALTER ANY EVENT NOTIFICATION" />
+      <xs:enumeration value="ALTER ANY FULLTEXT CATALOG" />
+      <xs:enumeration value="ALTER ANY LINKED SERVER" />
+      <xs:enumeration value="ALTER ANY LOGIN" />
+      <xs:enumeration value="ALTER ANY MESSAGE TYPE" />
+      <xs:enumeration value="ALTER ANY REMOTE SERVICE BINDING" />
+      <xs:enumeration value="ALTER ANY ROLE" />
+      <xs:enumeration value="ALTER ANY ROUTE" />
+      <xs:enumeration value="ALTER ANY SCHEMA" />
+      <xs:enumeration value="ALTER ANY SERVER AUDIT" />
+      <xs:enumeration value="ALTER ANY SERVICE" />
+      <xs:enumeration value="ALTER ANY SYMMETRIC KEY" />
+      <xs:enumeration value="ALTER ANY USER" />
+      <xs:enumeration value="ALTER RESOURCES" />
+      <xs:enumeration value="ALTER SERVER STATE" />
+      <xs:enumeration value="ALTER SETTINGS" />
+      <xs:enumeration value="ALTER TRACE" />
+      <xs:enumeration value="ALTER" />
+      <xs:enumeration value="AUTHENTICATE SERVER" />
+      <xs:enumeration value="AUTHENTICATE" />
+      <xs:enumeration value="BACKUP DATABASE" />
+      <xs:enumeration value="BACKUP LOG" />
+      <xs:enumeration value="CHECKPOINT" />
+      <xs:enumeration value="CONNECT REPLICATION" />
+      <xs:enumeration value="CONNECT SQL" />
+      <xs:enumeration value="CONNECT" />
+      <xs:enumeration value="CONTROL SERVER" />
+      <xs:enumeration value="CONTROL" />
+      <xs:enumeration value="CREATE AGGREGATE" />
+      <xs:enumeration value="CREATE ANY DATABASE" />
+      <xs:enumeration value="CREATE ASSEMBLY" />
+      <xs:enumeration value="CREATE ASYMMETRIC KEY" />
+      <xs:enumeration value="CREATE CERTIFICATE" />
+      <xs:enumeration value="CREATE CONTRACT" />
+      <xs:enumeration value="CREATE DATABASE DDL EVENT NOTIFICATION" />
+      <xs:enumeration value="CREATE DATABASE" />
+      <xs:enumeration value="CREATE DDL EVENT NOTIFICATION" />
+      <xs:enumeration value="CREATE DEFAULT" />
+      <xs:enumeration value="CREATE ENDPOINT" />
+      <xs:enumeration value="CREATE FULLTEXT CATALOG" />
+      <xs:enumeration value="CREATE FUNCTION" />
+      <xs:enumeration value="CREATE MESSAGE TYPE" />
+      <xs:enumeration value="CREATE PROCEDURE" />
+      <xs:enumeration value="CREATE QUEUE" />
+      <xs:enumeration value="CREATE REMOTE SERVICE BINDING" />
+      <xs:enumeration value="CREATE ROLE" />
+      <xs:enumeration value="CREATE ROUTE" />
+      <xs:enumeration value="CREATE RULE" />
+      <xs:enumeration value="CREATE SCHEMA" />
+      <xs:enumeration value="CREATE SERVICE" />
+      <xs:enumeration value="CREATE SYMMETRIC KEY" />
+      <xs:enumeration value="CREATE SYNONYM" />
+      <xs:enumeration value="CREATE TABLE" />
+      <xs:enumeration value="CREATE TRACE EVENT NOTIFICATION" />
+      <xs:enumeration value="CREATE TYPE" />
+      <xs:enumeration value="CREATE VIEW" />
+      <xs:enumeration value="CREATE XML SCHEMA COLLECTION" />
+      <xs:enumeration value="DELETE" />
+      <xs:enumeration value="EXECUTE" />
+      <xs:enumeration value="EXTERNAL ACCESS ASSEMBLY" />
+      <xs:enumeration value="IMPERSONATE" />
+      <xs:enumeration value="INSERT" />
+      <xs:enumeration value="RECEIVE" />
+      <xs:enumeration value="REFERENCES" />
+      <xs:enumeration value="SELECT" />
+      <xs:enumeration value="SEND" />
+      <xs:enumeration value="SHOWPLAN" />
+      <xs:enumeration value="SHUTDOWN" />
+      <xs:enumeration value="SUBSCRIBE QUERY NOTIFICATIONS" />
+      <xs:enumeration value="TAKE OWNERSHIP" />
+      <xs:enumeration value="UNSAFE ASSEMBLY" />
+      <xs:enumeration value="UPDATE" />
+      <xs:enumeration value="VIEW ANY DATABASE" />
+      <xs:enumeration value="VIEW ANY DEFINITION" />
+      <xs:enumeration value="VIEW CHANGE TRACKING" />
+      <xs:enumeration value="VIEW DATABASE STATE" />
+      <xs:enumeration value="VIEW DEFINITION" />
+      <xs:enumeration value="VIEW SERVER STATE" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="SchemaNameType">
+    <xs:restriction base="xs:string" />
+  </xs:simpleType>
+  <!-- Complex Types-->
+  <xs:complexType name="ChildObject">
+    <xs:attribute name="Name" type="dsp:ChildObjectNameType" use="required" />
+  </xs:complexType>
+  <xs:complexType name="ChildObjectsType">
+    <xs:sequence minOccurs="1" maxOccurs="unbounded">
+      <xs:element name="Column" type="dsp:ChildObject" />
+    </xs:sequence>
+    <xs:attribute name="Treatment" type="dsp:ChildObjectTreatmentType" use="required" />
+  </xs:complexType>
+  <xs:complexType name="ObjectType">
+    <xs:sequence minOccurs="0" maxOccurs="1">
+      <xs:element name="Columns" type="dsp:ChildObjectsType" />
+    </xs:sequence>
+    <xs:attribute name="Name" type="dsp:ObjectNameType" use="required"  />
+    <xs:attribute name="Schema" type="dsp:SchemaNameType" use="optional" />
+    <xs:attribute name="Type" type="dsp:ObjectTypeType" use="optional"  />
+  </xs:complexType>
+  <xs:complexType name="PermissionStatementType">
+    <xs:sequence minOccurs="1" maxOccurs="1">
+      <xs:element name="Permission" type="dsp:PermissionType" />
+      <xs:element name="Grantee" type="dsp:GranteeType" />
+      <xs:sequence minOccurs="0" maxOccurs="1">
+        <xs:element name="Object" type="dsp:ObjectType" />
+      </xs:sequence>
+      <xs:sequence minOccurs="0" maxOccurs="1">
+        <xs:element name="Grantor" nillable="true" type="dsp:GrantorType" />
+      </xs:sequence>
+    </xs:sequence>
+    <xs:attribute name="Action" type="dsp:ActionType" use="required" />
+  </xs:complexType>
+  <!-- Document Element  -->
+  <xs:element name="Permissions">
+    <xs:complexType>
+      <xs:sequence minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="PermissionStatement" type="dsp:PermissionStatementType" />
+      </xs:sequence>
+      <xs:attribute fixed="1.0" name="Version" use="required" />
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

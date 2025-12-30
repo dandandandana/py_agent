@@ -1,0 +1,47 @@
+{
+    "start_url": "./HTML/TestStatus.html",
+    "domain": "http://ltr.microsoft.com",
+	"name": "Test Service UI Plugin",
+    "resource_aliases": {
+		"Resources": {
+			"path" : "\\Resources\\Resources",
+            "is_default" : true
+        }
+    },
+	"vs": {
+		"themed_images": {
+			"TestAborted": {
+				"bitmap_source": "_Content\\Images\\TestAborted.png",
+				"background_color": "plugin-background-color"
+			},
+			"TestCompleted": {
+				"bitmap_source": "_Content\\Images\\TestCompleted.png",
+				"background_color": "plugin-background-color"
+			},
+			"TestFailed": {
+				"bitmap_source": "_Content\\Images\\TestFailed.png",
+				"background_color": "plugin-background-color"
+			},
+			"TestInProgress": {
+				"bitmap_source": "_Content\\Images\\TestInProgress.png",
+				"background_color": "plugin-background-color"
+			},
+			"MiscIcons": {
+				"bitmap_source": "_Content\\misc-icons.png",
+				"background_color": "plugin-background-color"
+			},
+			"UpDownSep": {
+				"bitmap_source": "_Content\\grid-header-separator.png",
+				"background_color": "plugin-background-color"
+			},
+			"CommonIcons": {
+				"bitmap_source": "_Content\\common-icons.png",
+				"background_color": "plugin-background-color"
+			},
+			"TreeIcons": {
+				"bitmap_source": "_Content\\tree-icons.png",
+				"background_color": "plugin-background-color"
+			}
+		}
+	}
+}

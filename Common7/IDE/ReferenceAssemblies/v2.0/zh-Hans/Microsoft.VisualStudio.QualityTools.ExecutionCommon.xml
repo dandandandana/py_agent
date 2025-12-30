@@ -1,0 +1,1212 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <assembly>
+    <name>Microsoft.VisualStudio.QualityTools.ExecutionCommon</name>
+  </assembly>
+  <members>
+    <member name="T:Microsoft.VisualStudio.TestTools.Execution.AdapterRunResult">
+      <summary><see cref="T:Microsoft.VisualStudio.TestTools.Execution.AdapterRunResult" />测试框架使用枚举指示成功或失败的测试运行。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.Execution.AdapterRunResult.RunError">
+      <summary>枚举值为 1。测试运行失败。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.Execution.AdapterRunResult.RunSuccess">
+      <summary>枚举值为 0。执行成功的测试。</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.Execution.AgentContext">
+      <summary>封装代理环境的上下文。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.AgentContext.#ctor(System.String,System.String,System.String,System.Boolean)">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.AgentContext" />通过使用提供的参数的类。</summary>
+      <param name="agentName">代理的名称。</param>
+      <param name="agentDisplayName">代理程序显示名称。</param>
+      <param name="agentConnectionString">代理的计算机名称和用于侦听传入连接的端口。</param>
+      <param name="isRemote">如果代理访问远程 ； 否则为则返回 false。</param>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.AgentContext.ConnectionString">
+      <summary>获取代理的计算机名称和用于侦听传入连接的端口。</summary>
+      <returns>一个字符串，包含计算机名称和端口。</returns>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.AgentContext.CreateForLocalAgent">
+      <summary>返回一个新  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.AgentContext" />为本地承载的代理。</summary>
+      <returns>新  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.AgentContext" />为本地承载的代理。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.AgentContext.DisplayName">
+      <summary>获取或设置代理的显示名称（该名称在整个环境中是唯一的）。</summary>
+      <returns>一个字符串，包含代理的显示名称。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.AgentContext.IsRemote">
+      <summary>获取一个值，该值指示是否在远程执行此代理上下文。</summary>
+      <returns>如果此代理上下文执行远程 ； 否则为则返回 false。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.AgentContext.Name">
+      <summary>获取或设置代理的完全限定名称（当代理在测试控制器中注册时）。</summary>
+      <returns>如 T:Microsoft.TeamFoundation.TestManagement.Client.ITestController 注册的完全限定的代理名称。</returns>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.Execution.BasicTransferInformation">
+      <summary>从诊断数据适配器收集请求文件或流传输所需的信息。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.BasicTransferInformation.#ctor(Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext)">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.BasicTransferInformation" />通过使用提供的上下文的类。</summary>
+      <param name="context">A  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext" />对象。</param>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.BasicTransferInformation.ClientFileName">
+      <summary>获取客户端上文件的路径和名称。</summary>
+      <returns>客户端上文件的路径和名称。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.BasicTransferInformation.Context">
+      <summary>获取或设置诊断数据适配器的上下文。</summary>
+      <returns>诊断数据适配器的上下文。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.BasicTransferInformation.Description">
+      <summary>获取或设置发送数据的简短说明。</summary>
+      <returns>所发送的数据的简短说明。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.BasicTransferInformation.PerformCleanup">
+      <summary>获取一个值，该值指示传输后是否应当执行清理。</summary>
+      <returns>如果应在转移 ； 后执行清理，则 true 否则为则返回 false。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.BasicTransferInformation.RequestId">
+      <summary>获取或设置与所传输数据关联的请求 ID。</summary>
+      <returns>与所传输数据关联的请求的 ID。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.BasicTransferInformation.UserToken">
+      <summary>获取或设置一个标记，此标记可以与异步传输完成时的通知一起使用，以唯一标识此传输。</summary>
+      <returns>一个标记，该标记可以与异步传输完成时的通知一起使用，以唯一标识此传输。</returns>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.Execution.ControllerContext">
+      <summary>表示测试控制器的当前上下文。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.ControllerContext.#ctor(System.String,System.String,System.String)">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.ControllerContext" />类通过使用提供的名称、 显示名称和连接字符串。</summary>
+      <param name="name">控制器的完全限定名称。</param>
+      <param name="displayName">控制器的显示名称。通常，这是控制器计算机的域名系统服务器 (DNS) 主机名，不包含域后缀。</param>
+      <param name="connectionString">控制器的名称。这包括端口号。</param>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.ControllerContext.ConnectionString">
+      <summary>获取控制器的名称。这包括端口号。Set 访问器是仅供内部使用。</summary>
+      <returns>控制器的名称。这包括端口号。</returns>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.ControllerContext.CreateForLocalController">
+      <summary>新建针对本地承载的控制器初始化的控制器上下文。</summary>
+      <returns>此新实例  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.ControllerContext" />类。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.ControllerContext.DisplayName">
+      <summary>获取控制器的显示名称。Set 访问器是仅供内部使用。</summary>
+      <returns>控制器的显示名称。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.ControllerContext.Name">
+      <summary>获取控制器的完全限定名称。Set 访问器是仅供内部使用。</summary>
+      <returns>控制器的完全限定名称。</returns>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.Execution.CustomCollectorData"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.CustomCollectorData.#ctor"></member>
+    <member name="T:Microsoft.VisualStudio.TestTools.Execution.CustomCollectorGenericErrorData"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.CustomCollectorGenericErrorData.#ctor"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.CustomCollectorGenericErrorData.Message">
+      <returns>返回 <see cref="T:System.String" />。</returns>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.Execution.CustomNotificationEventArgs">
+      <summary>提供自定义诊断数据适配器中所用事件参数类的基类。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.CustomNotificationEventArgs.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.CustomNotificationEventArgs" />类发送自定义通知测试会话。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.CustomNotificationEventArgs.#ctor(Microsoft.VisualStudio.TestTools.Common.TestExecId)">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.CustomNotificationEventArgs" />类发送自定义通知测试用例通过使用提供的测试执行 id。</summary>
+      <param name="testExecId"><see cref="T:Microsoft.VisualStudio.TestTools.Common.TestExecId" />为当前测试用例。</param>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext">
+      <summary>表示发生数据收集的上下文。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext.#ctor(Microsoft.VisualStudio.TestTools.Common.SessionId)">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext" />类通过使用提供的会话 id。</summary>
+      <param name="sessionId">A  <see cref="T:Microsoft.VisualStudio.TestTools.Common.SessionId" />对象。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext.#ctor(Microsoft.VisualStudio.TestTools.Common.SessionId,Microsoft.VisualStudio.TestTools.Common.TestExecId)">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext" />类通过使用提供的会话 ID 和测试执行 id。</summary>
+      <param name="sessionId">A  <see cref="T:Microsoft.VisualStudio.TestTools.Common.SessionId" />对象。</param>
+      <param name="testExecId">A  <see cref="T:Microsoft.VisualStudio.TestTools.Common.TestExecId" />对象。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext.Equals(System.Object)">
+      <summary>确定是否指定  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext" />匹配当前  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext" />.</summary>
+      <returns>true 指定  <see cref="T:System.Object" />匹配当前  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext" />; 否则为则返回 false。</returns>
+      <param name="obj"><see cref="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext" />要与当前  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext" />.</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext.GetHashCode">
+      <summary>用作哈希函数  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext" />.</summary>
+      <returns>当前的哈希代码  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext" />.</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext.HasTestCase">
+      <summary>获取一个值，该值指示正在执行的测试用例是否与此上下文关联。</summary>
+      <returns>如果关联的测试用例正在执行 ； 否则为则返回 false。</returns>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext.op_Equality(Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext,Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext)">
+      <summary>返回一个值，该值指示两个实例的  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext" />匹配。</summary>
+      <returns>true，则 <paramref name="context1" /> 和 <paramref name="context2" /> 匹配；否则，错误。</returns>
+      <param name="context1">一个 <see cref="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext" />。</param>
+      <param name="context2">一个 <see cref="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext" />。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext.op_Inequality(Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext,Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext)">
+      <summary>返回一个值，该值指示两个实例的  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext" />不匹配。</summary>
+      <returns>true  <paramref name="context1" />和  <paramref name="context2" />不匹配 ； 否则为则返回 false。</returns>
+      <param name="context1">一个 <see cref="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext" />。</param>
+      <param name="context2">一个 <see cref="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext" />。</param>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext.SessionId">
+      <summary>获取  <see cref="T:Microsoft.VisualStudio.TestTools.Common.SessionId" />发生数据收集会话。将不能为空。</summary>
+      <returns>A  <see cref="T:Microsoft.VisualStudio.TestTools.Common.SessionId" />对象。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext.TestExecId">
+      <summary>获取  <see cref="T:Microsoft.VisualStudio.TestTools.Common.TestExecId" />，它标识发生数据收集的测试执行。</summary>
+      <returns>A  <see cref="T:Microsoft.VisualStudio.TestTools.Common.TestExecId" />对象，或如果没有正在执行的测试与此上下文关联，则为 null。</returns>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectionEnvironmentContext">
+      <summary>封装承载诊断数据适配器的环境。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.DataCollectionEnvironmentContext.#ctor(Microsoft.VisualStudio.TestTools.Execution.AgentContext,Microsoft.VisualStudio.TestTools.Execution.ControllerContext,Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext)">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectionEnvironmentContext" />类通过使用提供的代理上下文、 控制器上下文和会话数据集合上下文。</summary>
+      <param name="agentContext"><see cref="T:Microsoft.VisualStudio.TestTools.Execution.AgentContext" />代理。</param>
+      <param name="controllerContext"><see cref="T:Microsoft.VisualStudio.TestTools.Execution.ControllerContext" />控制器。</param>
+      <param name="sessionDataCollectionContext"><see cref="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext" />的诊断数据适配器。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.DataCollectionEnvironmentContext.#ctor(Microsoft.VisualStudio.TestTools.Execution.AgentContext,Microsoft.VisualStudio.TestTools.Execution.ControllerContext,Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext,Microsoft.VisualStudio.TestTools.Common.TcmContext)">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectionEnvironmentContext" />通过使用提供的代理上下文、 控制器上下文、 会话数据集合上下文和测试用例管理器的上下文的类。</summary>
+      <param name="agentContext"><see cref="T:Microsoft.VisualStudio.TestTools.Execution.AgentContext" />代理。</param>
+      <param name="controllerContext"><see cref="T:Microsoft.VisualStudio.TestTools.Execution.ControllerContext" />控制器。</param>
+      <param name="sessionDataCollectionContext"><see cref="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext" />的诊断数据适配器。</param>
+      <param name="tcmContext"><see cref="T:Microsoft.VisualStudio.TestTools.Common.TcmContext" />的测试用例管理器。</param>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.DataCollectionEnvironmentContext.AgentContext">
+      <summary>获取代理上下文。Set 访问器是仅供内部使用。</summary>
+      <returns>代理上下文。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.DataCollectionEnvironmentContext.ControllerContext">
+      <summary>获取测试控制器上下文。Set 访问器是仅供内部使用。</summary>
+      <returns>测试控制器上下文。</returns>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.DataCollectionEnvironmentContext.CreateForLocalEnvironment">
+      <summary>返回本地承载的代理和控制器的数据集合环境上下文。</summary>
+      <returns>数据集合环境上下文。</returns>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.DataCollectionEnvironmentContext.CreateForLocalEnvironment(Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext)">
+      <summary>使用提供的会话数据集合上下文，返回本地承载的代理和控制器的数据集合环境上下文。</summary>
+      <returns>本地承载的代理和控制器的数据集合环境上下文。</returns>
+      <param name="sessionDataCollectionContext">A  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext" />对象。</param>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.DataCollectionEnvironmentContext.IsManualTest"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.DataCollectionEnvironmentContext.SessionDataCollectionContext">
+      <summary>获取诊断数据适配器的会话上下文。Set 访问器是仅供内部使用。</summary>
+      <returns>诊断数据适配器的会话上下文。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.DataCollectionEnvironmentContext.TcmContext">
+      <summary>获取测试用例管理器的上下文。</summary>
+      <returns>测试用例管理器的上下文。</returns>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectionEventArgs">
+      <summary>所有执行事件参数的基类。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.DataCollectionEventArgs.#ctor(Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext)">
+      <summary>通过存储给定信息初始化实例。</summary>
+      <param name="context">事件的上下文信息。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.DataCollectionEventArgs.#ctor(Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext,System.Uri)"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.DataCollectionEventArgs.Context">
+      <summary>获取或设置事件的上下文信息。</summary>
+      <returns>返回事件的上下文信息。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.DataCollectionEventArgs.TargetDataCollectorUri"></member>
+    <member name="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectionEvents">
+      <summary>定义诊断数据适配器可以注册的执行事件。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.DataCollectionEvents.#ctor"></member>
+    <member name="E:Microsoft.VisualStudio.TestTools.Execution.DataCollectionEvents.CustomNotification">
+      <summary>当响应生自定义通知时发生。</summary>
+    </member>
+    <member name="E:Microsoft.VisualStudio.TestTools.Execution.DataCollectionEvents.DataRequest">
+      <summary>引发以请求中间数据。</summary>
+    </member>
+    <member name="E:Microsoft.VisualStudio.TestTools.Execution.DataCollectionEvents.SessionEnd">
+      <summary>在测试会话结束时引发。</summary>
+    </member>
+    <member name="E:Microsoft.VisualStudio.TestTools.Execution.DataCollectionEvents.SessionPause">
+      <summary>在测试会话暂停时引发。</summary>
+    </member>
+    <member name="E:Microsoft.VisualStudio.TestTools.Execution.DataCollectionEvents.SessionResume">
+      <summary>在测试会话恢复时引发。</summary>
+    </member>
+    <member name="E:Microsoft.VisualStudio.TestTools.Execution.DataCollectionEvents.SessionStart">
+      <summary>在测试会话开始时引发。</summary>
+    </member>
+    <member name="E:Microsoft.VisualStudio.TestTools.Execution.DataCollectionEvents.TestCaseEnd">
+      <summary>在测试用例结束时引发。</summary>
+    </member>
+    <member name="E:Microsoft.VisualStudio.TestTools.Execution.DataCollectionEvents.TestCaseFailed"></member>
+    <member name="E:Microsoft.VisualStudio.TestTools.Execution.DataCollectionEvents.TestCasePause">
+      <summary>在测试用例暂停时引发。</summary>
+    </member>
+    <member name="E:Microsoft.VisualStudio.TestTools.Execution.DataCollectionEvents.TestCaseReset">
+      <summary>在测试用例重置时引发。</summary>
+    </member>
+    <member name="E:Microsoft.VisualStudio.TestTools.Execution.DataCollectionEvents.TestCaseResume">
+      <summary>在测试用例恢复时引发。</summary>
+    </member>
+    <member name="E:Microsoft.VisualStudio.TestTools.Execution.DataCollectionEvents.TestCaseStart">
+      <summary>在测试用例开始时引发。</summary>
+    </member>
+    <member name="E:Microsoft.VisualStudio.TestTools.Execution.DataCollectionEvents.TestStepEnd">
+      <summary>在测试步骤结束时引发。</summary>
+    </member>
+    <member name="E:Microsoft.VisualStudio.TestTools.Execution.DataCollectionEvents.TestStepStart">
+      <summary>在测试步骤开始时引发。</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectionLogger">
+      <summary>将错误消息发送到客户端，可以为测试运行程序，Visual Studio IDE 或 Visual Studio 测试专业诊断数据适配器。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.DataCollectionLogger.#ctor"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.DataCollectionLogger.LogError(Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext,System.Exception)">
+      <summary>记录异常的错误消息。</summary>
+      <param name="context"><see cref="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext" />在邮件被发送。</param>
+      <param name="exception">异常。不能为 null。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.DataCollectionLogger.LogError(Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext,System.String)">
+      <summary>记录错误消息。</summary>
+      <param name="context"><see cref="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext" />在邮件被发送。</param>
+      <param name="text">错误文本。不能为 null。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.DataCollectionLogger.LogError(Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext,System.String,System.Exception)">
+      <summary>记录异常的错误消息。</summary>
+      <param name="context"><see cref="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext" />在邮件被发送。</param>
+      <param name="text">用于解释异常的文本。不能为 null。</param>
+      <param name="exception">异常。不能为 null。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.DataCollectionLogger.LogException(Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext,System.Exception,Microsoft.VisualStudio.TestTools.Common.DataCollectorMessageLevel)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.DataCollectionLogger.LogWarning(Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext,System.String)">
+      <summary>记录一个警告消息。</summary>
+      <param name="context"><see cref="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext" />在邮件被发送。</param>
+      <param name="text">警告文本。不能为 null。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.DataCollectionLogger.SendData(Microsoft.VisualStudio.TestTools.Execution.CustomNotificationEventArgs,Microsoft.VisualStudio.TestTools.Execution.CustomCollectorData)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.DataCollectionLogger.SendData(Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext,Microsoft.VisualStudio.TestTools.Execution.CustomCollectorData)"></member>
+    <member name="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectionSink">
+      <summary>诊断数据适配器使用  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectionSink" />来存储文件和 XML 数据，以备将来附加到 bug 和测试报告。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.DataCollectionSink.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectionSink" />类。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.DataCollectionSink.SendFileAsync(Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext,System.String,System.Boolean)">
+      <summary>将文件异步发送至  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectionSink" />通过使用为此方法指定的参数。</summary>
+      <param name="context"><see cref="T:Microsoft.VisualStudio.TestTools.Execution.IBaseRunContext" />，它描述了在其中运行测试的环境。不能为 null。</param>
+      <param name="path">文件所在的本地路径。</param>
+      <param name="deleteFile">设置为 true 会自动发送它 ； 之后删除的文件 否则为则返回 false。</param>
+      <exception cref="T:System.IO.FileNotFoundException"><paramref name="path" />不存在。</exception>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.DataCollectionSink.SendFileAsync(Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext,System.String,System.String,System.Boolean)">
+      <summary>将中间文件异步发送至  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectionSink" />通过使用为此方法指定的参数。</summary>
+      <param name="context"><see cref="T:Microsoft.VisualStudio.TestTools.Execution.IBaseRunContext" />，它描述了在其中运行测试的环境。不能为 null。</param>
+      <param name="path">文件所在的本地路径。</param>
+      <param name="description">文件的简短说明。</param>
+      <param name="deleteFile">设置为 true 会自动发送它 ； 之后删除的文件 否则为则返回 false。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.DataCollectionSink.SendFileAsync(Microsoft.VisualStudio.TestTools.Execution.FileTransferInformation)">
+      <summary>将中间文件异步发送至  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectionSink" />使用所提供的文件传输信息对象。</summary>
+      <param name="fileTransferInformation">A  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.FileTransferInformation" />对象。</param>
+    </member>
+    <member name="E:Microsoft.VisualStudio.TestTools.Execution.DataCollectionSink.SendFileCompleted">
+      <summary>当文件已发送到  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectionSink" />.</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.DataCollectionSink.SendStreamAsync(Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext,System.IO.Stream,System.String,System.Boolean)">
+      <summary>将发送到的流  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectionSink" />通过使用为此方法指定的参数。</summary>
+      <param name="context"><see cref="T:Microsoft.VisualStudio.TestTools.Execution.IBaseRunContext" />，它描述了在其中运行测试的环境。不能为 null。</param>
+      <param name="stream"><see cref="T:System.IO.Stream" />发送。</param>
+      <param name="fileName">客户端上用于数据的文件名。</param>
+      <param name="closeStream">设置为 true 会自动关闭该流时发送完成 ； 否则为则返回 false。</param>
+      <exception cref="T:System.ArgumentException"><paramref name="fileName" />为 null、 为空、 保留的文件的文件名，或包含无效的字符。</exception>
+      <exception cref="T:System.InvalidOperationException"><paramref name="stream" />不能阅读。</exception>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.DataCollectionSink.SendStreamAsync(Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext,System.IO.Stream,System.String,System.String,System.Boolean)">
+      <summary>将发送到的流  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectionSink" />通过使用为此方法指定的参数。</summary>
+      <param name="context"><see cref="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext" />，它描述了在其中运行测试的环境。不能为 null。</param>
+      <param name="stream">发送的 System.IO.Stream。</param>
+      <param name="fileName">客户端上用于数据的文件名。不能为 null 或为空并且不能包含非法字符。不包括完整路径。</param>
+      <param name="description">文件的简短说明。</param>
+      <param name="closeStream">设置为 true 会自动关闭该流时发送完成 ； 否则为则返回 false。</param>
+      <exception cref="T:System.ArgumentException"><paramref name="fileName" />为 null、 为空、 保留的文件的文件名，或包含无效的字符。</exception>
+      <exception cref="T:System.InvalidOperationException"><paramref name="stream" />不能阅读。</exception>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.DataCollectionSink.SendStreamAsync(Microsoft.VisualStudio.TestTools.Execution.StreamTransferInformation)">
+      <summary>将发送到的流  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectionSink" />通过使用为此方法指定的参数。</summary>
+      <param name="streamTransferInformation">A  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.StreamTransferInformation" />对象。</param>
+    </member>
+    <member name="E:Microsoft.VisualStudio.TestTools.Execution.DataCollectionSink.SendStreamCompleted">
+      <summary>当流已被发送到  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectionSink" />.</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.Execution.DataCollector">
+      <summary>提供了自定义诊断数据适配器的基类。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.DataCollector.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.DataCollector" />类。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.DataCollector.Dispose">
+      <summary>释放所有资源，由  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.DataCollector" />.</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.DataCollector.Dispose(System.Boolean)">
+      <summary>释放由使用的非托管的资源  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.DataCollector" />还可以选择释放托管的资源。</summary>
+      <param name="disposing">真要释放托管的资源。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.DataCollector.Initialize(System.Xml.XmlElement,Microsoft.VisualStudio.TestTools.Execution.DataCollectionEvents,Microsoft.VisualStudio.TestTools.Execution.DataCollectionSink,Microsoft.VisualStudio.TestTools.Execution.DataCollectionLogger,Microsoft.VisualStudio.TestTools.Execution.DataCollectionEnvironmentContext)">
+      <summary>由测试框架调用以初始化内部对象和自定义诊断数据适配器的数据。</summary>
+      <param name="configurationElement"><see cref="T:System.Xml.XmlElement" />，其测试配置数据。</param>
+      <param name="events">A  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectionEvents" />对象，它具有您的自定义诊断数据适配器可为其注册的事件。</param>
+      <param name="dataSink">A  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectionSink" />对象您的自定义诊断数据适配器用来保存文件和数据。</param>
+      <param name="logger">A  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectionLogger" />自定义诊断数据适配器可以使用记录在测试过程中的信息的对象</param>
+      <param name="environmentContext">A  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectionEnvironmentContext" />信息的上下文的当前测试。</param>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectorConfigurationEditorAttribute">
+      <summary>指定应当使用测试框架的配置编辑器配置诊断数据适配器。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.DataCollectorConfigurationEditorAttribute.#ctor(System.String)">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectorConfigurationEditorAttribute" />使用所提供的编辑器类型的类。</summary>
+      <param name="typeUri">指示必须从编辑器的类型统一资源标识符 (URI)  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.IDataCollectorConfigurationEditor" />接口。</param>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.DataCollectorConfigurationEditorAttribute.HelpUri">
+      <summary>获取或设置配置编辑器的帮助内容的 URI。</summary>
+      <returns>配置编辑器的帮助内容的 URI。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.DataCollectorConfigurationEditorAttribute.TypeUri">
+      <summary>获取指示编辑器类型的 URI。</summary>
+      <returns>指示编辑器类型的 URI。</returns>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectorConfigurationEditorTypeUriAttribute">
+      <summary>以统一资源标识符 (URI) 的形式标识诊断数据适配器配置编辑器。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.DataCollectorConfigurationEditorTypeUriAttribute.#ctor(System.String)">
+      <summary>初始化一个实例的  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectorConfigurationEditorTypeUriAttribute" />使用的诊断数据适配器配置编辑器的类型提供的 URI。</summary>
+      <param name="typeUri">数据收集器配置编辑器的 URI。不能为 null。</param>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.DataCollectorConfigurationEditorTypeUriAttribute.TypeUri">
+      <summary>获取唯一标识诊断数据适配器配置编辑器类型的 URI。</summary>
+      <returns>一个字符串，包含的诊断数据适配器配置编辑器类型的 URI。</returns>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectorDescriptionAttribute">
+      <summary>将说明附加到自定义诊断数据适配器。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.DataCollectorDescriptionAttribute.#ctor(System.String)">
+      <summary>初始化一个实例的  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectorDescriptionAttribute" />使用提供的诊断数据适配器的说明。</summary>
+      <param name="description">一个字符串，其中包含诊断数据适配器的说明。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.DataCollectorDescriptionAttribute.#ctor(System.String,System.Boolean)">
+      <summary>初始化  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectorDescriptionAttribute" />使用数据收集器的说明。</summary>
+      <param name="description">诊断数据适配器的说明或包含该说明的资源名称。</param>
+      <param name="isResourceName">true 以指示所提供的说明字符串是资源名称 ； false 以指示所提供字符串应直接用作数据收集器的说明。</param>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.DataCollectorDescriptionAttribute.Description">
+      <summary>获取诊断数据适配器的说明。</summary>
+      <returns>一个字符串，其中包含诊断数据适配器的说明。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.DataCollectorDescriptionAttribute.IsResourceName">
+      <summary>指示是否所提供的说明字符串是资源名称或实际的诊断数据适配器的说明。</summary>
+      <returns>，如果标题的提供的字符串是资源名称，则为 true; 错误，如果提供的字符串应使用直接为声明为诊断数据适配器。</returns>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectorEnabledByDefaultAttribute">
+      <summary>指定当在测试管理器用户界面 (UI) 中列出的适配器默认情况下启用诊断数据适配器类。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.DataCollectorEnabledByDefaultAttribute.#ctor">
+      <summary>初始化一个实例的  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectorEnabledByDefaultAttribute" />类它默认启用的。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.DataCollectorEnabledByDefaultAttribute.#ctor(System.Boolean)">
+      <summary>初始化一个实例的  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectorEnabledByDefaultAttribute" />类通过使用所提供的值来确定是否默认情况下启用适配器。</summary>
+      <param name="isEnabledByDefault">true 以启用收集器默认设置。 否则为则返回 false。</param>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.DataCollectorEnabledByDefaultAttribute.IsEnabledByDefault">
+      <summary>获取或设置默认启用状态。</summary>
+      <returns>布尔值，该值指示是否默认启用的诊断数据适配器。</returns>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectorFriendlyNameAttribute">
+      <summary>为诊断数据适配器定义友好名称。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.DataCollectorFriendlyNameAttribute.#ctor(System.String)">
+      <summary>初始化一个实例的  <see cref="M:Microsoft.VisualStudio.TestTools.Execution.DataCollectorFriendlyNameAttribute.#ctor(System.String)" />类提供诊断数据适配器的友好名称。</summary>
+      <param name="friendlyName">诊断数据适配器的友好名称。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.DataCollectorFriendlyNameAttribute.#ctor(System.String,System.Boolean)">
+      <summary>初始化一个实例的  <see cref="M:Microsoft.VisualStudio.TestTools.Execution.DataCollectorFriendlyNameAttribute.#ctor(System.String)" />类的好记的名称，并指示该字符串是否为资源名称。</summary>
+      <param name="friendlyName">诊断数据适配器的友好名称或包含该友好名称的资源名称。</param>
+      <param name="isResourceName">true 指示所提供的友好名称的字符串是资源名称。 false 指示所提供字符串应直接用作适配器的友好名称。</param>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.DataCollectorFriendlyNameAttribute.FriendlyName">
+      <summary>获取诊断数据适配器的用户友好名称。</summary>
+      <returns>一个字符串，包含用于收集器的用户友好名称。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.DataCollectorFriendlyNameAttribute.IsResourceName">
+      <summary>获取指示友好名称是否为资源名称的值。</summary>
+      <returns>布尔值，该值指示是否提供的友好名称的字符串是资源名称。值为 false，该值指示所提供的字符串应直接用作数据收集器 ； 好记的名称 否则，取决于当前语言设置的资源从抽取好记的名称。</returns>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectorNotifications">
+      <summary>由自定义测试适配器用于引发诊断数据适配器事件。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.DataCollectorNotifications.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectorNotifications" />类。</summary>
+    </member>
+    <member name="E:Microsoft.VisualStudio.TestTools.Execution.DataCollectorNotifications.CustomEventCompleted">
+      <summary>当诊断数据适配器完成异步事件的处理时由测试框架引发。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.DataCollectorNotifications.RaiseCustomEvent(Microsoft.VisualStudio.TestTools.Execution.CustomNotificationEventArgs)">
+      <summary>使用提供的事件参数引发自定义事件。</summary>
+      <param name="eventArgs">从派生的自定义类  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.CustomNotificationEventArgs" />.</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.DataCollectorNotifications.RaiseCustomEvent(Microsoft.VisualStudio.TestTools.Execution.CustomNotificationEventArgs,Microsoft.VisualStudio.TestTools.Execution.NotificationBroadcastLevel)">
+      <summary>使用提供的事件参数和广播级别的指示引发自定义事件。</summary>
+      <param name="eventArgs">从派生的自定义类  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.CustomNotificationEventArgs" />.</param>
+      <param name="broadcastLevel">成员的  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.NotificationBroadcastLevel" />枚举。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.DataCollectorNotifications.RaiseCustomEventAsync(Microsoft.VisualStudio.TestTools.Execution.CustomNotificationEventArgs)">
+      <summary>使用提供的事件参数异步引发自定义事件。</summary>
+      <param name="eventArgs">从派生的自定义类  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.CustomNotificationEventArgs" />.</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.DataCollectorNotifications.RaiseCustomEventAsync(Microsoft.VisualStudio.TestTools.Execution.CustomNotificationEventArgs,Microsoft.VisualStudio.TestTools.Execution.NotificationBroadcastLevel)">
+      <summary>使用提供的事件参数和广播级别的指示异步引发自定义事件。</summary>
+      <param name="eventArgs">从派生的自定义类  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.CustomNotificationEventArgs" />.</param>
+      <param name="broadcastLevel">成员的  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.NotificationBroadcastLevel" />枚举。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.DataCollectorNotifications.RaiseCustomEventAsync(Microsoft.VisualStudio.TestTools.Execution.CustomNotificationEventArgs,Microsoft.VisualStudio.TestTools.Execution.NotificationBroadcastLevel,System.Object)">
+      <summary>使用提供的事件参数、广播级别的指示和用户标记异步引发自定义事件。</summary>
+      <param name="eventArgs">从派生的自定义类  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.CustomNotificationEventArgs" />.</param>
+      <param name="broadcastLevel">成员的  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.NotificationBroadcastLevel" />枚举。</param>
+      <param name="userToken">一个标记，可在返回  <see cref="E:Microsoft.VisualStudio.TestTools.Execution.DataCollectorNotifications.CustomEventCompleted" />事件，以确定此自定义通知。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.DataCollectorNotifications.RaiseTestFailedEvent(Microsoft.VisualStudio.TestTools.Common.ITestElement,Microsoft.VisualStudio.TestTools.Execution.TestCaseFailureType)">
+      <summary>引发  <see cref="E:Microsoft.VisualStudio.TestTools.Execution.DataCollectionEvents.TestCaseFailed" />事件以通知诊断数据适配器的测试用例失败。</summary>
+      <param name="testCase"><see cref="T:Microsoft.VisualStudio.TestTools.Common.ITestElement" />对象，它表示当前的测试用例。</param>
+      <param name="failureType">一种  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.TestCaseFailureType" />值。</param>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectorSettings">
+      <summary>读取并更新诊断数据适配器的配置设置和静态数据。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.DataCollectorSettings.#ctor(System.Xml.XmlElement,System.Xml.XmlElement,System.Boolean,Microsoft.VisualStudio.TestTools.Execution.RoleContext)"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.DataCollectorSettings.Configuration">
+      <summary>获取或设置诊断数据适配器的配置。</summary>
+      <returns>一个包含诊断数据适配器配置的 XML 元素。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.DataCollectorSettings.DefaultConfiguration">
+      <summary>获取诊断数据适配器的默认配置。</summary>
+      <returns>一个包含诊断数据适配器默认配置的 XML 元素。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.DataCollectorSettings.IsEnabled">
+      <summary>获取或设置一个值，该值用于启用或禁用诊断数据适配器。</summary>
+      <returns>布尔值，该值指示是否已启用诊断数据适配器。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.DataCollectorSettings.RoleContext"></member>
+    <member name="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectorSupportsTailoredApplicationsAttribute"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.DataCollectorSupportsTailoredApplicationsAttribute.#ctor"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.DataCollectorSupportsTailoredApplicationsAttribute.#ctor(System.Boolean)"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.DataCollectorSupportsTailoredApplicationsAttribute.IsEnabledByDefault">
+      <returns>返回 <see cref="T:System.Boolean" />。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.DataCollectorSupportsTailoredApplicationsAttribute.SupportsTailoredApplications">
+      <returns>返回 <see cref="T:System.Boolean" />。</returns>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectorTypeUriAttribute">
+      <summary>使用 URI 唯一标识诊断数据适配器的类型。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.DataCollectorTypeUriAttribute.#ctor(System.String)">
+      <summary>创建实例的  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectorTypeUriAttribute" />类的诊断数据适配器所提供的字符串使用作为 URI。</summary>
+      <param name="typeUri">诊断数据适配器类型的 URI。</param>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.DataCollectorTypeUriAttribute.TypeUri">
+      <summary>获取唯一标识诊断数据适配器类型的 URI。</summary>
+      <returns>一个字符串，包含用于唯一标识诊断数据适配器类型的 URI。</returns>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectorVersionObsoleteAttribute"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.DataCollectorVersionObsoleteAttribute.#ctor(System.String,System.String,System.String)"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.DataCollectorVersionObsoleteAttribute.ConfigurationConverter">
+      <returns>返回 <see cref="T:System.String" />。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.DataCollectorVersionObsoleteAttribute.NewVersionTypeName">
+      <returns>返回 <see cref="T:System.String" />。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.DataCollectorVersionObsoleteAttribute.NewVersionTypeUri">
+      <returns>返回 <see cref="T:System.String" />。</returns>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.Execution.DataRequestEventArgs">
+      <summary>事件参数类  <see cref="E:Microsoft.VisualStudio.TestTools.Execution.DataCollectionEvents.DataRequest" />事件。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.DataRequestEventArgs.#ctor(Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext,Microsoft.VisualStudio.TestTools.Common.ITestElement,Microsoft.VisualStudio.TestTools.Common.TcmInformation,System.TimeSpan)"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.DataRequestEventArgs.RequestedDuration"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.DataRequestEventArgs.RequestId">
+      <summary>获取或设置  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.RequestId" />，它唯一地标识此请求上下文。</summary>
+      <returns><see cref="T:Microsoft.VisualStudio.TestTools.Execution.RequestId" />，它唯一地标识此请求上下文。</returns>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.Execution.ExecutionUtilities">
+      <summary>提供实用工具方法以帮助执行和调试测试。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.ExecutionUtilities.DebugTarget(Microsoft.VisualStudio.TestTools.Execution.IResultSink,System.Guid,Microsoft.VisualStudio.TestTools.Common.DebugTargetInfo,System.TimeSpan)">
+      <summary>请求对测试的调试操作。</summary>
+      <returns>A  <see cref="T:Microsoft.VisualStudio.TestTools.Common.DebugOperationResult" />对象，其中包含调试操作的结果。</returns>
+      <param name="sink">您向其发送调试请求 IResultSink。</param>
+      <param name="runId">测试运行的 GUID 标识符。</param>
+      <param name="targetInfo">DebugTargetInfo 对象，它包含有关调试操作的信息。</param>
+      <param name="timeout"><see cref="T:System.TimeSpan" />等待调试器执行调试操作。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.ExecutionUtilities.IsAuthenticatedUserInAdminGroup(System.Security.Principal.WindowsIdentity)"></member>
+    <member name="T:Microsoft.VisualStudio.TestTools.Execution.FileTransferInformation">
+      <summary>表示请求文件传输所需的信息。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.FileTransferInformation.#ctor(Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext,System.String,System.Boolean)">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.FileTransferInformation" />类。</summary>
+      <param name="context">A  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext" />对象。</param>
+      <param name="path">客户端文件系统上文件的路径。</param>
+      <param name="deleteFile">传输完成后，请删除该文件，则 true。</param>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.FileTransferInformation.ClientFileName">
+      <summary>获取客户端文件系统上文件的路径和文件名。</summary>
+      <returns>客户端文件系统上文件的路径和文件名。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.FileTransferInformation.DeleteFile">
+      <summary>获取一个值，该值指示当传输完成时是否删除本地文件。</summary>
+      <returns>设置为 true 后转移 ； 删除文件 否则为则返回 false。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.FileTransferInformation.Path">
+      <summary>获取或设置客户端文件系统上文件的路径和文件名。</summary>
+      <returns>客户端文件系统上文件的路径和文件名。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.FileTransferInformation.PerformCleanup">
+      <summary>获取一个值，该值指示传输后是否应当执行清理过程。</summary>
+      <returns>true 执行清理；否则，错误。</returns>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.Execution.IBaseAdapter">
+      <summary>提供用作自定义测试适配器基础的接口。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.IBaseAdapter.AbortTestRun">
+      <summary>当测试运行过程中发生内部错误时调用。此方法的行为方式类似于<see cref="M:Microsoft.VisualStudio.TestTools.Execution.IBaseAdapter.StopTestRun" /> 方法。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.IBaseAdapter.Cleanup">
+      <summary>当测试运行完成时调用。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.IBaseAdapter.PauseTestRun">
+      <summary>当用户请求暂停测试运行时调用。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.IBaseAdapter.ResumeTestRun">
+      <summary>当用户请求恢复测试运行时调用。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.IBaseAdapter.Run(Microsoft.VisualStudio.TestTools.Common.ITestElement,Microsoft.VisualStudio.TestTools.Execution.ITestContext)">
+      <summary>调用以执行测试用例。</summary>
+      <param name="testElement">描述加载哪个适配器的测试元素。</param>
+      <param name="testContext">适配器的上下文。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.IBaseAdapter.StopTestRun">
+      <summary>当用户请求停止测试运行时调用。</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.Execution.IBaseRunContext">
+      <summary>提供测试适配器用于与测试执行框架通信的接口。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.IBaseRunContext.PauseTestRun">
+      <summary>发送暂停测试运行的请求。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.IBaseRunContext.ResultSink">
+      <summary>获得用于将测试结果发送至测试执行框架的对象。</summary>
+      <returns>返回  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.IResultSink" />为此上下文中运行。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.IBaseRunContext.RunConfig">
+      <summary>获取有关测试运行的信息。</summary>
+      <returns><see cref="T:Microsoft.VisualStudio.TestTools.Execution.IExecutionRunConfiguration" />，其中包含执行运行配置。</returns>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.IBaseRunContext.StopTestRun">
+      <summary>发送停止测试运行的请求。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.IBaseRunContext.TestRunner">
+      <summary>提供测试适配器用于运行一个或多个内部测试的接口。</summary>
+      <returns><see cref="T:Microsoft.VisualStudio.TestTools.Execution.ITestRunner" />对象。</returns>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.Execution.IContextAccessor">
+      <summary>用于生成帮助器类以存储和检索来自上下文的值的接口。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.IContextAccessor.AddDoubleValue(System.String,System.Double)">
+      <summary>使用指定的键和值添加元素。</summary>
+      <param name="key">一个字符串，表示要添加的元素的键。</param>
+      <param name="value">若要添加一个双精度值。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.IContextAccessor.AddIntValue(System.String,System.Int32)">
+      <summary>添加具有指定键和值的元素。</summary>
+      <param name="key">一个字符串，表示要添加的元素的键。</param>
+      <param name="value">若要添加一个整数值。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.IContextAccessor.AddObject(System.String,System.Object)">
+      <summary>添加具有指定键和值的元素。</summary>
+      <param name="key">一个字符串，表示要添加的元素的键。</param>
+      <param name="value">要添加的对象值。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.IContextAccessor.AddStringValue(System.String,System.String)">
+      <summary>添加具有指定键和值的元素。</summary>
+      <param name="key">一个字符串，表示要添加的元素的键。</param>
+      <param name="value">若要添加一个字符串值。</param>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.IContextAccessor.Count">
+      <summary>获取存储的值的总数。</summary>
+      <returns>Int 值，指示存储的值的数目。</returns>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.IContextAccessor.GetDoubleValue(System.String)">
+      <summary>检索与指定键关联的值。</summary>
+      <returns>检索到的双精度值。</returns>
+      <param name="key">一个字符串，表示要检索的元素的键。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.IContextAccessor.GetEnumerator">
+      <summary>返回  <see cref="T:System.Collections.IDictionaryEnumerator" />循环  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.IContextAccessor" />.</summary>
+      <returns>An <see cref="T:System.Collections.IDictionaryEnumerator" /> for the <see cref="T:Microsoft.VisualStudio.TestTools.Execution.IContextAccessor" />.</returns>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.IContextAccessor.GetIntValue(System.String)">
+      <summary>检索与指定键关联的值。</summary>
+      <returns>检索到的整型值。</returns>
+      <param name="key">一个字符串，表示要检索的元素的键。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.IContextAccessor.GetObject(System.String)">
+      <summary>检索与指定的键相关联的对象。</summary>
+      <returns>检索到的对象的值。</returns>
+      <param name="key">一个字符串，表示要检索的值的键。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.IContextAccessor.GetStringValue(System.String)">
+      <summary>检索与指定的键相关联的字符串。</summary>
+      <returns>检索的字符串值。</returns>
+      <param name="key">要检索的字符串键。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.IContextAccessor.RemoveValue(System.String)">
+      <summary>移除具有指定键的元素。</summary>
+      <param name="key">要移除的元素的键。</param>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.Execution.IDataCollectionAwareTestAdapter">
+      <summary>提供一个接口，该接口将引发诊断数据适配器事件的能力添加到自定义测试适配器。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.IDataCollectionAwareTestAdapter.DataCollectors">
+      <summary>获取或设置  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectorNotifications" />对象可以引发诊断数据适配器事件。</summary>
+      <returns>一个诊断数据适配器（数据收集器）通知对象。</returns>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.Execution.IDataCollectionRunContext">
+      <summary>对象的界面，其中封装自定义诊断数据适配器的当前环境。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.IDataCollectionRunContext.ResultSink">
+      <summary>获取一个对象，它将从测试的结果保存在测试管理器的服务器上。</summary>
+      <returns><see cref="T:Microsoft.VisualStudio.TestTools.Execution.IResultSink" />对象。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.IDataCollectionRunContext.RunContextVariables">
+      <summary>获取一个对象，该对象可用于访问上下文中的每个值。</summary>
+      <returns><see cref="T:Microsoft.VisualStudio.TestTools.Execution.IContextAccessor" />对象。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.IDataCollectionRunContext.TestRun">
+      <summary>获取对测试运行对象的引用。</summary>
+      <returns>A  <see cref="T:Microsoft.VisualStudio.TestTools.Common.TestRun" />对象。</returns>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.Execution.IDataCollectorConfigurationConverter"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.IDataCollectorConfigurationConverter.Convert(System.Uri,System.Xml.XmlElement,System.Uri,System.Xml.XmlElement,System.Xml.XmlElement@)"></member>
+    <member name="T:Microsoft.VisualStudio.TestTools.Execution.IDataCollectorConfigurationEditor">
+      <summary>提供一个接口，用于创建诊断数据适配器的自定义配置编辑器。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.IDataCollectorConfigurationEditor.Initialize(System.IServiceProvider,Microsoft.VisualStudio.TestTools.Execution.DataCollectorSettings)">
+      <summary>使用服务提供程序和诊断数据适配器的配置设置初始化配置编辑器。</summary>
+      <param name="serviceProvider"><see cref="T:System.IServiceProvider" />，以允许使用者查询的父级，它可能提供的任何服务。</param>
+      <param name="settings">A  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectorSettings" />具有当前设置的诊断数据适配器对象。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.IDataCollectorConfigurationEditor.ResetToAgentDefaults">
+      <summary>将配置编辑器重置为默认设置。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.IDataCollectorConfigurationEditor.SaveData">
+      <summary>将数据保存在配置编辑器中。</summary>
+      <returns>A  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectorSettings" />的诊断数据适配器对象。</returns>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.IDataCollectorConfigurationEditor.VerifyData">
+      <summary>验证是否发生任何错误。通常在关闭数据收集器配置编辑器之前由框架调用。</summary>
+      <returns>如果没有出现错误。 否则为则返回 false。</returns>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.Execution.IExecutionRunConfiguration">
+      <summary>测试运行信息的接口。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.IExecutionRunConfiguration.TestElements">
+      <summary>获取运行中的测试元素的列表。</summary>
+      <returns>返回测试运行中的测试元素的列表。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.IExecutionRunConfiguration.TestRun">
+      <summary>获取  <see cref="T:Microsoft.VisualStudio.TestTools.Common.TestRun" />对象。</summary>
+      <returns>返回  <see cref="T:Microsoft.VisualStudio.TestTools.Common.TestRun" />对象。</returns>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.Execution.IHostAdapter">
+      <summary>用于为主机应用程序中的测试执行提供支持的接口。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.IHostAdapter.GetTestAdapter(Microsoft.VisualStudio.TestTools.Common.ITestElement,Microsoft.VisualStudio.TestTools.Execution.IRunContext)">
+      <summary>加载并返回用于给定测试元素和运行上下文的测试适配器。</summary>
+      <returns>当前  <see cref="T:Microsoft.VisualStudio.TestTools.TestAdapter.ITestAdapter" />.</returns>
+      <param name="test"><see cref="T:Microsoft.VisualStudio.TestTools.Common.ITestElement" />，它描述了哪些测试适配器加载。</param>
+      <param name="runContext"><see cref="T:Microsoft.VisualStudio.TestTools.Execution.IRunContext" />的测试适配器。</param>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.Execution.IRegisterHostAdapter">
+      <summary>为主机适配器代理提供用于在远程处理信道上进行发布的接口。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.IRegisterHostAdapter.Ping">
+      <summary>验证连接，确认对此方法的调用没有产生错误。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.IRegisterHostAdapter.Register(Microsoft.VisualStudio.TestTools.Execution.IHostAdapter)">
+      <summary>注册  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.IHostAdapter" />.</summary>
+      <param name="hostAdapter"><see cref="T:Microsoft.VisualStudio.TestTools.Execution.IHostAdapter" />注册。</param>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.Execution.IResultSink">
+      <summary>用于发送消息、结果和通知的接口。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.IResultSink.AddResult(Microsoft.VisualStudio.TestTools.Common.TestMessage)">
+      <summary>将消息添加到结果接收器。</summary>
+      <param name="testMessage"><see cref="T:Microsoft.VisualStudio.TestTools.Common.TestMessage" />添加到结果接收器。</param>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.Execution.IRunContext">
+      <summary>为测试适配器提供用于检索关于测试运行的信息的接口。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.IRunContext.AgentName">
+      <summary>获取正在运行测试的计算机的名称。</summary>
+      <returns>正在运行测试的计算机的名称。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.IRunContext.RunContextVariables">
+      <summary>获取运行上下文变量。</summary>
+      <returns><see cref="T:Microsoft.VisualStudio.TestTools.Execution.IContextAccessor" />对象，其中包含的上下文的命名的值。</returns>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.Execution.ITestContext">
+      <summary>一个上下文接口定义，用于定义在测试运行进程中传递到方法的测试上下文。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.ITestContext.Properties">
+      <summary>获取此测试上下文的属性。</summary>
+      <returns><see cref="T:System.Collections.Generic.IDictionary`2" />对象，其中包含此测试上下文的属性。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.ITestContext.ResultSink">
+      <summary>获取此测试上下文的结果接收器，其中包含测试的通过或失败结果。</summary>
+      <returns><see cref="T:Microsoft.VisualStudio.TestTools.Execution.IResultSink" />为此测试上下文的对象。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.ITestContext.RunContextVariables">
+      <summary>获取运行上下文变量。</summary>
+      <returns><see cref="T:Microsoft.VisualStudio.TestTools.Execution.IContextAccessor" />对象，其中包含运行的上下文变量。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.ITestContext.TestContextVariables">
+      <summary>获取测试上下文变量。</summary>
+      <returns><see cref="T:Microsoft.VisualStudio.TestTools.Execution.IContextAccessor" />对象，其中包含测试上下文变量。</returns>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.Execution.ITestExecutionPlugin">
+      <summary>用于在测试执行框架中执行代码的可插入接口。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.ITestExecutionPlugin.AfterExecutionCompleted(Microsoft.VisualStudio.TestTools.Common.TestRun,Microsoft.VisualStudio.TestTools.Execution.IResultSink,Microsoft.VisualStudio.TestTools.Execution.IDataCollectionRunContext)">
+      <summary>此方法在完成所有测试之后调用，表明测试运行已完成。</summary>
+      <param name="run">当前正在处理并且要求执行特殊操作的测试运行。</param>
+      <param name="sink"><see cref="T:Microsoft.VisualStudio.TestTools.Execution.IResultSink" />用来发送数据的对象。</param>
+      <param name="runContext"><see cref="T:Microsoft.VisualStudio.TestTools.Execution.IDataCollectionRunContext" />，它表示用于在测试上下文中的对象</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.ITestExecutionPlugin.AfterTestCompleted(Microsoft.VisualStudio.TestTools.Execution.IDataCollectionRunContext,Microsoft.VisualStudio.TestTools.Common.TestExecId)">
+      <summary>在测试完成后调用此方法。</summary>
+      <param name="runContext"><see cref="T:Microsoft.VisualStudio.TestTools.Execution.IDataCollectionRunContext" />，它表示用于在测试上下文中的对象</param>
+      <param name="id">测试 id。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.ITestExecutionPlugin.BeforeExecutionStarted(Microsoft.VisualStudio.TestTools.Common.TestRun,Microsoft.VisualStudio.TestTools.Execution.IResultSink,Microsoft.VisualStudio.TestTools.Execution.IDataCollectionRunContext)">
+      <summary>在测试运行开始执行之前调用此方法。</summary>
+      <param name="run">当前正在处理并且要求执行特殊操作的测试运行。</param>
+      <param name="sink"><see cref="T:Microsoft.VisualStudio.TestTools.Execution.IResultSink" />用来发送数据的对象。</param>
+      <param name="runContext"><see cref="T:Microsoft.VisualStudio.TestTools.Execution.IDataCollectionRunContext" />，它表示用于在测试上下文中的对象</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.ITestExecutionPlugin.BeforeTestStarted(Microsoft.VisualStudio.TestTools.Execution.IDataCollectionRunContext,Microsoft.VisualStudio.TestTools.Common.TestExecId)">
+      <summary>在测试启动之前调用此方法。</summary>
+      <returns>，如果代理应继续测试，则为 true;错误，如果代理不应运行该错误的 test.NoteWhen 返回，代理假定，该插件已报告该的测试失败测试和不记录一个结果。返回 false，则即使该插件仍将引发<see cref="F:Microsoft.VisualStudio.TestTools.Common.TestMessageKind.TestEnd" /> 事件，该测试。</returns>
+      <param name="runContext"><see cref="T:Microsoft.VisualStudio.TestTools.Execution.IDataCollectionRunContext" />，它表示用于在测试上下文中的对象</param>
+      <param name="id">测试 id。</param>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.Execution.ITestRunner">
+      <summary>提供控制器与代理之间的接口，利用该接口，套件适配器可以回调和执行一系列测试用例。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.ITestRunner.LoadRun(Microsoft.VisualStudio.TestTools.Common.ITestElement[],Microsoft.VisualStudio.TestTools.Execution.IResultSink,System.Collections.Generic.IDictionary{System.String,System.Object})">
+      <summary>运行负载测试用例。</summary>
+      <returns>成员的  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.AdapterRunResult" />枚举，它指示成功或失败的每个测试。</returns>
+      <param name="testElement">数组的  <see cref="T:Microsoft.VisualStudio.TestTools.Common.ITestElement" />执行的对象。</param>
+      <param name="resultSink"><see cref="T:Microsoft.VisualStudio.TestTools.Execution.IResultSink" />来存储测试结果。</param>
+      <param name="contextProperties">较一个包含测试的上下文属性。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.ITestRunner.Run(Microsoft.VisualStudio.TestTools.Common.ITestElement[],Microsoft.VisualStudio.TestTools.Execution.IResultSink)">
+      <summary>运行测试用例。</summary>
+      <returns>成员的  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.AdapterRunResult" />枚举，它指示成功或失败的每个测试。</returns>
+      <param name="testElement">数组的  <see cref="T:Microsoft.VisualStudio.TestTools.Common.ITestElement" />执行的对象。</param>
+      <param name="resultSink"><see cref="T:Microsoft.VisualStudio.TestTools.Execution.IResultSink" />来存储测试结果。</param>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.Execution.MediaRecorderCommand"></member>
+    <member name="F:Microsoft.VisualStudio.TestTools.Execution.MediaRecorderCommand.DisableAudioRecorder">
+      <summary />
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.Execution.MediaRecorderCommand.DisableVideoRecorder">
+      <summary />
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.Execution.MediaRecorderCommand.EnableAudioRecorder">
+      <summary />
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.Execution.MediaRecorderCommand.EnableVideoRecorder">
+      <summary />
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.Execution.MediaRecorderCommand.GetAudioRecorderStatus">
+      <summary />
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.Execution.MediaRecorderCommand.GetDefaultAudioDeviceMuteStatus">
+      <summary />
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.Execution.MediaRecorderCommand.GetDefaultAudioDeviceName">
+      <summary />
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.Execution.MediaRecorderCommand.GetVideoRecorderStatus">
+      <summary />
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.Execution.MediaRecorderCommand.MuteDefaultAudioDevice">
+      <summary />
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.Execution.MediaRecorderCommand.StartInputVolumeLevelPolling">
+      <summary />
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.Execution.MediaRecorderCommand.StopInputVolumeLevelPolling">
+      <summary />
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.Execution.MediaRecorderCommand.UnmuteDefaultAudioDevice">
+      <summary />
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.Execution.MediaRecorderCommandEventArgs"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.MediaRecorderCommandEventArgs.#ctor(Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext,Microsoft.VisualStudio.TestTools.Execution.MediaRecorderCommand)"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.MediaRecorderCommandEventArgs.Command">
+      <returns>返回 <see cref="T:Microsoft.VisualStudio.TestTools.Execution.MediaRecorderCommand" />。</returns>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.Execution.MediaRecorderCustomData"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.MediaRecorderCustomData.#ctor(System.String)"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.MediaRecorderCustomData.Data">
+      <returns>返回 <see cref="T:System.String" />。</returns>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.Execution.MediaRecorderVolumeLevelData"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.MediaRecorderVolumeLevelData.#ctor(System.Single)"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.MediaRecorderVolumeLevelData.Volume">
+      <returns>返回 <see cref="T:System.Single" />。</returns>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.Execution.NotificationBroadcastLevel">
+      <summary>枚举诊断数据适配器的范围，测试适配器可以向该范围广播自定义通知事件。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.Execution.NotificationBroadcastLevel.All">
+      <summary>向所有诊断数据适配器（包括本地和远程）广播通知事件。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.Execution.NotificationBroadcastLevel.LocalOnly">
+      <summary>仅向本地诊断数据适配器广播通知事件。</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.Execution.RequestId">
+      <summary>唯一地标识请求，可与消息和事件一起使用。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.RequestId.CompareTo(Microsoft.VisualStudio.TestTools.Execution.RequestId)">
+      <summary>将此实例与所提供  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.RequestId" />.</summary>
+      <returns>一个 32 位有符号的整数，指示的相对顺序  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.RequestId" />s 进行比较。返回值都具有这些含义：小于 0 该实例小于 <paramref name="other" />.ZeroThis 实例。<paramref name="other" />相等。大于 zeroThis 实例大于 <paramref name="other" />。</returns>
+      <param name="other"><see cref="T:Microsoft.VisualStudio.TestTools.Execution.RequestId" />进行比较。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.RequestId.CompareTo(System.Object)">
+      <summary>将此实例与提供的对象进行比较。</summary>
+      <returns>一个 32 位有符号整数，该整数指示进行比较的对象的相对顺序。返回值的这些含义： 较低，比 zeroThis 实例是小于<paramref name="obj" />。ZeroThis 实例是否等于 <paramref name="obj" />。大于 zeroThis 实例大于 <paramref name="obj" />。</returns>
+      <param name="obj">要进行比较的对象。</param>
+      <exception cref="T:System.ArgumentException">对象的类型不是  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.RequestId" />.</exception>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.Execution.RequestId.Empty">
+      <summary>A  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.RequestId" />guid 为空。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.RequestId.Equals(Microsoft.VisualStudio.TestTools.Execution.RequestId)">
+      <summary>将此实例与所提供  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.RequestId" />的值是否相等。</summary>
+      <returns>如果相等 ； 否则为则返回 false。</returns>
+      <param name="other"><see cref="T:Microsoft.VisualStudio.TestTools.Execution.RequestId" />进行比较。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.RequestId.Equals(System.Object)">
+      <summary>比较此实例与提供的对象的值是否相等。</summary>
+      <returns>如果相等 ； 否则为则返回 false。</returns>
+      <param name="obj">该对象类型的  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.RequestId" />进行比较。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.RequestId.GetHashCode">
+      <summary>获取此实例的哈希代码。</summary>
+      <returns>此基础的哈希代码  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.RequestId" />.</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.RequestId.Id">
+      <summary>获取或设置表示基础 GUID   <see cref="T:Microsoft.VisualStudio.TestTools.Execution.RequestId" />.</summary>
+      <returns>表示一个 GUID   <see cref="T:Microsoft.VisualStudio.TestTools.Execution.RequestId" />.</returns>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.RequestId.op_Equality(Microsoft.VisualStudio.TestTools.Execution.RequestId,Microsoft.VisualStudio.TestTools.Execution.RequestId)">
+      <summary>比较两个 <see cref="T:Microsoft.VisualStudio.TestTools.Execution.RequestId" />的值是否相等。</summary>
+      <returns>如果相等 ； 否则为则返回 false。</returns>
+      <param name="left"><see cref="T:Microsoft.VisualStudio.TestTools.Execution.RequestId" />相等运算符左侧。</param>
+      <param name="right"><see cref="T:Microsoft.VisualStudio.TestTools.Execution.RequestId" />相等运算符右侧。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.RequestId.op_Inequality(Microsoft.VisualStudio.TestTools.Execution.RequestId,Microsoft.VisualStudio.TestTools.Execution.RequestId)">
+      <summary>比较两个 <see cref="T:Microsoft.VisualStudio.TestTools.Execution.RequestId" />的值是否不相等。</summary>
+      <returns>如果不相等 ； 否则为则返回 false。</returns>
+      <param name="left"><see cref="T:Microsoft.VisualStudio.TestTools.Execution.RequestId" />上的不相等运算符的左边。</param>
+      <param name="right"><see cref="T:Microsoft.VisualStudio.TestTools.Execution.RequestId" />上的不相等运算符的右侧。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.RequestId.ToString">
+      <summary>将实例转换为注册表格式的小写字符串。</summary>
+      <returns>表示基础的注册表格式的小写字符串  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.RequestId" />.</returns>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.Execution.RoleContext">
+      <summary>封装有关正在配置诊断数据适配器的角色的上下文信息。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.RoleContext.#ctor(System.Boolean,System.Boolean)">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.RoleContext" />类通过提供指示符用于远程角色和执行角色。</summary>
+      <param name="isRemoteRole">如果此上下文是为诊断数据适配器配置为远程角色 ； 假如果本地角色。</param>
+      <param name="isExecutionRole">此上下文是否用于为执行角色 ； 配置诊断数据适配器的真 否则为则返回 false。</param>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.RoleContext.IsExecutionRole">
+      <summary>获取一个值，该值指示此上下文是否用于为执行角色配置的诊断数据适配器。</summary>
+      <returns>此上下文是否用于为执行角色 ； 配置诊断数据适配器的真 否则为则返回 false。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.RoleContext.IsRemoteRole">
+      <summary>获取指示此上下文是否用于为远程角色配置的诊断数据适配器的值。</summary>
+      <returns>如果此上下文是为诊断数据适配器配置为远程角色 ； 假如果本地角色。</returns>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.Execution.RunConfiguration">
+      <summary>用于管理测试运行配置数据和对象的类。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.RunConfiguration.#ctor(Microsoft.VisualStudio.TestTools.Common.TestRun)">
+      <summary>初始化一个新  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.RunConfiguration" />对象的新  <see cref="T:Microsoft.VisualStudio.TestTools.Common.TestRun" />.</summary>
+      <param name="testRun"><see cref="T:Microsoft.VisualStudio.TestTools.Common.TestRun" />，用于初始化此  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.RunConfiguration" />.</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.RunConfiguration.IsValid">
+      <summary>报告是否  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.RunConfiguration" />有效。</summary>
+      <returns>true  <see cref="T:Microsoft.VisualStudio.TestTools.Common.TestRun" />无效，并且此  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.RunConfiguration" />包含  <see cref="T:Microsoft.VisualStudio.TestTools.Common.ITestElement" />对象 ； 否则为则返回 false。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.RunConfiguration.TestCount">
+      <summary>获取的  <see cref="T:Microsoft.VisualStudio.TestTools.Common.ITestElement" />对象在此  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.RunConfiguration" />.</summary>
+      <returns>数  <see cref="T:Microsoft.VisualStudio.TestTools.Common.ITestElement" />对象在此  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.RunConfiguration" />.</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.RunConfiguration.TestElements">
+      <summary>获取所有  <see cref="T:Microsoft.VisualStudio.TestTools.Common.ITestElement" />对象的  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.RunConfiguration" />.</summary>
+      <returns>数组的  <see cref="T:Microsoft.VisualStudio.TestTools.Common.ITestElement" />对象。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.RunConfiguration.TestRun">
+      <summary>获取  <see cref="T:Microsoft.VisualStudio.TestTools.Common.TestRun" />的  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.RunConfiguration" />.</summary>
+      <returns>A  <see cref="T:Microsoft.VisualStudio.TestTools.Common.TestRun" />对象。</returns>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.Execution.SessionEndEventArgs">
+      <summary>表示事件参数  <see cref="E:Microsoft.VisualStudio.TestTools.Execution.DataCollectionEvents.SessionEnd" />事件。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.SessionEndEventArgs.#ctor(Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext)"></member>
+    <member name="T:Microsoft.VisualStudio.TestTools.Execution.SessionPauseEventArgs">
+      <summary>表示事件参数  <see cref="E:Microsoft.VisualStudio.TestTools.Execution.DataCollectionEvents.SessionPause" />事件。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.SessionPauseEventArgs.#ctor(Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext)"></member>
+    <member name="T:Microsoft.VisualStudio.TestTools.Execution.SessionResumeEventArgs">
+      <summary>表示事件参数  <see cref="E:Microsoft.VisualStudio.TestTools.Execution.DataCollectionEvents.SessionResume" />事件。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.SessionResumeEventArgs.#ctor(Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext)"></member>
+    <member name="T:Microsoft.VisualStudio.TestTools.Execution.SessionStartEventArgs">
+      <summary>表示事件参数  <see cref="E:Microsoft.VisualStudio.TestTools.Execution.DataCollectionEvents.SessionStart" />事件。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.SessionStartEventArgs.#ctor(Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext)"></member>
+    <member name="T:Microsoft.VisualStudio.TestTools.Execution.StreamTransferInformation">
+      <summary>表示请求流传输所需的信息。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.StreamTransferInformation.#ctor(Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext,System.IO.Stream,System.String,System.Boolean)">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.StreamTransferInformation" />通过使用提供的参数的类。</summary>
+      <param name="context">A  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext" />对象。</param>
+      <param name="stream">A  <see cref="T:System.IO.Stream" />对象。</param>
+      <param name="fileName">要在客户端上使用的路径和文件名。</param>
+      <param name="closeStream">传送完毕后关闭该流，则 true。</param>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.StreamTransferInformation.ClientFileName">
+      <summary>获取客户端上文件的路径和文件名。</summary>
+      <returns>客户端上文件的路径和文件名称。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.StreamTransferInformation.CloseStream">
+      <summary>获取或设置一个值，该值指示传输后是否关闭流。</summary>
+      <returns>设置为 true 的转移 ； 后关闭该流 否则为则返回 false。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.StreamTransferInformation.FileName">
+      <summary>获取客户端上文件的路径和文件名。</summary>
+      <returns>客户端上文件的路径和文件名称。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.StreamTransferInformation.PerformCleanup">
+      <summary>获取一个值，该值指示传输后是否执行清理。</summary>
+      <returns>设置为 true 后转移 ； 执行清理操作 否则为则返回 false。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.StreamTransferInformation.Stream">
+      <summary>获取或设置传输的流。</summary>
+      <returns>传输的流。</returns>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.Execution.TestCaseEndEventArgs">
+      <summary>表示事件参数  <see cref="E:Microsoft.VisualStudio.TestTools.Execution.DataCollectionEvents.TestCaseEnd" />事件。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.TestCaseEndEventArgs.#ctor(Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext,Microsoft.VisualStudio.TestTools.Common.ITestElement,Microsoft.VisualStudio.TestTools.Common.TcmInformation,Microsoft.VisualStudio.TestTools.Common.TestOutcome)"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.TestCaseEndEventArgs.TestOutcome">
+      <summary>获取或设置  <see cref="T:Microsoft.VisualStudio.TestTools.Common.TestOutcome" />的测试。</summary>
+      <returns>测试的结果。</returns>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.Execution.TestCaseEventArgs">
+      <summary>提供测试用例事件中所用全部事件参数类的基类。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.TestCaseEventArgs.#ctor(Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext,Microsoft.VisualStudio.TestTools.Common.ITestElement,Microsoft.VisualStudio.TestTools.Common.TcmInformation)">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.TestCaseEventArgs" />类通过使用所提供的信息。</summary>
+      <param name="context">A  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext" />对象。</param>
+      <param name="testElement">当前测试元素所表示的  <see cref="T:Microsoft.VisualStudio.TestTools.Common.ITestElement" />对象。</param>
+      <param name="tcmInformation">A  <see cref="T:Microsoft.VisualStudio.TestTools.Common.TcmInformation" />对象，用于从测试管理器获取更多有关测试的数据。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.TestCaseEventArgs.#ctor(Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext,System.Guid,Microsoft.VisualStudio.TestTools.Common.TcmInformation,System.String,System.Boolean)">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.TestCaseEventArgs" />类的给定信息。</summary>
+      <param name="context">A  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext" />对象。</param>
+      <param name="testCaseId">当前的测试用例 ID 表示的  <see cref="T:Microsoft.VisualStudio.TestTools.Common.ITestElement" />对象。</param>
+      <param name="tcmInformation">A  <see cref="T:Microsoft.VisualStudio.TestTools.Common.TcmInformation" />对象，用于从测试管理器获取更多有关测试的数据。</param>
+      <param name="testCaseName">测试用例的名称。</param>
+      <param name="isChildTestCase">如果当前的测试用例是另一个测试用例的子节点，则返回 true。</param>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.TestCaseEventArgs.IsChildTestCase">
+      <summary>获取或设置一个值，该值指示测试用例是否为另一个测试用例的子测试用例。</summary>
+      <returns>如果这是子测试用例，如果此属性为 false，则是顶级的测试用例。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.TestCaseEventArgs.TcmInformation">
+      <summary>获取对象，其中包含可用于获取有关测试用例数据进一步从测试管理器服务器的信息。</summary>
+      <returns>信息的对象或空值 （如果测试不是源自在测试管理器中。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.TestCaseEventArgs.TestCaseId">
+      <summary>获取或设置测试用例标识符。</summary>
+      <returns>测试用例 ID。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.TestCaseEventArgs.TestCaseName">
+      <summary>获取或设置测试用例的名称。</summary>
+      <returns>测试用例的名称。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.TestCaseEventArgs.TestElement">
+      <summary>获取当前测试。</summary>
+      <returns>当前测试 。</returns>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.Execution.TestCaseFailedEventArgs">
+      <summary>表示参数所提供的  <see cref="E:Microsoft.VisualStudio.TestTools.Execution.DataCollectionEvents.TestCaseFailed" />事件。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.TestCaseFailedEventArgs.#ctor(Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext,Microsoft.VisualStudio.TestTools.Common.ITestElement,Microsoft.VisualStudio.TestTools.Common.TcmInformation,Microsoft.VisualStudio.TestTools.Execution.TestCaseFailureType)">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.TestCaseFailedEventArgs" />通过使用提供的参数值的类。</summary>
+      <param name="context">A  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext" />对象，它包含当前的上下文信息。</param>
+      <param name="testElement">关联  <see cref="T:Microsoft.VisualStudio.TestTools.Common.ITestElement" />对象。</param>
+      <param name="tcmInformation">A  <see cref="T:Microsoft.VisualStudio.TestTools.Common.TcmInformation" />包含有关测试用例管理器的信息。</param>
+      <param name="failureType">一种  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.TestCaseFailureType" />值。</param>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.TestCaseFailedEventArgs.FailureType">
+      <summary>获取或设置失败的类型（如果出现任何失败）。</summary>
+      <returns>一种  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.TestCaseFailureType" />值。</returns>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.Execution.TestCaseFailureType">
+      <summary>此枚举表示测试用例中使用的失败类型  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.TestCaseFailedEventArgs" />类。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.Execution.TestCaseFailureType.Assertion">
+      <summary>断言失败。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.Execution.TestCaseFailureType.MissingException">
+      <summary>异常丢失。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.Execution.TestCaseFailureType.None">
+      <summary>无失败。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.Execution.TestCaseFailureType.Other">
+      <summary>发生未知的失败类型。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.Execution.TestCaseFailureType.UnexpectedException">
+      <summary>遇到意外的异常。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.Execution.TestCaseFailureType.UnhandledException">
+      <summary>某个异常未处理。</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.Execution.TestCasePauseEventArgs">
+      <summary>表示事件参数  <see cref="E:Microsoft.VisualStudio.TestTools.Execution.DataCollectionEvents.TestCasePause" />事件。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.TestCasePauseEventArgs.#ctor(Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext,Microsoft.VisualStudio.TestTools.Common.ITestElement,Microsoft.VisualStudio.TestTools.Common.TcmInformation)"></member>
+    <member name="T:Microsoft.VisualStudio.TestTools.Execution.TestCaseResetEventArgs">
+      <summary>表示事件参数  <see cref="E:Microsoft.VisualStudio.TestTools.Execution.DataCollectionEvents.TestCaseReset" />事件。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.TestCaseResetEventArgs.#ctor(Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext,Microsoft.VisualStudio.TestTools.Common.ITestElement,Microsoft.VisualStudio.TestTools.Common.TcmInformation)"></member>
+    <member name="T:Microsoft.VisualStudio.TestTools.Execution.TestCaseResumeEventArgs">
+      <summary>表示事件参数  <see cref="E:Microsoft.VisualStudio.TestTools.Execution.DataCollectionEvents.TestCaseResume" />事件。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.TestCaseResumeEventArgs.#ctor(Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext,Microsoft.VisualStudio.TestTools.Common.ITestElement,Microsoft.VisualStudio.TestTools.Common.TcmInformation)"></member>
+    <member name="T:Microsoft.VisualStudio.TestTools.Execution.TestCaseStartEventArgs">
+      <summary>表示事件参数  <see cref="E:Microsoft.VisualStudio.TestTools.Execution.DataCollectionEvents.TestCaseStart" />事件。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.TestCaseStartEventArgs.#ctor(Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext,Microsoft.VisualStudio.TestTools.Common.ITestElement,Microsoft.VisualStudio.TestTools.Common.TcmInformation)"></member>
+    <member name="T:Microsoft.VisualStudio.TestTools.Execution.TestExecutionSection">
+      <summary>表示在 app.config 配置文件的执行部分的配置设置。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.TestExecutionSection.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.TestExecutionSection" />类。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.TestExecutionSection.DeserializeElement(System.Xml.XmlReader,System.Boolean)">
+      <summary>读取的 app.config 文件，并从该文件的测试执行部分中使用的值填充此对象的属性。</summary>
+      <param name="reader"><see cref="T:System.Xml.XmlReader" />对象。</param>
+      <param name="serializeCollectionKey">真要反序列化仅键属性值 ； 否则为则返回 false。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.TestExecutionSection.SerializeElement(System.Xml.XmlWriter,System.Boolean)">
+      <summary>读取的 app.config 文件，并从该文件的测试执行部分中使用的值填充此对象的属性。</summary>
+      <returns>如果序列化成功，则为 true 否则为则返回 false。</returns>
+      <param name="writer"><see cref="T:System.Xml.XmlWriter" />对象。</param>
+      <param name="serializeCollectionKey">真要序列化仅键属性值 ； 否则为则返回 false。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.TestExecutionSection.SerializeToXmlElement(System.Xml.XmlWriter,System.String)">
+      <summary>将该设置序列化为提供的 XML 元素名称。</summary>
+      <returns>如果序列化成功，则为 true 否则为则返回 false。</returns>
+      <param name="writer"><see cref="T:System.Xml.XmlWriter" />对象。</param>
+      <param name="elementName">要将值序列化为的 XML 元素部分的名称。</param>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.Execution.TestMessageReceiverDelegate"></member>
+    <member name="T:Microsoft.VisualStudio.TestTools.Execution.TestStepEndEventArgs">
+      <summary>表示事件参数  <see cref="E:Microsoft.VisualStudio.TestTools.Execution.DataCollectionEvents.TestStepEnd" />事件。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.TestStepEndEventArgs.#ctor(Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext,Microsoft.VisualStudio.TestTools.Common.ITestElement,Microsoft.VisualStudio.TestTools.Common.TcmInformation,System.Int32,System.String,Microsoft.VisualStudio.TestTools.Common.TestOutcome)"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.TestStepEndEventArgs.TestStepOutcome"></member>
+    <member name="T:Microsoft.VisualStudio.TestTools.Execution.TestStepEventArgs">
+      <summary>所有测试步骤事件参数的基类。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.TestStepEventArgs.#ctor(Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext,Microsoft.VisualStudio.TestTools.Common.ITestElement,Microsoft.VisualStudio.TestTools.Common.TcmInformation,System.Int32,System.String)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.TestStepEventArgs.#ctor(Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext,System.Guid,Microsoft.VisualStudio.TestTools.Common.TcmInformation,System.String,System.Boolean,System.Int32,System.String)"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.TestStepEventArgs.TestStepDescription">
+      <summary>获取或设置测试步骤的说明。</summary>
+      <returns>返回测试步骤的说明。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.TestStepEventArgs.TestStepId">
+      <summary>获取或设置测试步骤的 ID。</summary>
+      <returns>返回测试步骤的 ID。</returns>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.Execution.TestStepStartEventArgs">
+      <summary>表示事件参数  <see cref="E:Microsoft.VisualStudio.TestTools.Execution.DataCollectionEvents.TestStepStart" />事件。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.TestStepStartEventArgs.#ctor(Microsoft.VisualStudio.TestTools.Execution.DataCollectionContext,Microsoft.VisualStudio.TestTools.Common.ITestElement,Microsoft.VisualStudio.TestTools.Common.TcmInformation,System.Int32,System.String)"></member>
+    <member name="T:Microsoft.VisualStudio.TestTools.Execution.Aggregation.AggregationSessionConfiguration">
+      <summary>提供数据集合聚合函数所使用的会话级别配置信息。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.Aggregation.AggregationSessionConfiguration.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.Aggregation.AggregationSessionConfiguration" />使用默认设置的类。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.Execution.Aggregation.AggregationSessionConfiguration.#ctor(System.String)">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.Execution.Aggregation.AggregationSessionConfiguration" />类通过使用会话使用的输出目录。</summary>
+      <param name="outputDirectory">会话使用的输出目录。</param>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.Execution.Aggregation.AggregationSessionConfiguration.OutputDirectory">
+      <summary>获取当前会话的输出目录。</summary>
+      <returns>当前会话的输出目录。</returns>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.TestAdapter.ILoadTestAdapter">
+      <summary>负载测试适配器要实现的接口。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.TestAdapter.ILoadTestAdapter.LoadRun(Microsoft.VisualStudio.TestTools.Common.ITestElement,Microsoft.VisualStudio.TestTools.Execution.ITestContext)">
+      <summary>线程安全的 Run 方法。</summary>
+      <param name="testElement">测试元素。</param>
+      <param name="testContext">测试上下文。</param>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.TestAdapter.ITestAdapter">
+      <summary>所有测试适配器要实现的接口。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.TestAdapter.ITestAdapter.Initialize(Microsoft.VisualStudio.TestTools.Execution.IRunContext)">
+      <summary>在加载测试适配器执行测试运行时调用。</summary>
+      <param name="runContext">此测试运行的上下文。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.TestAdapter.ITestAdapter.PreTestRunFinished(Microsoft.VisualStudio.TestTools.Execution.IRunContext)">
+      <summary>在测试运行完成时调用，使测试适配器可以进行清理。</summary>
+      <param name="runContext">此测试运行的上下文。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.TestAdapter.ITestAdapter.ReceiveMessage(System.Object)">
+      <summary>从用户界面、控制器或代理接收下游消息。</summary>
+      <param name="message">消息。</param>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.TestAdapter.ITimeoutTestAdapter">
+      <summary>测试适配器请求测试超时通知的接口。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.TestAdapter.ITimeoutTestAdapter.TestTimeout(Microsoft.VisualStudio.TestTools.Common.ITestElement)">
+      <summary>由代理调用以停止单个测试而不是停止整个运行。测试超时时调用。</summary>
+      <param name="test">要停止的测试。</param>
+    </member>
+  </members>
+</doc>

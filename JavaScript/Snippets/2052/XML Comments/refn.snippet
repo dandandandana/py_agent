@@ -1,0 +1,21 @@
+<CodeSnippet Format="1.1.0" xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
+  <Header>
+    <Title>refn</Title>
+    <Author>Microsoft Corporation</Author>
+    <Shortcut>refn</Shortcut>
+    <Description>reference assembly XML 注释的代码片段</Description>
+    <SnippetTypes>
+      <SnippetType>Expansion</SnippetType>
+    </SnippetTypes>
+  </Header>
+  <Snippet>
+    <Declarations>
+      <Literal>
+        <ID>name</ID>
+        <ToolTip>程序集资源名称</ToolTip>
+        <Default>MicrosoftAjax.js</Default>
+      </Literal>
+    </Declarations>
+    <Code Language="JavaScript"><![CDATA[/// <reference name="$name$"/>$end$]]></Code>
+  </Snippet>
+</CodeSnippet>

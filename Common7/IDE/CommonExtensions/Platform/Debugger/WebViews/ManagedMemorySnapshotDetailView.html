@@ -1,0 +1,64 @@
+﻿<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Type" content="text/html" />
+    <link id="grid.css" rel="stylesheet" href="grid.css" type="text/css" data-plugin-theme="true" />
+    <link id="ManagedMemorySnapshotDetailView.css" rel="stylesheet" href="ManagedMemorySnapshotDetailView.css" type="text/css" data-plugin-theme="true" />
+    <script type="text/javascript" src="plugin.js"></script>
+    <script type="text/javascript" src="ManagedMemoryHelpers.js"></script>
+    <script type="text/javascript" src="BptDiagnosticCommon\MicrosoftAjax-4.0.0.0.debug.js"></script>
+    <script type="text/javascript" src="BptDiagnosticCommon\JSTreeDynamicGridControl.js"></script>
+    <script type="text/javascript" src="ManagedHeapViewer.js"></script>
+</head>
+<body>
+    <div class="snapshotView">
+        <div class="analysisContainer">
+            <table>
+                <tr>
+                    <td style="width:50%;" rowspan="2">
+                        <span id="viewGeneralCaption"/>
+                    </td>
+                    <td class="viewSettingsMenuTableCell"><span id="compareToCaption" /></td>
+                    <td class="diffDropDownColumn"><select id="diffDropDown" class="diffDropDown"></select></td>
+                </tr>
+                <tr>
+                    <td class="viewSettingsMenuTableCell"><a class="viewSettingsMenu" id="viewSettingsMenu" href="#"><span id="viewSettingsMenuLinkName"></span><span class="viewSettingsMenuDownArrow">6</span></a></td>
+                    <td class="diffDropDownColumn"><input id="filterInput" class="filterInput" type="text"/></td>
+                </tr>
+                <tr>
+                  <td style="width:80%" rowspan="3">
+                    <div id="notificationBar" class="notificationBar">    
+                      <div id="notificationBarInfoIcon" class="notificationBarInfoIcon">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</div>
+                      <div id="notificationBarMessage" class="notificationBarMessage"/>
+                    </div>
+                   </td>
+                </tr>
+            </table>
+        </div>
+        <div id="ManagedHeapViewerContainer" class="snapshotViewContainer"></div>
+        <div id="snapshotViewGridSplitter" class="gridSplitter gridSplitter-Vertical"></div>
+        <div class="referenceView">
+            <div class="refGraphHeader" id="RefGraphHeader">                
+                <table>
+                	<tr>
+                        <td><a id="ReferencingGraph" href="#" /></td>
+                        <td class="separator">|</td>
+                        <td><a id="ReferencedGraph" href="#" /></td>
+                    </tr>
+                </table>
+            </div>            
+            <div id="ManagedHeapViewerRefGraphNoData" class="refGraphNoData"></div>
+            <div id="ManagedHeapViewerForwardRefGraphContainer" class="refGraphContainer"></div>
+            <div id="ManagedHeapViewerBackwardRefGraphContainer" class="refGraphContainer"></div>
+            <div id="ManagedHeapViewerForwardTypeRefGraphContainer" class="refGraphContainer"></div>            
+            <div id="ManagedHeapViewerBackwardTypeRefGraphContainer" class="refGraphContainer"></div>
+        </div>
+    </div>
+</body>
+    <script>
+        // TODO: remove in final release. The reload button is for debugging purpose only
+        //document.getElementById("viewGeneralCaption").onclick = function () { window.location.reload() };
+    </script>
+</html>

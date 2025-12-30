@@ -1,0 +1,83 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="通用">
+      <UniqueIdentifier>$guid1$</UniqueIdentifier>
+    </Filter>
+    <Filter Include="资产">
+      <UniqueIdentifier>$guid2$</UniqueIdentifier>
+      <Extensions>bmp;fbx;gif;jpg;jpeg;tga;tiff;tif;png</Extensions>
+    </Filter>
+    <Filter Include="DataModel">
+      <UniqueIdentifier>$guid3$</UniqueIdentifier>
+    </Filter>
+    <Filter Include="字符串">
+      <UniqueIdentifier>$guid4$</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Strings\$currentuiculturename$">
+      <UniqueIdentifier>$guid5$</UniqueIdentifier>
+    </Filter>
+    <None Include="Common\ReadMe.txt">
+      <Filter>通用</Filter>
+    </None>
+    <ClCompile Include="Common\BooleanToVisibilityConverter.cpp">
+      <Filter>通用</Filter>
+    </ClCompile>
+    <ClCompile Include="Common\NavigationHelper.cpp">
+      <Filter>通用</Filter>
+    </ClCompile>
+    <ClCompile Include="Common\RelayCommand.cpp">
+      <Filter>通用</Filter>
+    </ClCompile>
+    <ClCompile Include="Common\SuspensionManager.cpp">
+      <Filter>通用</Filter>
+    </ClCompile>
+    <ClInclude Include="Common\BooleanToVisibilityConverter.h">
+      <Filter>通用</Filter>
+    </ClInclude>
+    <ClInclude Include="Common\NavigationHelper.h">
+      <Filter>通用</Filter>
+    </ClInclude>
+    <ClInclude Include="Common\RelayCommand.h">
+      <Filter>通用</Filter>
+    </ClInclude>
+    <ClInclude Include="Common\SuspensionManager.h">
+      <Filter>通用</Filter>
+    </ClInclude>
+    <Image Include="Assets\Logo.scale-100.png">
+      <Filter>资产</Filter>
+    </Image>
+    <Image Include="Assets\SmallLogo.scale-100.png">
+      <Filter>资产</Filter>
+    </Image>
+    <Image Include="Assets\StoreLogo.scale-100.png">
+      <Filter>资产</Filter>
+    </Image>
+    <Image Include="Assets\SplashScreen.scale-100.png">
+      <Filter>资产</Filter>
+    </Image>
+    <Image Include="Assets\LightGray.png">
+      <Filter>资产</Filter>
+    </Image>
+    <Image Include="Assets\MediumGray.png">
+      <Filter>资产</Filter>
+    </Image>
+    <Image Include="Assets\DarkGray.png">
+      <Filter>资产</Filter>
+    </Image>
+    <ClCompile Include="DataModel\SampleDataSource.cpp">
+      <Filter>DataModel</Filter>
+    </ClCompile>
+    <ClInclude Include="DataModel\SampleDataSource.h">
+      <Filter>DataModel</Filter>
+    </ClInclude>
+    <Text Include="DataModel\SampleData.json">
+      <Filter>DataModel</Filter>
+    </Text>
+  </ItemGroup>
+  <ItemGroup>
+    <PRIResource Include="Strings\$currentuiculturename$\Resources.resw">
+      <Filter>Strings\$currentuiculturename$</Filter>
+    </PRIResource>
+  </ItemGroup>
+</Project>

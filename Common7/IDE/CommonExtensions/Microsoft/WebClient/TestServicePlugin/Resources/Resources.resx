@@ -1,0 +1,423 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AbortedLabel" xml:space="preserve">
+    <value>Aborted on:</value>
+  </data>
+  <data name="CompletedLabel" xml:space="preserve">
+    <value>Completed on:</value>
+  </data>
+  <data name="DownloadReportCaption" xml:space="preserve">
+    <value>Download report</value>
+  </data>
+  <data name="DownloadStarting" xml:space="preserve">
+    <value>Downloading...</value>
+  </data>
+  <data name="FailedLabel" xml:space="preserve">
+    <value>Failed on:</value>
+  </data>
+  <data name="LastDownloadedLabel" xml:space="preserve">
+    <value>Downloaded on:</value>
+  </data>
+  <data name="PageTitle" xml:space="preserve">
+    <value>{0} - {1}</value>
+  </data>
+  <data name="PositionLabel" xml:space="preserve">
+    <value>Position in queue: {0}</value>
+  </data>
+  <data name="RunDurationLabel" xml:space="preserve">
+    <value>Run duration:</value>
+  </data>
+  <data name="StopButtonCaption" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="StoppingSubStatus" xml:space="preserve">
+    <value>Test run stopping...</value>
+  </data>
+  <data name="TestStatusAborted" xml:space="preserve">
+    <value>Aborted</value>
+  </data>
+  <data name="TestStatusAborting" xml:space="preserve">
+    <value>Aborting</value>
+  </data>
+  <data name="TestStatusCompleted" xml:space="preserve">
+    <value>Completed</value>
+  </data>
+  <data name="TestStatusFailed" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="TestStatusError" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="TestStatusInitializing" xml:space="preserve">
+    <value>Initializing</value>
+  </data>
+  <data name="TestStatusInProgress" xml:space="preserve">
+    <value>In progress</value>
+  </data>
+  <data name="TestStatusQueued" xml:space="preserve">
+    <value>Queued</value>
+  </data>
+  <data name="ViewReportCaption" xml:space="preserve">
+    <value>View report</value>
+  </data>
+  <data name="FilterDateDefault" xml:space="preserve">
+    <value>Any</value>
+  </data>
+  <data name="FilterDateLabel" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="FilterDateLast14Days" xml:space="preserve">
+    <value>Last 14 days</value>
+  </data>
+  <data name="FilterDateLast24Hours" xml:space="preserve">
+    <value>Last 24 hours</value>
+  </data>
+  <data name="FilterDateLast28Days" xml:space="preserve">
+    <value>Last 28 days</value>
+  </data>
+  <data name="FilterDateLast7Days" xml:space="preserve">
+    <value>Last 7 days</value>
+  </data>
+  <data name="FilterDateToday" xml:space="preserve">
+    <value>Today</value>
+  </data>
+  <data name="FilterRunByDefault" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="FilterRunByLabel" xml:space="preserve">
+    <value>By</value>
+  </data>
+  <data name="FilterStateDefault" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="FilterStateLabel" xml:space="preserve">
+    <value>State</value>
+  </data>
+  <data name="GridColumnCreated" xml:space="preserve">
+    <value>Time created</value>
+  </data>
+  <data name="GridColumnDuration" xml:space="preserve">
+    <value>Duration</value>
+  </data>
+  <data name="GridColumnFinished" xml:space="preserve">
+    <value>Time completed</value>
+  </data>
+  <data name="GridColumnId" xml:space="preserve">
+    <value>Run ID</value>
+  </data>
+  <data name="GridColumnName" xml:space="preserve">
+    <value>Load test</value>
+  </data>
+  <data name="GridColumnStartedBy" xml:space="preserve">
+    <value>Requested by</value>
+  </data>
+  <data name="GridColumnState" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="GridColumnVirtualUserCount" xml:space="preserve">
+    <value>User count</value>
+  </data>
+  <data name="RightClickOpen" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="RightClickStop" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="ToolBarOpen" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="ToolBarRefresh" xml:space="preserve">
+    <value>Refresh</value>
+  </data>
+  <data name="ToolBarStop" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="TreeViewAllLoadTest" xml:space="preserve">
+    <value>All load tests</value>
+  </data>
+  <data name="TreeViewLoadTest" xml:space="preserve">
+    <value>Load tests</value>
+  </data>
+  <data name="RunningCleanupScript" xml:space="preserve">
+    <value>Running cleanup script...</value>
+  </data>
+  <data name="CollectingResults" xml:space="preserve">
+    <value>Collecting results...</value>
+  </data>
+  <data name="RunningSetupScript" xml:space="preserve">
+    <value>Running setup script...</value>
+  </data>
+  <data name="WarmingUp" xml:space="preserve">
+    <value>Running warm-up...</value>
+  </data>
+  <data name="AcquiringResources" xml:space="preserve">
+    <value>Acquiring resources...</value>
+  </data>
+  <data name="ConfiguringAgents" xml:space="preserve">
+    <value>Configuring agents...</value>
+  </data>
+  <data name="FilterRunByMe" xml:space="preserve">
+    <value>Me</value>
+  </data>
+  <data name="LtmTitleLabel" xml:space="preserve">
+    <value>All load tests</value>
+  </data>
+  <data name="TestRunHeader" xml:space="preserve">
+    <value>Test run</value>
+  </data>
+  <data name="ViewDetailsLink" xml:space="preserve">
+    <value>View details</value>
+  </data>
+  <data name="StatusMessages" xml:space="preserve">
+    <value>Status messages</value>
+  </data>
+  <data name="LTRIntermittentErrorTitle" xml:space="preserve">
+    <value>An unexpected error occurred. Please close this page and re-open it using Load Test Manager, available in the Load Test menu.</value>
+  </data>
+  <data name="RetryTag" xml:space="preserve">
+    <value>Try again</value>
+  </data>
+  <data name="ErrorDetailsTag" xml:space="preserve">
+    <value>Error Details</value>
+  </data>
+  <data name="IntermittentErrorsHeader" xml:space="preserve">
+    <value>Intermittent Errors</value>
+  </data>
+  <data name="ValidatingTestRun" xml:space="preserve">
+    <value>Validating test run...</value>
+  </data>
+  <data name="GraphTabLabel" xml:space="preserve">
+    <value>Graphs</value>
+  </data>
+  <data name="MessageTabLabel" xml:space="preserve">
+    <value>Details</value>
+  </data>
+  <data name="ErrorsExceptions" xml:space="preserve">
+    <value>All test errors</value>
+  </data>
+  <data name="GridColumnLevel" xml:space="preserve">
+    <value>Level</value>
+  </data>
+  <data name="GridColumnMessage" xml:space="preserve">
+    <value>Message</value>
+  </data>
+  <data name="GridColumnSource" xml:space="preserve">
+    <value>Source</value>
+  </data>
+  <data name="GridColumnTime" xml:space="preserve">
+    <value>Time</value>
+  </data>
+  <data name="GridColumnType" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="MessageAgentTag" xml:space="preserve">
+    <value>Agent</value>
+  </data>
+  <data name="MessageSourceCleanupScript" xml:space="preserve">
+    <value>Cleanup script</value>
+  </data>
+  <data name="MessageSourceOther" xml:space="preserve">
+    <value>Other</value>
+  </data>
+  <data name="MessageSourceSetupScript" xml:space="preserve">
+    <value>Setup script</value>
+  </data>
+  <data name="MessageSourceValidation" xml:space="preserve">
+    <value>Validation</value>
+  </data>
+  <data name="MessageTypeCritical" xml:space="preserve">
+    <value>Critical</value>
+  </data>
+  <data name="MessageTypeError" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="MessageTypeInfo" xml:space="preserve">
+    <value>Info</value>
+  </data>
+  <data name="MessageTypeWarning" xml:space="preserve">
+    <value>Warning</value>
+  </data>
+  <data name="ThresholdViolations" xml:space="preserve">
+    <value>Threshold violations</value>
+  </data>
+  <data name="GridColumnLastStack" xml:space="preserve">
+    <value>Last stack</value>
+  </data>
+  <data name="GridColumnLastTime" xml:space="preserve">
+    <value>Last time</value>
+  </data>
+  <data name="GridColumnOccurrences" xml:space="preserve">
+    <value>Occurrences</value>
+  </data>
+  <data name="GridColumnRequest" xml:space="preserve">
+    <value>Request</value>
+  </data>
+  <data name="GridColumnScenario" xml:space="preserve">
+    <value>Scenario</value>
+  </data>
+  <data name="GridColumnSubtype" xml:space="preserve">
+    <value>Subtype</value>
+  </data>
+  <data name="GridColumnTest" xml:space="preserve">
+    <value>Test</value>
+  </data>
+  <data name="GraphColumnUnits" xml:space="preserve">
+    <value>Units</value>
+  </data>
+  <data name="GraphColumnRange" xml:space="preserve">
+    <value>Range</value>
+  </data>
+  <data name="GraphColumnMin" xml:space="preserve">
+    <value>Min</value>
+  </data>
+  <data name="GraphColumnMax" xml:space="preserve">
+    <value>Max</value>
+  </data>
+  <data name="GraphColumnAverage" xml:space="preserve">
+    <value>Avg</value>
+  </data>
+  <data name="GraphColumnLast" xml:space="preserve">
+    <value>Last value</value>
+  </data>
+  <data name="GridColumnLastText" xml:space="preserve">
+    <value>Last text</value>
+  </data>
+  <data name="NoStackTrace" xml:space="preserve">
+    <value>No stack trace available for this test error.</value>
+  </data>
+  <data name="LastStackDialogHeader" xml:space="preserve">
+    <value>Last stack trace</value>
+  </data>
+  <data name="StackLinkText" xml:space="preserve">
+    <value>Stack</value>
+  </data>
+  <data name="GraphColumnCounter" xml:space="preserve">
+    <value>Counter</value>
+  </data>
+  <data name="ViewDetails" xml:space="preserve">
+    <value>View details</value>
+  </data>
+  <data name="GraphTime" xml:space="preserve">
+    <value>Time: {0}</value>
+  </data>
+  <data name="GraphValue" xml:space="preserve">
+    <value>Value: {0}</value>
+  </data>
+</root>

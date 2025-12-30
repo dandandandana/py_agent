@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<SchemaCatalog xmlns="http://schemas.microsoft.com/xsd/catalog">
+    <Schema href="%InstallRoot%/xml/schemas/AppxManifestSchema.xsd" targetNamespace="http://schemas.microsoft.com/appx/2010/manifest" />
+    <Association extension="appxmanifest" schema="%InstallRoot%/xml/schemas/AppxManifestSchema.xsd" />
+</SchemaCatalog>

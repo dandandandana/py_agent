@@ -1,0 +1,290 @@
+html, body {
+    height: 100%;
+    margin: 0px;
+    -ms-high-contrast-adjust: none;
+}
+
+.snapshotView {
+    height: 100%;
+    width: 100%;
+    display: -ms-grid;
+    -ms-grid-columns: 3fr;
+    -ms-grid-rows: auto .6fr .4fr;
+    box-sizing: border-box;
+    padding-top: 10px;
+    padding-left: 10px;    
+}
+
+    .snapshotView > .analysisContainer {
+        -ms-grid-column: 1;
+        -ms-grid-row: 1;
+        box-sizing: border-box;
+    }
+
+        .snapshotView > .analysisContainer .diffDropDownColumn {
+            width: auto;
+        }
+
+        .snapshotView > .analysisContainer .diffDropDownColumn > .diffDropDown {
+            width: 300px;
+            border: 1px solid rgb(204, 204, 204); /*[1px solid {vs-tree-view-selected-item-inactive-color}]*/
+        }
+
+        .snapshotView > .analysisContainer table {
+            max-width: 955px;
+            width:100%; 
+        }
+
+        .snapshotView > .analysisContainer table td {
+            vertical-align: top;
+            width: 50%;
+        }
+
+        .snapshotView > .analysisContainer .viewSettingsMenuTableCell {
+            text-align: right;
+            padding-right: 10px;
+        }
+                
+        .snapshotView > .analysisContainer .viewSettingsMenu:focus {
+            outline: none;
+        }
+
+        .snapshotView > .analysisContainer .viewSettingsMenuDownArrow {
+            display:block;
+            float:right;
+            font-family:Marlett !important;
+            padding-left:2px;
+            padding-top:3px;
+        }
+
+        .snapshotView > .analysisContainer .notificationBarInfoIcon {
+            display: inline;
+            background: url("./BptDiagnosticCommon/icons/misc-icons.png") no-repeat -3950px -16px !important;    
+            background-size: 16px 16px;
+            height: 16px;
+            width: 16px;
+        }
+
+        .snapshotView > .analysisContainer .notificationBarMessage {
+            display: inline;
+        }
+
+        .snapshotView > .analysisContainer .notificationBar {
+            display: none;
+            width: auto;
+            height: 20px;
+            line-height: 20px;
+            cursor: default;
+        } 
+
+    .snapshotView > .snapshotViewContainer {
+        -ms-grid-column: 1;
+        -ms-grid-row: 2;
+        box-sizing: border-box;
+    }
+
+    .snapshotView > .gridSplitter {
+        -ms-grid-column: 1;
+        -ms-grid-row: 3;
+        z-index: 10;
+        box-sizing: border-box;
+    }
+
+     .snapshotView > .referenceView {
+        -ms-grid-column: 1;
+        -ms-grid-row: 3;
+        box-sizing: border-box;
+    }
+        
+         .snapshotView > .referenceView > .refGraphHeader {
+            padding-left:0em;
+            padding-top:1em;
+         }
+
+         .snapshotView > .referenceView table {
+            font-weight: bold;
+         }
+
+         .snapshotView > .referenceView table td {             
+         }
+
+         .snapshotView > .referenceView table td.separator {
+            opacity:0.3;
+            font-weight:bold;
+            padding-left: 0.1em;
+            padding-right: 0.1em;
+         }
+
+         .snapshotView > .referenceView table a.enabled {
+            font-weight: normal;
+            text-decoration: none;
+            color: rgb(0, 0, 0); /*[{plugin-color}]*/
+         }
+
+         .snapshotView > .referenceView table a.enabled:hover {
+            font-weight: normal;
+            text-decoration: none;
+            color: rgb(13, 112, 192); /*[{vs-tab-title-link}]*/
+         }
+
+         .snapshotView > .referenceView table a.disabled {
+            color: rgb(13, 112, 192); /*[{vs-tab-title-link}]*/
+            font-weight: bold;
+            text-decoration: none;
+            pointer-events: none;
+            cursor: default;
+         }
+
+         .snapshotView > .referenceView > .refGraphNoData {
+            padding-left:1em;
+            padding-top:1em;            
+         }
+
+         .snapshotView > .referenceView > .refGraphContainer {
+            width:100%; 
+            height: 100%;
+            padding-top:0.5em;
+            padding-bottom:30px;
+         }
+
+.filterInput {
+    width: 300px !important;
+ }
+
+.disabledColor {
+    color: #A2A4A5; /*[{plugin-textbox-disabled-color}]*/
+}
+
+    .disabledColor:hover {
+        color: #A2A4A5; /*[{plugin-textbox-disabled-color}]*/
+    }
+ 
+.snapshotDetailView {
+    height: 100%;
+    width: 100%;
+    display: -ms-grid;
+    -ms-grid-columns: 1fr;
+    -ms-grid-rows: 25px 1fr;
+    box-sizing: border-box;
+    padding-top: 10px;
+    padding-left: 5px;
+}
+
+.snapshotView #viewGeneralCaption {
+    font-weight: 600;
+    font-size: 1.3em; 
+}
+
+.snapshotView #filterInput {
+    -ms-grid-column: 1;
+    -ms-grid-row: 1;    
+    padding-left:5px; /* To align it with the grid column */
+    box-sizing: border-box;
+    width:280px;
+}
+
+.snapshotView #filterInput:-ms-input-placeholder {    
+    color: #A2A4A5; /*[{plugin-textbox-disabled-color}]*/
+}
+
+.snapshotDetailView > .filterInput > input {
+    min-height:18px;
+}
+
+.snapshotDetailView > .snapshotDetailViewContainer {
+    -ms-grid-column: 1;
+    -ms-grid-row: 2;
+    box-sizing: border-box;
+}
+
+.rightAlignedColumn {
+    text-align:right;
+    padding-right:5px;
+}
+
+.grid-cell-ref {
+    padding-top: 1px;
+    width: 100px;
+    height: 100%;
+    text-align: left;
+    text-indent: 2px;
+    overflow: visible;
+    vertical-align: middle;
+    float: left;
+    display: table-cell;
+    white-space: nowrap;
+    position: relative;
+    cursor: default;
+    
+    border-left-width: 0px;
+    border-right-width: 1px;
+    border-top-width: 0px;
+    border-bottom-width: 0px;
+    border-color: #FAFAFA; /*[{vs-command-bar-options-background-color}]*/
+    border-style: solid;
+}
+
+.icon-information {
+    display:inline-block;
+    background: url("./BptDiagnosticCommon/icons/misc-icons.png") no-repeat -3940px -16px !important;    
+    height: 16px;
+    width: 32px;
+}
+
+.icon-tree-collapsed {
+    margin-top: 1px;
+}
+
+.icon-tree-expanded {
+    margin-top: 1px;
+}
+
+.grid-header-column * .indented-title {
+    text-indent: 0px;
+}
+
+.grid-row {
+    height: 1.75em;
+}
+
+.grid-row-normal {
+    border-bottom-width: 1px;
+    border-top-width: 0px;
+    border-left-width: 1px;
+    border-right-width: 0px;
+    border-style: solid;
+    border-color: #FAFAFA; /*[{vs-command-bar-options-background-color}]*/
+}
+
+.grid-header {
+    background: url("./BptDiagnosticCommon/icons/grid-header-separator.png") no-repeat right top;
+    background-color: #FAFAFA; /*[{vs-command-bar-options-background-color}]*/
+    border-color: rgb(204, 204, 204); /*[{vs-tree-view-selected-item-inactive-color}]*/
+    border-width: 1px;
+    border-style: solid;
+}
+
+.grid-header-canvas {
+    border-bottom-color: transparent;
+    border-bottom-width: 0px;
+    border-bottom-style: solid;
+}
+
+.grid-cell {
+    padding-top: 1px;
+    height: 100%;
+    border-style:solid;
+    border-right-width: 1px;
+    border-left-width: 0px;
+    border-top-width: 0px;
+    border-bottom-width: 0px;
+    border-color: #FAFAFA; /*[{vs-command-bar-options-background-color}]*/
+}
+
+.grid-header-column {
+    border-color: rgb(204, 204, 204); /*[{vs-tree-view-selected-item-inactive-color}]*/
+    border-top-width: 0px;
+    border-bottom-width: 0px;
+    border-left-width: 0px;
+    border-style: solid;
+}

@@ -1,0 +1,18 @@
+<PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011">
+  <Metadata>
+    <Identity Id="69d95a78-2154-4cd8-a510-7cdf32aa9f35" Version="1.0" Language="en-US" Publisher="Microsoft" />
+    <DisplayName>CodeSenseTestsProvider</DisplayName>
+    <Description>Provides Test Status and Tested By CodeSense indicators</Description>
+  </Metadata>
+  <Installation InstalledByMsi="true" SystemComponent="true">
+    <InstallationTarget Id="Microsoft.VisualStudio.Ultimate" Version="12.0" />
+  </Installation>
+  <Dependencies>
+    <Dependency Id="Microsoft.Framework.NDP" DisplayName="Microsoft .NET Framework" Version="4.5" />
+    <Dependency Id="Microsoft.VisualStudio.MPF.12.0" DisplayName="Visual Studio MPF 12.0" Version="12.0" />
+  </Dependencies>
+  <Assets>
+    <Asset Type="Microsoft.VisualStudio.VsPackage" Path="Microsoft.VisualStudio.CodeSense.TestsProvider.pkgdef" />
+    <Asset Type="Microsoft.VisualStudio.MefComponent" Path="Microsoft.VisualStudio.CodeSense.TestsProvider.dll" />
+  </Assets>
+</PackageManifest>

@@ -1,0 +1,928 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema targetNamespace="http://schemas.microsoft.com/vs/2009/dgml" elementFormDefault="qualified" xmlns="http://schemas.microsoft.com/vs/2009/dgml" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:vs="http://schemas.microsoft.com/Visual-Studio-Intellisense">
+  <!-- Attributes that apply to all graph objects -->
+  <xs:attributeGroup name="CommonAttributes">
+    <xs:attribute name="Label" type="xs:string">
+      <xs:annotation>
+        <xs:documentation>节点上的用户可读标签</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="Visibility" type="VisibilityEnum">
+      <xs:annotation>
+        <xs:documentation>节点的可见性。  节点状态可以是可见、隐藏或折叠。</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="Background" type="xs:string">
+      <xs:annotation>
+        <xs:documentation>对象的背景色</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="Bounds" type="xs:string">
+      <xs:annotation>
+        <xs:documentation>节点在关系图上的边界</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="FontSize" type="xs:double">
+      <xs:annotation>
+        <xs:documentation>控制标签的大小</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="FontFamily" type="xs:string">
+      <xs:annotation>
+        <xs:documentation>控制字体类型</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="FontStyle" type="FontStyleEnum">
+      <xs:annotation>
+        <xs:documentation>控制字形</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="FontWeight" type="FontWeightEnum">
+      <xs:annotation>
+        <xs:documentation>控制字体粗细</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="Icon" type="xs:string">
+      <xs:annotation>
+        <xs:documentation>节点图标的路径</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="Stroke" type="xs:string">
+      <xs:annotation>
+        <xs:documentation>轮廓笔的颜色</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="StrokeThickness" type="xs:string">
+      <xs:annotation>
+        <xs:documentation>轮廓笔的粗细</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="StrokeDashArray" type="xs:string">
+      <xs:annotation>
+        <xs:documentation>轮廓笔的虚线线型，例如，值“2,2”将指定虚线大小均匀的链接</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+  </xs:attributeGroup>
+
+  <!-- Attributes that apply to Nodes -->
+  <xs:attributeGroup name="CategorizableNodeProperties">
+    <xs:attribute name="ErrorIcon" type="xs:string">
+      <xs:annotation>
+        <xs:documentation>具有错误类别的节点对应的错误图标的路径</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="Shape" type="xs:string">
+      <xs:annotation>
+        <xs:documentation>节点的形状</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="Style" type="xs:string">
+      <xs:annotation>
+        <xs:documentation>节点的样式</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="HorizontalAlignment" type="HorizontalAlignmentEnum">
+      <xs:annotation>
+        <xs:documentation>控制图标和标签的对齐方式</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="VerticalAlignment" type="VerticalAlignmentEnum">
+      <xs:annotation>
+        <xs:documentation>控制图标和标签的对齐方式</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="MinWidth" type="xs:double">
+      <xs:annotation>
+        <xs:documentation>节点的最小宽度，默认值为 50</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="MaxWidth" type="xs:double">
+      <xs:annotation>
+        <xs:documentation>节点的最大宽度，可通过此设置创建多行文本标签</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="NodeRadius" type="xs:double">
+      <xs:annotation>
+        <xs:documentation>节点上的圆角半径，默认值为 15</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+  </xs:attributeGroup>
+
+  <!-- Attributes that apply to links -->
+  <xs:attributeGroup name="CategorizableLinkProperties">
+  </xs:attributeGroup>
+
+  <xs:element name="DirectedGraph">
+    <xs:annotation>
+      <xs:documentation>
+        DirectedGraph 文档包含节点和链接，其中的每个链接都具有源节点和目标节点。
+        节点和链接还可以包含提供有关它们的详细信息的类别和属性。
+      </xs:documentation>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:all minOccurs="0" maxOccurs="1">
+        <xs:element name="Nodes" minOccurs="0">
+          <xs:annotation>
+            <xs:documentation>关系图中节点的集合</xs:documentation>
+          </xs:annotation>
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Node" minOccurs="0" maxOccurs="unbounded">
+                <xs:annotation>
+                  <xs:documentation>关系图中的节点</xs:documentation>
+                </xs:annotation>
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="Category" minOccurs="0" maxOccurs="unbounded">
+                      <xs:annotation>
+                        <xs:documentation>如果节点上具有多个类别，则第二个类别及后续类别将作为子元素写入。</xs:documentation>
+                      </xs:annotation>
+                      <xs:complexType>
+                        <xs:attribute name="Ref" type="xs:string"/>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                  <xs:attribute name="Id" type="xs:string" use="required">
+                    <xs:annotation>
+                      <xs:documentation>节点的唯一标识符</xs:documentation>
+                    </xs:annotation>
+                  </xs:attribute>
+                  <xs:attribute name="Category" type="xs:string">
+                    <xs:annotation>
+                      <xs:documentation>进一步描述对象的类别。  可以将多个类别定义为子元素。</xs:documentation>
+                    </xs:annotation>
+                  </xs:attribute>
+                  <xs:attributeGroup ref="CategorizableNodeProperties"/>
+                  <xs:attribute name="Description" type="xs:string">
+                    <xs:annotation>
+                      <xs:documentation>将显示在工具提示中的节点说明</xs:documentation>
+                    </xs:annotation>
+                  </xs:attribute>
+                  <xs:attribute name="Group" type="GroupEnum">
+                    <xs:annotation>
+                      <xs:documentation>此特性指示将节点显示为一个包含所有子级的组。  可以展开或折叠该组。</xs:documentation>
+                    </xs:annotation>
+                  </xs:attribute>
+                  <xs:attribute name="IsVertical" type="ClrBoolean">
+                    <xs:annotation>
+                      <xs:documentation>一个指示是否以垂直方式设置图标和标签的布局的标志</xs:documentation>
+                    </xs:annotation>
+                  </xs:attribute>
+                  <xs:attribute name="Reference" type="xs:string">
+                    <xs:annotation>
+                      <xs:documentation>一个指向外部 DGML 文档的链接</xs:documentation>
+                    </xs:annotation>
+                  </xs:attribute>
+                  <xs:attributeGroup ref="CommonAttributes"/>
+                  <xs:attributeGroup ref="CodeSchemaAttributes"/>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="Links" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Link" minOccurs="0" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="Category" minOccurs="0" maxOccurs="unbounded">
+                      <xs:annotation>
+                        <xs:documentation>如果链接上具有多个类别，则第二个类别及后续类别将作为子元素写入。</xs:documentation>
+                      </xs:annotation>
+                      <xs:complexType>
+                        <xs:attribute name="Ref" type="xs:string"/>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                  <xs:attributeGroup ref="CommonAttributes"/>
+                  <xs:attribute name="Source" type="xs:string" use="required">
+                    <xs:annotation>
+                      <xs:documentation>定向链接的源节点。  如果未定义此节点，则将即时创建一个。</xs:documentation>
+                    </xs:annotation>
+                  </xs:attribute>
+                  <xs:attribute name="Target" type="xs:string" use="required">
+                    <xs:annotation>
+                      <xs:documentation>定向链接的目标节点。  如果未定义此节点，则将即时创建一个。</xs:documentation>
+                    </xs:annotation>
+                  </xs:attribute>
+                  <xs:attribute name="Index" type="xs:int" use="optional">
+                    <xs:annotation>
+                      <xs:documentation>多链接的索引。  此属性使相同的源节点和目标节点之间可以存在多个链接</xs:documentation>
+                    </xs:annotation>
+                  </xs:attribute>
+                  <xs:attribute name="Category" type="xs:string">
+                    <xs:annotation>
+                      <xs:documentation>进一步描述对象的类别。  可以将多个类别定义为子元素。</xs:documentation>
+                    </xs:annotation>
+                  </xs:attribute>
+                  <xs:attributeGroup ref="CategorizableLinkProperties"/>
+                  <xs:attributeGroup ref="GroupingAttributes"/>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="Categories" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Category" minOccurs="0" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:sequence></xs:sequence>
+                  <xs:attribute name="Id" type="xs:string">
+                    <xs:annotation>
+                      <xs:documentation>类别的唯一标识符</xs:documentation>
+                    </xs:annotation>
+                  </xs:attribute>
+                  <xs:attribute name="BasedOn" type="xs:string">
+                    <xs:annotation>
+                      <xs:documentation>类别支持继承，以便关系图对象可以共享所继承类别的属性</xs:documentation>
+                    </xs:annotation>
+                  </xs:attribute>
+                  <xs:attributeGroup ref="CommonAttributes"/>
+                  <xs:attributeGroup ref="CategorizableNodeProperties"/>
+                  <xs:attributeGroup ref="CategorizableLinkProperties"/>
+                  <xs:attribute name="CanLinkedNodesBeDataDriven" type="xs:string"/>
+                  <xs:attribute name="CanBeDataDriven" type="xs:string"/>
+                  <xs:attribute name="DefaultAction" type="xs:string"/>
+                  <xs:attribute name="IncomingActionLabel" type="xs:string"/>
+                  <xs:attribute name="IsProviderRoot" type="ClrBoolean"/>
+                  <xs:attribute name="IsContainment" type="ClrBoolean"/>
+                  <xs:attribute name="IsTag" type="ClrBoolean"/>
+                  <xs:attribute name="NavigationActionLabel" type="xs:string"/>
+                  <xs:attribute name="OutgoingActionLabel" type="xs:string"/>
+                  <xs:attribute name="SourceCategory" type="xs:string"/>
+                  <xs:attribute name="TargetCategory" type="xs:string"/>
+                  <xs:attribute name="Details" type="xs:string"/>
+                  <xs:attribute name="InboundName" type="xs:string"/>
+                  <xs:attribute name="OutboundName" type="xs:string"/>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="Properties" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Property" minOccurs="0" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:sequence></xs:sequence>
+                  <xs:attribute name="Id" type="xs:string">
+                    <xs:annotation>
+                      <xs:documentation>属性的唯一标识符</xs:documentation>
+                    </xs:annotation>
+                  </xs:attribute>
+                  <xs:attribute name="IsReference" type="ClrBoolean">
+                    <xs:annotation>
+                      <xs:documentation>该属性为引用属性</xs:documentation>
+                    </xs:annotation>
+                  </xs:attribute>
+                  <xs:attribute name="Label" type="xs:string">
+                    <xs:annotation>
+                      <xs:documentation>属性的用户可读标签</xs:documentation>
+                    </xs:annotation>
+                  </xs:attribute>
+                  <xs:attribute name="DataType" type="xs:string">
+                    <xs:annotation>
+                      <xs:documentation>属性的 CLR 数据类型</xs:documentation>
+                    </xs:annotation>
+                  </xs:attribute>
+                  <xs:attribute name="Description" type="xs:string">
+                    <xs:annotation>
+                      <xs:documentation>属性的用户可读描述</xs:documentation>
+                    </xs:annotation>
+                  </xs:attribute>
+                  <xs:attribute name="Group" type="xs:string">
+                    <xs:annotation>
+                      <xs:documentation>在属性窗口中对属性分组时显示的组标签</xs:documentation>
+                    </xs:annotation>
+                  </xs:attribute>
+                  <xs:attribute name="ReferenceTemplate" type="xs:string">
+                    <xs:annotation>
+                      <xs:documentation>用于解析引用属性的完整路径的字符串格式</xs:documentation>
+                    </xs:annotation>
+                  </xs:attribute>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="QualifiedNames" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element maxOccurs="unbounded" name="Name">
+                <xs:complexType>
+                  <xs:attribute name="Id" type="xs:string" use="required"/>
+                  <xs:attribute name="Label" type="xs:string" use="required"/>
+                  <xs:attribute name="ValueType" type="xs:string" use="required"/>
+                  <xs:attribute name="Formatter" type="xs:string" use="optional"/>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="IdentifierAliases" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element maxOccurs="unbounded" name="Alias">
+                <xs:complexType>
+                  <xs:attribute name="n" type="xs:unsignedInt" use="required"/>
+                  <xs:attribute name="Uri" type="xs:string" use="optional"/>
+                  <xs:attribute name="Id" type="xs:string" use="optional"/>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="Styles" minOccurs="0">
+          <xs:annotation>
+            <xs:documentation>条件样式 </xs:documentation>
+          </xs:annotation>
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Style" minOccurs="0" maxOccurs="unbounded">
+                <xs:annotation>
+                  <xs:documentation>条件样式可以根据条件表达式将 UI 设置应用于一组匹配的节点或链接</xs:documentation>
+                </xs:annotation>
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="Condition" minOccurs="0" maxOccurs="1">
+                      <xs:annotation>
+                        <xs:documentation>条件元素包含条件表达式 </xs:documentation>
+                      </xs:annotation>
+                      <xs:complexType>
+                        <xs:attribute name="Expression">
+                          <xs:annotation>
+                            <xs:documentation>
+                              如果必须返回布尔值，则将依据样式的目标类型执行条件表达式。
+                              如果返回 true，则 setter 将应用于匹配的关系图对象。
+                              该表达式可以访问关系图对象的属性以及 .NET Math、String 和 Color 类的静态方法。
+                              例如，表达式“LinesOfCode &gt; 10”将匹配其 LinesOfCode 属性的值大于 10 的所有节点。
+                            </xs:documentation>
+                          </xs:annotation>
+                        </xs:attribute>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="Setter" minOccurs="0" maxOccurs="unbounded" vs:snippet="yes">
+                      <xs:annotation>
+                        <xs:documentation>setter 可以设置匹配的关系图对象的 UI 属性</xs:documentation>
+                      </xs:annotation>
+                      <xs:complexType>
+                        <xs:attribute name="Property" type="PropertyType" use="required">
+                          <xs:annotation>
+                            <xs:documentation>所设置的 UI 属性</xs:documentation>
+                          </xs:annotation>
+                        </xs:attribute>
+                        <xs:attribute name="Value" use="optional" vs:snippet="yes">
+                          <xs:annotation>
+                            <xs:documentation>所设置的属性的值。  此属性与 Expression 特性互相排斥</xs:documentation>
+                          </xs:annotation>
+                        </xs:attribute>
+                        <xs:attribute name="Expression" use="optional">
+                          <xs:annotation>
+                            <xs:documentation>
+                              setter 的 Expression 特性与 Value 特性互相排斥，并且它允许针对
+                              所设置的属性计算简单的表达式。例如，表达式“Math.Max(9,Math.Sqrt(LinesOfCode))”
+                              通过计算 LinesOfCode 属性值的平方根得出一个数字，并返回不小于
+                              9 的数字。然后可以将该结果分配给 FontSize 属性，从而根据代码大小来调整节点大小。
+                            </xs:documentation>
+                          </xs:annotation>
+                        </xs:attribute>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                  <xs:attribute name="TargetType" type="TargetTypeEnum" use="required">
+                    <xs:annotation>
+                      <xs:documentation>条件样式的目标类型，这可控制条件表达式将应用于的对象类型</xs:documentation>
+                    </xs:annotation>
+                  </xs:attribute>
+                  <xs:attribute name="IsEnabled" type="ClrBoolean">
+                    <xs:annotation>
+                      <xs:documentation>当前是否已启用样式(在关系图图例中选中)</xs:documentation>
+                    </xs:annotation>
+                  </xs:attribute>
+                  <xs:attribute name="GroupLabel" type="xs:string" use="required">
+                    <xs:annotation>
+                      <xs:documentation>要显示在图例上的标签</xs:documentation>
+                    </xs:annotation>
+                  </xs:attribute>
+                  <xs:attribute name="ValueLabel" type="xs:string" use="required">
+                    <xs:annotation>
+                      <xs:documentation>要用在样式选取器对话框中的标签</xs:documentation>
+                    </xs:annotation>
+                  </xs:attribute>
+                  <xs:attribute name="ToolTip" type="xs:string">
+                    <xs:annotation>
+                      <xs:documentation>用于说明此样式所表示内容的工具提示</xs:documentation>
+                    </xs:annotation>
+                  </xs:attribute>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="Paths" minOccurs="0">
+          <xs:annotation>
+            <xs:documentation>DGML 文档中使用的特殊路径集</xs:documentation>
+          </xs:annotation>
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Path" minOccurs="0" maxOccurs="unbounded">
+                <xs:annotation>
+                  <xs:documentation>
+                    特殊路径定义一个许多关系图对象都可以引用的通用位置。
+                    例如，您可能会在 DGML 文档中看到类似 $(SolutionDir) 的内容，
+                    它将被定义为从中派生 DGML 数据的解决方案的位置。
+                  </xs:documentation>
+                </xs:annotation>
+                <xs:complexType>
+                  <xs:attribute name="Id" type="xs:string" use="required">
+                    <xs:annotation>
+                      <xs:documentation>通用路径的唯一 ID</xs:documentation>
+                    </xs:annotation>
+                  </xs:attribute>
+                  <xs:attribute name="Value" type="xs:string" use="required">
+                    <xs:annotation>
+                      <xs:documentation>
+                        通用路径的默认值(如果尚未在承载进程中定义)。
+                        通常，承载进程将定义这些通用路径，然后在加载时重写数据。
+                        例如，$(SolutionDir) 将被重写为 Visual Studio 中当前加载的解决方案的路径。
+                        这些通用路径可帮助使 DGML 文档更易于移植。
+                      </xs:documentation>
+                    </xs:annotation>
+                  </xs:attribute>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:all>
+      <xs:attribute name="Title" type="xs:string">
+        <xs:annotation>
+          <xs:documentation>关系图的标题</xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="Background" type="xs:string">
+        <xs:annotation>
+          <xs:documentation>整个关系图的背景色</xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="BackgroundImage" type="xs:string">
+        <xs:annotation>
+          <xs:documentation>关系图的背景图像</xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="GraphDirection" type="GraphDirectionEnum">
+        <xs:annotation>
+          <xs:documentation>关系图布局方向</xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="Layout" type="LayoutEnum">
+        <xs:annotation>
+          <xs:documentation>关系图布局类型</xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="ButterflyMode" type="ClrBoolean">
+        <xs:annotation>
+          <xs:documentation>关系图是否处于蝶形模式中</xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="NeighborhoodDistance" type="xs:integer">
+        <xs:annotation>
+          <xs:documentation>间距</xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="ZoomLevel" type="ZoomLevel">
+        <xs:annotation>
+          <xs:documentation>一个用浮点数表示的最初显示关系图的缩放级别(其中 1 表示 100%)，也可以是单词“Fit”，表示使关系图适合于当前窗口大小</xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+    </xs:complexType>
+  </xs:element>
+  <xs:simpleType name="ClrBoolean">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="True"/>
+      <xs:enumeration value="False"/>
+      <xs:enumeration value="true"/>
+      <xs:enumeration value="false"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="TargetTypeEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Node"/>
+      <xs:enumeration value="Link"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="PropertyType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="ArrowHeadSize"/>
+      <xs:enumeration value="ArrowHeadWidth"/>
+      <xs:enumeration value="Background"/>
+      <xs:enumeration value="FontFamily"/>
+      <xs:enumeration value="FontSize"/>
+      <xs:enumeration value="FontStyle"/>
+      <xs:enumeration value="FontWeight"/>
+      <xs:enumeration value="Foreground"/>
+      <xs:enumeration value="HorizontalAlignment"/>
+      <xs:enumeration value="Icon"/>
+      <xs:enumeration value="Image"/>
+      <xs:enumeration value="MinWidth"/>
+      <xs:enumeration value="MaxWidth"/>
+      <xs:enumeration value="NodeRadius"/>      
+      <xs:enumeration value="SelectedStroke"/>
+      <xs:enumeration value="ShadowDepth"/>
+      <xs:enumeration value="Shape"/>
+      <xs:enumeration value="Stroke"/>
+      <xs:enumeration value="StrokeDashArray"/>
+      <xs:enumeration value="StrokeThickness"/>
+      <xs:enumeration value="Style"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <!-- Code Schema attributes -->
+  <xs:attributeGroup name="CodeSchemaAttributes">
+    <xs:attribute name="Access" type="xs:string"/>
+    <xs:attribute name="Assembly" type="xs:string"/>
+    <xs:attribute name="FilePath" type="xs:string"/>
+    <xs:attribute name="FunctionTypeFlags" type="xs:string"/>
+    <xs:attribute name="IsAbstract" type="ClrBoolean"/>
+    <xs:attribute name="IsCodeType" type="ClrBoolean"/>
+    <xs:attribute name="IsHub" type="ClrBoolean"/>
+    <xs:attribute name="IsOverloaded" type="ClrBoolean"/>
+    <xs:attribute name="IsOverridable" type="ClrBoolean"/>
+    <xs:attribute name="Language" type="xs:string"/>
+    <xs:attribute name="Location" type="xs:string"/>
+    <xs:attribute name="LinesOfCode" type="xs:int"/>
+    <xs:attribute name="Namespace" type="xs:string"/>
+    <xs:attribute name="MustImplement" type="xs:string"/>
+    <xs:attribute name="TypeName" type="xs:string"/>
+
+    <xs:attribute name="IsDocumentation" type="ClrBoolean">
+      <xs:annotation>
+        <xs:documentation>此类别或属性只用于文档</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="CodeGenSourceName" type="xs:string">
+      <xs:annotation>
+        <xs:documentation>调用堆栈的深度(与发起节点的距离)</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="CodeGenTargetName" type="xs:string">
+      <xs:annotation>
+        <xs:documentation>调用堆栈的深度(与发起节点的距离)</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="CodeGenIncoming" type="ClrBoolean">
+      <xs:annotation>
+        <xs:documentation>生成反向链接节点</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="CodeSchemaProperty_CallSequenceNumber" type="xs:int">
+      <xs:annotation>
+        <xs:documentation>调用的执行顺序(从发起节点开始)</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="CodeSchemaProperty_DisableEnabledErrorHandler" type="ClrBoolean">
+      <xs:annotation>
+        <xs:documentation>一个标志，用于禁用当前过程中的已启用的错误处理程序并将其重置为 Nothing。</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="CodeSchemaProperty_DisableEnabledException" type="ClrBoolean">
+      <xs:annotation>
+        <xs:documentation>一个标志，用于禁用当前过程中的已启用的异常并将其重置为 Nothing。</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="CodeSchemaProperty_EndColumn" type="xs:int">
+      <xs:annotation>
+        <xs:documentation>语句的最后一行上的最后一列的编号</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="CodeSchemaProperty_EndLine" type="xs:int">
+      <xs:annotation>
+        <xs:documentation>语句的最后一行</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="CodeSchemaProperty_FrameDepth" type="xs:int">
+      <xs:annotation>
+        <xs:documentation>调用堆栈的深度(与发起节点的距离)</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="CodeSchemaProperty_FrameKind" type="FrameKindEnum">
+      <xs:annotation>
+        <xs:documentation>表示系统中的单个框架。这可以是方法调用，也可以只是一个控件流框架，例如作为方法的一部分的 if 语句或循环</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="CodeSchemaProperty_Icon" type="xs:string">
+      <xs:annotation>
+        <xs:documentation>用于类别的图标。</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="CodeSchemaProperty_InstanceTrackingInformation" type="xs:string">
+      <xs:annotation>
+        <xs:documentation>实例跟踪信息</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="CodeSchemaProperty_IsAbstract" type="ClrBoolean">
+      <xs:annotation>
+        <xs:documentation>一个标志，用于指示该成员是“抽象”成员且不提供完整实现</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="CodeSchemaProperty_IsAnonymous" type="ClrBoolean">
+      <xs:annotation>
+        <xs:documentation>一个标志，用于指示此委托或类型是否为匿名的</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="CodeSchemaProperty_IsArray" type="ClrBoolean">
+      <xs:annotation>
+        <xs:documentation>一个标志，用于指示类型节点表示一个其他类型的数组</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="CodeSchemaProperty_IsByReference" type="ClrBoolean">
+      <xs:annotation>
+        <xs:documentation>一个标志，用于指示形参是否采用对实参的引用</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="CodeSchemaProperty_IsCallToThis" type="ClrBoolean">
+      <xs:annotation>
+        <xs:documentation>一个标志，用于指示该方法调用将转到此对象中的其他方法</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="CodeSchemaProperty_IsConstructor" type="ClrBoolean">
+      <xs:annotation>
+        <xs:documentation>一个标志，用于指示该方法是构造函数</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="CodeSchemaProperty_IsDo" type="ClrBoolean">
+      <xs:annotation>
+        <xs:documentation>一个标志，用于指示该语句是 Do 循环(同时也是 while 或 until 循环)</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="CodeSchemaProperty_IsFinal" type="ClrBoolean">
+      <xs:annotation>
+        <xs:documentation>一个标志，用于指示该成员是“最终”成员且不能从其派生</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="CodeSchemaProperty_IsFor" type="ClrBoolean">
+      <xs:annotation>
+        <xs:documentation>一个标志，用于指示该语句是 For 循环</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="CodeSchemaProperty_IsForEach" type="ClrBoolean">
+      <xs:annotation>
+        <xs:documentation>一个标志，用于指示该语句是 For Each 语句</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="CodeSchemaProperty_IsGeneric" type="ClrBoolean">
+      <xs:annotation>
+        <xs:documentation>一个标志，用于指示该成员是“泛型”成员</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="CodeSchemaProperty_IsGenericInstance" type="ClrBoolean">
+      <xs:annotation>
+        <xs:documentation>一个标志，用于指示该成员是“泛型”的实例化</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="CodeSchemaProperty_IsInternal" type="ClrBoolean">
+      <xs:annotation>
+        <xs:documentation>一个标志，用于指示该方法是“内部”方法</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="CodeSchemaProperty_IsHideBySignature" type="ClrBoolean">
+      <xs:annotation>
+        <xs:documentation>一个标志，用于指示该方法隐藏另一个具有相同签名的方法</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="CodeSchemaProperty_IsOperator" type="ClrBoolean">
+      <xs:annotation>
+        <xs:documentation>一个标志，用于指示此方法是否定义新运算符</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="CodeSchemaProperty_IsOut" type="ClrBoolean">
+      <xs:annotation>
+        <xs:documentation>一个标志，用于指示该参数是“out”参数</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="CodeSchemaProperty_IsParameterArray" type="ClrBoolean">
+      <xs:annotation>
+        <xs:documentation>一个标志，用于指示该参数是“params”定义还是“paramarray”定义</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="CodeSchemaProperty_IsPrivate" type="ClrBoolean">
+      <xs:annotation>
+        <xs:documentation>一个标志，用于指示该范围是“私有”范围</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="CodeSchemaProperty_IsProtected" type="ClrBoolean">
+      <xs:annotation>
+        <xs:documentation>一个标志，用于指示该范围是“受保护”范围</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="CodeSchemaProperty_IsProtectedOrInternal" type="ClrBoolean">
+      <xs:annotation>
+        <xs:documentation>一个标志，用于指示该范围是“受保护”或“内部”范围</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="CodeSchemaProperty_IsPropertyGet" type="ClrBoolean">
+      <xs:annotation>
+        <xs:documentation>一个标志，用于指示该框架是 Property Get</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="CodeSchemaProperty_IsPropertySet" type="ClrBoolean">
+      <xs:annotation>
+        <xs:documentation>一个标志，用于指示该框架是 Property Set</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="CodeSchemaProperty_IsPrototype" type="ClrBoolean">
+      <xs:annotation>
+        <xs:documentation>一个标志，用于指示该成员是原型</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="CodeSchemaProperty_IsPublic" type="ClrBoolean">
+      <xs:annotation>
+        <xs:documentation>一个标志，用于指示该范围是“公共”范围</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="CodeSchemaProperty_IsSpecialName" type="ClrBoolean">
+      <xs:annotation>
+        <xs:documentation>一个标志，用于指示该成员具有编译器生成的名称</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="CodeSchemaProperty_IsStatic" type="ClrBoolean">
+      <xs:annotation>
+        <xs:documentation>一个标志，用于指示该方法是静态成员</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="CodeSchemaProperty_IsUntilLoop" type="ClrBoolean">
+      <xs:annotation>
+        <xs:documentation>一个标志，用于指示 GuardExpression 需要计算为 True 才能中断循环</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="CodeSchemaProperty_IsVirtual" type="ClrBoolean">
+      <xs:annotation>
+        <xs:documentation>一个标志，用于指示可以重写该方法</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="CodeSchemaProperty_IsWhile" type="ClrBoolean">
+      <xs:annotation>
+        <xs:documentation>一个标志，用于指示该语句是 While 循环</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="CodeSchemaProperty_PreserveData" type="ClrBoolean">
+      <xs:annotation>
+        <xs:documentation>一个标志，用于在您只更改最后维度的大小时将数据保留在现有数组中。</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="CodeSchemaProperty_SingleInstanceSourceLink" type="ClrBoolean">
+      <xs:annotation>
+        <xs:documentation>该链接始终只包含一个实例</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="CodeSchemaProperty_SingleInstanceTargetLink" type="ClrBoolean">
+      <xs:annotation>
+        <xs:documentation>该链接始终只包含一个实例</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="CodeSchemaProperty_SourceText" type="xs:string">
+      <xs:annotation>
+        <xs:documentation>与关系图节点关联的源文本</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="CodeSchemaProperty_StartColumn" type="xs:int">
+      <xs:annotation>
+        <xs:documentation>语句的起始列号</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="CodeSchemaProperty_StartLine" type="xs:int">
+      <xs:annotation>
+        <xs:documentation>语句的起始行号</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="CodeSchemaProperty_StatementKind" type="xs:string">
+      <xs:annotation>
+        <xs:documentation>语句的起始行号</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="CodeSchemaProperty_StatementNumber" type="xs:int">
+      <xs:annotation>
+        <xs:documentation>语句的起始行号</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="CodeSchemaProperty_StatementType" type="xs:string">
+      <xs:annotation>
+        <xs:documentation>语句的起始行号</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+
+  </xs:attributeGroup>
+  <!-- Code Schema attributes -->
+  <xs:attributeGroup name="GroupingAttributes">
+    <xs:attribute name="Seeder" type="ClrBoolean">
+      <xs:annotation>
+        <xs:documentation>由组按模式使用的标志</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="AttractConsumers" type="ClrBoolean">
+      <xs:annotation>
+        <xs:documentation>由组按模式使用的标志</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+  </xs:attributeGroup>
+
+
+  <xs:simpleType name="VisibilityEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Visible"/>
+      <xs:enumeration value="Hidden"/>
+      <xs:enumeration value="Collapsed"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="GroupEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Expanded"/>
+      <xs:enumeration value="Collapsed"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="FontStyleEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Normal"/>
+      <xs:enumeration value="Italic"/>
+      <xs:enumeration value="Oblique"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="FontWeightEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Black"/>
+      <xs:enumeration value="Bold"/>
+      <xs:enumeration value="DemiBold"/>
+      <xs:enumeration value="ExtraBlack"/>
+      <xs:enumeration value="ExtraBold"/>
+      <xs:enumeration value="ExtraLight"/>
+      <xs:enumeration value="Heavy"/>
+      <xs:enumeration value="Light"/>
+      <xs:enumeration value="Medium"/>
+      <xs:enumeration value="Normal"/>
+      <xs:enumeration value="Regular"/>
+      <xs:enumeration value="Semibold"/>
+      <xs:enumeration value="Thin"/>
+      <xs:enumeration value="UltraBlack"/>
+      <xs:enumeration value="UltraBold"/>
+      <xs:enumeration value="UltraLight"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="FrameKindEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Conditional"/>
+      <xs:enumeration value="Clause"/>
+      <xs:enumeration value="Loop"/>
+      <xs:enumeration value="Call"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="GraphDirectionEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="TopToBottom"/>
+      <xs:enumeration value="BottomToTop"/>
+      <xs:enumeration value="LeftToRight"/>
+      <xs:enumeration value="RightToLeft"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="LayoutEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="None"/>
+      <xs:enumeration value="Sugiyama"/>
+      <xs:enumeration value="ForceDirected"/>
+      <xs:enumeration value="DependencyMatrix"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="HorizontalAlignmentEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Left"/>
+      <xs:enumeration value="Center"/>
+      <xs:enumeration value="Right"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="VerticalAlignmentEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Top"/>
+      <xs:enumeration value="Center"/>
+      <xs:enumeration value="Bottom"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="ZoomLevel">
+    <xs:union memberTypes="xs:double ZoomLevelEnum">
+    </xs:union>
+  </xs:simpleType>
+
+  <xs:simpleType name="ZoomLevelEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Fit"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+</xs:schema>

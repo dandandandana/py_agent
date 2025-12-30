@@ -1,0 +1,832 @@
+<!-- Copyright (c) Microsoft Corporation. All rights reserved. -->
+<HTML DIR="LTR">
+
+<HEAD>
+	<TITLE>ATL OLE DB 提供程序向导</TITLE>
+	<META NAME="vs_targetSchema" CONTENT="http://schemas.microsoft.com/intellisense/ie5">
+	<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=gb2312">
+	<META HTTP-EQUIV="MSThemeCompatible" CONTENT="Yes">
+	<LINK ID="LINKURL" REL="stylesheet" HREF="../../../../../2052/NewStyles.css">
+
+	<SYMBOL NAME="SHORT_NAME" TYPE=text VALUE=""></SYMBOL>
+	<SYMBOL NAME="COCLASS" TYPE=text VALUE=""></SYMBOL>
+	<SYMBOL NAME="PROGID" TYPE=text VALUE=""></SYMBOL>
+	<SYMBOL NAME="VERSION" TYPE=text VALUE=""></SYMBOL>
+	<SYMBOL NAME="TYPE_NAME" TYPE=text VALUE=""></SYMBOL>
+
+	<SYMBOL NAME="DATASOURCE_CLASS" TYPE=text VALUE=""></SYMBOL>
+	<SYMBOL NAME="SESSION_CLASS" TYPE=text VALUE=""></SYMBOL>
+	<SYMBOL NAME="COMMAND_CLASS" TYPE=text VALUE=""></SYMBOL>
+	<SYMBOL NAME="ROWSET_CLASS" TYPE=text VALUE=""></SYMBOL>
+
+	<SYMBOL NAME="DATASOURCE_HEADER" TYPE=text VALUE=""></SYMBOL>
+	<SYMBOL NAME="SESSION_HEADER" TYPE=text VALUE=""></SYMBOL>
+	<SYMBOL NAME="ROWSET_HEADER" TYPE=text VALUE=""></SYMBOL>
+	<SYMBOL NAME="ROWSET_IMPL" TYPE=text VALUE=""></SYMBOL>
+
+	<SYMBOL NAME="DATASOURCE_HEADER_VALID" TYPE=bool VALUE=false></SYMBOL>
+	<SYMBOL NAME="SESSION_HEADER_VALID" TYPE=bool VALUE=false></SYMBOL>
+	<SYMBOL NAME="ROWSET_HEADER_VALID" TYPE=bool VALUE=false></SYMBOL>
+	<SYMBOL NAME="ROWSET_IMPL_VALID" TYPE=bool VALUE=false></SYMBOL>
+
+	<SYMBOL NAME="MERGE_FILE" TYPE="bool" VALUE="false"></SYMBOL>
+
+	<SYMBOL NAME="SAFE_PROJECT_IDENTIFIER_NAME" TYPE=text VALUE=""></SYMBOL>
+	<SYMBOL NAME="ATTRIBUTED" TYPE=checkbox VALUE=false></SYMBOL>
+
+	<SYMBOL NAME="CLSID_REGISTRY_FORMAT" TYPE=text VALUE=""></SYMBOL>
+	<SYMBOL NAME="APPID_REGISTRY_FORMAT" TYPE=text VALUE=""></SYMBOL>
+	<SYMBOL NAME="APPID_EXIST" TYPE=bool VALUE=false></SYMBOL>
+	<SYMBOL NAME="TYPELIB_VERSION_MAJOR" TYPE="text" VALUE="1"></SYMBOL>
+	<SYMBOL NAME="TYPELIB_VERSION_MINOR" TYPE="text" VALUE="0"></SYMBOL>
+</HEAD>
+
+<BODY BGCOLOR="BUTTONFACE" TOPMARGIN="0" LEFTMARGIN="0" RIGHTMARGIN="0" BOTTOMMARGIN="0" ONLOAD="InitDocument(document);" ONKEYDOWN="OnKey();" ONKEYPRESS="OnPress();">
+
+<TABLE CLASS="ONE" BORDER="0" CELLPADDING="0" CELLSPACING="0">
+<COL WIDTH="100%">
+  <TR VALIGN="TOP">
+	<TD HEIGHT="79">
+	<!--OPEN OF ALL ENCOMPASSING TABLE ROW ONE//-->
+	 <TABLE CLASS="TWO" BORDER="0" CELLPADDING="0" CELLSPACING="0">
+	 <COL WIDTH="12"><COL><COL WIDTH="12">
+	  <TR>
+	   <TD VALIGN="TOP" HEIGHT="12" WIDTH="12">
+	  	&nbsp;
+	   </TD>
+  
+	   <TD VALIGN="TOP" HEIGHT="12">
+	  	&nbsp;
+	   </TD>
+  
+	   <TD VALIGN="TOP" HEIGHT="12" WIDTH="12">
+	  	&nbsp;
+	   </TD>
+  
+	   <TD CLASS="IMAGE" VALIGN="BOTTOM" WIDTH="110" ROWSPAN="2">
+		<DIV CLASS="SMALLA" ID="Layer0">
+		 <IMG CLASS="SMALLEST" SRC="..\..\Images\ATL_Provider.gif" WIDTH="63" HEIGHT="63" ALT="" BORDER="0">
+		</DIV>
+	   </TD>
+
+	   <TD VALIGN="TOP" HEIGHT="12" WIDTH="6" ROWSPAN="2">
+	  	&nbsp;
+	   </TD>
+	  </TR>
+	 
+	  <TR>
+	   <TD VALIGN="TOP" HEIGHT="65" WIDTH="12">
+	  	&nbsp;
+	   </TD>
+	  
+	   <TD VALIGN="TOP" HEIGHT="65">
+		<H4 CLASS="HEAD" ID="HEAD">欢迎使用 ATL OLE DB 提供程序向导</H4>
+		<P CLASS="SUBHEAD" ID="SUBHEAD">本向导添加支持 OLE DB 提供程序模板的代码。</P>
+	   </TD>
+	  
+	   <TD VALIGN="TOP" HEIGHT="65" WIDTH="12">
+	  	&nbsp;
+	   </TD>
+	  </TR>
+	 
+	  <TR>
+	   <TD VALIGN="TOP" CLASS="RULE" COLSPAN="5" HEIGHT="2">
+		<TABLE BORDER="0" WIDTH="100%" HEIGHT="1" CELLPADDING="0" CELLSPACING="0">
+	  	 <TR VALIGN="TOP">
+	  	  <TD HEIGHT="1" WIDTH="100%" BGCOLOR="BUTTONSHADOW"></TD>
+	  	  <TD HEIGHT="1" WIDTH="1" BGCOLOR="WINDOW"></TD>
+	  	 </TR>
+		</TABLE>
+	   </TD>
+	  </TR>
+	 </TABLE>
+	 
+	<!--CLOSE OF ALL ENCOMPASSING TABLE ROW ONE//-->
+	</TD>
+	</TR>
+	<TR VALIGN="TOP">
+	<TD HEIGHT="100%">
+	<!--OPEN OF ALL ENCOMPASSING TABLE ROW TWO//-->
+	
+	 <TABLE CLASS="ONE" BORDER="0" CELLPADDING="0" CELLSPACING="0">
+	 <COL>
+	  <TR>
+	   <TD VALIGN="TOP" HEIGHT="100%">
+	   <!--OPEN OF CONTENT AND BUTTON TABLE//-->
+	   
+	   	<TABLE CLASS="ONE" BORDER="0" CELLPADDING="0" CELLSPACING="0">
+		<COL WIDTH="100%">
+		 <TR VALIGN="TOP">
+		  <TD HEIGHT="100%">
+	   	  <!--OPEN OF CONTENT//-->
+		  
+		  	<TABLE CLASS="CONTENT" BORDER="0" CELLPADDING="0" CELLSPACING="0">
+			<COL WIDTH="12"><COL WIDTH="185"><COL WIDTH="12"><COL WIDTH="185"><COL WIDTH="12"><COL WIDTH="185"><COL WIDTH="12">
+ 			 <TR>
+  			  <TD VALIGN="TOP" HEIGHT="12" COLSPAN="5">
+  				&nbsp;
+  			  </TD>
+ 			 </TR>
+			 
+ 			 <TR VALIGN="TOP">
+ 			  <TD VALIGN="TOP" WIDTH="12">
+  				&nbsp;
+  			  </TD>
+  			  <TD VALIGN="TOP">
+  				<SPAN CLASS="itemTextTop" ID="SHORT_NAME_SPAN" TITLE="键入要在此处创建的提供程序的简称。向导中的其他编辑框将基于您在此处键入的内容自动填充。如果需要，请编辑其他名称框。">
+	  	 			 <LABEL FOR="SHORT_NAME" ID="SHORT_NAME_LABEL" TITLE="键入要在此处创建的提供程序的简称。向导中的其他编辑框将基于您在此处键入的内容自动填充。如果需要，请编辑其他名称框。">简称(<U>S</U>): </LABEL>
+	  	 			 <BR>
+	  	 			 <INPUT CLASS="sideBtnThreeColumn" ID="SHORT_NAME" ACCESSKEY="S" TYPE="text" TITLE="键入要在此处创建的提供程序的简称。向导中的其他编辑框将基于您在此处键入的内容自动填充。如果需要，请编辑其他名称框。" onPropertyChange="OnShortName();">
+				</SPAN>
+  		  	  </TD>
+  		  	  <TD VALIGN="TOP" WIDTH="12">
+  				&nbsp;
+  		  	  </TD>
+  			  <TD VALIGN="TOP">
+  				<SPAN CLASS="itemTextTop" ID="COCLASS_SPAN" TITLE="组件类的名称。ProgID 名称将更改以与该名称匹配。">
+	  	 			 <LABEL FOR="COCLASS" ID="COCLASS_LABEL" TITLE="组件类的名称。ProgID 名称将更改以与该名称匹配。">组件类(<u>O</u>): </LABEL>
+	  	 			 <BR>
+	  	 			 <INPUT CLASS="sideBtnThreeColumn" ID="COCLASS" ACCESSKEY="O" TYPE="text" TITLE="组件类的名称。">
+				</SPAN>
+			  </TD>
+  		  	  <TD VALIGN="TOP" WIDTH="12">
+  				&nbsp;
+  		  	  </TD>
+  			  <TD VALIGN="MIDDLE">
+			  	<SPAN CLASS="itemText" ID="ATTRIBUTED_SPAN" TITLE="此选项被默认选择以创建使用特性的 ATL 项目。当选择此选项时，向导使用特性而不是模板声明。当撤消选择此选项时，向导使用模板声明而不是特性。" STYLE="POSITION:RELATIVE; TOP:.2EM;">
+	  				 <INPUT CLASS="CheckBox" TYPE="checkbox" ID="ATTRIBUTED" ACCESSKEY="A" TITLE="此选项被默认选择以创建使用特性的 ATL 项目。当选择此选项时，向导使用特性而不是模板声明。当撤消选择此选项时，向导使用模板声明而不是特性。">
+	  	 			 <DIV CLASS="itemTextCheckboxA" ID="ATTRIBUTED_DIV">
+		  			  <LABEL FOR="ATTRIBUTED" TITLE="此选项被默认选择以创建使用特性的 ATL 项目。当选择此选项时，向导使用特性而不是模板声明。当撤消选择此选项时，向导使用模板声明而不是特性。" ID="ATTRIBUTED_LABEL">特性化(<U>A</U>)</LABEL>
+	  	 			 </DIV>
+				</SPAN>
+			  </TD>
+  		  	  <TD VALIGN="TOP" WIDTH="12">
+  				&nbsp;
+  		  	  </TD>
+ 		  	 </TR>
+			 
+ 			 <TR>
+  			  <TD VALIGN="TOP" HEIGHT="8" COLSPAN="5">
+  				&nbsp;
+  			  </TD>
+ 			 </TR>
+			 
+ 			 <TR VALIGN="TOP">
+ 			  <TD VALIGN="TOP" WIDTH="12">
+  				&nbsp;
+  			  </TD>
+  			  <TD VALIGN="TOP">
+  				<SPAN CLASS="itemText" ID="VERSION_INDEPENDENT_PROGID_SPAN" TITLE="程序 ID(或编程标识符)是应用程序可以用来替代 GUID 的文本字符串。ProgID 名称的形式为 Projectname.CoClassname。">
+	  	 			 <LABEL FOR="VERSION_INDEPENDENT_PROGID" ID="VERSION_INDEPENDENT_PROGID_LABEL" TITLE="程序 ID(或编程标识符)是应用程序可以用来替代 GUID 的文本字符串。ProgID 名称的形式为 Projectname.CoClassname。">ProgID(<U>G</U>): </LABEL>
+	  	 			 <BR>
+	  	 			 <INPUT CLASS="sideBtnThreeColumn" maxlength="39" ID="VERSION_INDEPENDENT_PROGID" ACCESSKEY="G" TITLE="程序 ID(或编程标识符)是应用程序可以用来替代 GUID 的文本字符串。ProgID 名称的形式为 Projectname.CoClassname。" TYPE="text">
+				</SPAN>
+  		  	  </TD>
+  		  	  <TD VALIGN="TOP" WIDTH="12">
+  				&nbsp;
+  		  	  </TD>
+  			  <TD VALIGN="TOP">
+  				<SPAN CLASS="itemText" ID="VERSION_SPAN" TITLE="提供程序的版本号。默认值为 1。">
+	  	 			 <LABEL FOR="VERSION" ID="VERSION_LABEL" TITLE="提供程序的版本号。默认值为 1。">版本(<U>V</U>): </LABEL>
+	  	 			 <BR>
+	  	 			 <INPUT CLASS="sideBtnThreeColumn" ID="VERSION" ACCESSKEY="V" TITLE="提供程序的版本号。默认值为 1。" TYPE="text">
+				</SPAN>
+			  </TD>
+  		  	  <TD VALIGN="TOP" WIDTH="12">
+  				&nbsp;
+  		  	  </TD>
+  			  <TD VALIGN="TOP">
+			  	&nbsp;
+			  </TD>
+  		  	  <TD VALIGN="TOP" WIDTH="12">
+  				&nbsp;
+  		  	  </TD>
+ 		  	 </TR>
+			 
+ 			 <TR>
+  			  <TD VALIGN="TOP" HEIGHT="8" COLSPAN="5">
+  				&nbsp;
+  			  </TD>
+ 			 </TR>
+			 
+ 			 <TR VALIGN="TOP">
+ 			  <TD VALIGN="TOP" WIDTH="12">
+  				&nbsp;
+  			  </TD>
+  			  <TD VALIGN="TOP">
+  				<SPAN CLASS="itemText" ID="DATASOURCE_CLASS_SPAN" TITLE="数据源类的名称，其形式为 CShortnameSource。">
+	  	 			 <LABEL FOR="DATASOURCE_CLASS" ID="DATASOURCE_CLASS_LABEL" TITLE="数据源类的名称，其形式为 CShortnameSource。">数据源类(<U>D</U>): </LABEL>
+	  	 			 <BR>
+	  	 			 <INPUT CLASS="sideBtnThreeColumn" ID="DATASOURCE_CLASS" ACCESSKEY="D" TITLE="数据源类的名称，其形式为 CShortnameSource。" TYPE="text">
+				</SPAN>
+  		  	  </TD>
+  		  	  <TD VALIGN="TOP" WIDTH="12">
+  				&nbsp;
+  		  	  </TD>
+  			  <TD VALIGN="TOP">
+			  	<NOBR>
+  				  <SPAN CLASS="itemText" ID="DATASOURCE_HEADER_SPAN" TITLE="数据源类的头文件。可以编辑该文件的名称或选择现有的头文件。">
+	  	 			<LABEL FOR="DATASOURCE_HEADER" ID="DATASOURCE_HEADER_LABEL" TITLE="数据源类的头文件。可以编辑该文件的名称或选择现有的头文件。">数据源 .h 文件(<U>T</U>): </LABEL>
+	  	 			<BR>
+	  	 			<INPUT CLASS="sideBtn21" ID="DATASOURCE_HEADER" ACCESSKEY="T" TITLE="数据源类的头文件。可以编辑该文件的名称或选择现有的头文件。" TYPE="text" onPropertyChange="window.external.AddSymbol('DATASOURCE_HEADER_VALID', false);">
+				 	<BUTTON CLASS="buttonClass3Custom" ID="BROWSE_DATASOURCE_HEADER" TYPE="BUTTON" TITLE="浏览头文件。" onClick="OnBrowseHeaderFile(this);">...</BUTTON>
+				 </SPAN>
+				</NOBR>
+			  </TD>
+  		  	  <TD VALIGN="TOP" WIDTH="12">
+  				&nbsp;
+  		  	  </TD>
+  			  <TD VALIGN="TOP">
+			  	&nbsp;
+			  </TD>
+  		  	  <TD VALIGN="TOP" WIDTH="12">
+  				&nbsp;
+  		  	  </TD>
+ 		  	 </TR>
+			 
+ 			 <TR>
+  			  <TD VALIGN="TOP" HEIGHT="8" COLSPAN="5">
+  				&nbsp;
+  			  </TD>
+ 			 </TR>
+			 
+ 			 <TR VALIGN="TOP">
+ 			 <TD VALIGN="TOP" WIDTH="12">
+  				&nbsp;
+  			  </TD>
+  			  <TD VALIGN="TOP">
+  				<SPAN CLASS="itemText" ID="SESSION_CLASS_SPAN" TITLE="会话类的名称，其形式为 CShortnameSession。">
+	  	 			 <LABEL FOR="SESSION_CLASS" ID="SESSION_CLASS_LABEL" TITLE="会话类的名称，其形式为 CShortnameSession。">会话类(<U>N</U>): </LABEL>
+	  	 			 <BR>
+	  	 			 <INPUT CLASS="sideBtnThreeColumn" ID="SESSION_CLASS" ACCESSKEY="N" TYPE="text" TITLE="会话类的名称，其形式为 CShortnameSession。">
+				</SPAN>
+  		  	  </TD>
+  		  	  <TD VALIGN="TOP" WIDTH="12">
+  				&nbsp;
+  		  	  </TD>
+  			  <TD VALIGN="TOP">
+			  	<NOBR>
+				  <SPAN CLASS="itemText" ID="SESSION_HEADER_SPAN" TITLE="会话类的头文件。可以编辑该文件的名称或选择现有的头文件。">
+	  	 			<LABEL FOR="SESSION_HEADER" ID="SESSION_HEADER_LABEL" TITLE="会话类的头文件。可以编辑该文件的名称或选择现有的头文件。">会话 .h 文件(<U>E</U>): </LABEL>
+	  	 			<BR>
+	  	 			<INPUT CLASS="sideBtn21" ID="SESSION_HEADER" ACCESSKEY="E" TYPE="text" TITLE="会话类的头文件。可以编辑该文件的名称或选择现有的头文件。" onPropertyChange="window.external.AddSymbol('SESSION_HEADER_VALID', false);">
+				 	<BUTTON CLASS="buttonClass3Custom" ID="BROWSE_SESSION_HEADER" TYPE="BUTTON" TITLE="浏览头文件。" onClick="OnBrowseHeaderFile(this);">...</BUTTON>
+				  </SPAN>
+				</NOBR>
+			  </TD>
+  		  	  <TD VALIGN="TOP" WIDTH="12">
+  				&nbsp;
+  		  	  </TD>
+  			  <TD VALIGN="TOP">
+			  	&nbsp;
+			  </TD>
+  		  	  <TD VALIGN="TOP" WIDTH="12">
+  				&nbsp;
+  		  	  </TD>
+ 		  	 </TR>
+			 
+ 			 <TR>
+  			  <TD VALIGN="TOP" HEIGHT="8" COLSPAN="5">
+  				&nbsp;
+  			  </TD>
+ 			 </TR>
+			 
+ 			 <TR VALIGN="TOP">
+ 			 <TD VALIGN="TOP" WIDTH="12">
+  				&nbsp;
+  			  </TD>
+  			  <TD VALIGN="TOP">
+  				<SPAN CLASS="itemText" ID="COMMAND_CLASS_SPAN" TITLE="命令类的名称，其形式为 CShortnameCommand。">
+	  	 			 <LABEL FOR="COMMAND_CLASS" ID="COMMAND_CLASS_LABEL" TITLE="命令类的名称，其形式为 CShortnameCommand。">命令类(<U>M</U>): </LABEL>
+	  	 			 <BR>
+	  	 			 <INPUT CLASS="sideBtnThreeColumn" ID="COMMAND_CLASS" ACCESSKEY="M" TYPE="text" TITLE="命令类的名称，其形式为 CShortnameCommand。">
+				</SPAN>
+  		  	  </TD>
+  		  	  <TD VALIGN="TOP" WIDTH="12">
+  				&nbsp;
+  		  	  </TD>
+  			  <TD VALIGN="TOP">
+  				<NOBR>
+  				  <SPAN ID="COMMAND_HEADER_SECTION">
+  				  <SPAN CLASS="itemText" ID="COMMAND_HEADER_SPAN" TITLE="命令类的头文件。该名称无法编辑并且依赖于行集合头文件的名称。">
+	  	 			<LABEL FOR="COMMAND_HEADER" ID="COMMAND_HEADER_LABEL" TITLE="命令类的头文件。该名称无法编辑并且依赖于行集合头文件的名称。">命令 .h 文件(<U>I</U>): </LABEL>
+	  	 			<BR>
+	  	 			<INPUT CLASS="sideBtn21" ID="COMMAND_HEADER" ACCESSKEY="I" TYPE="text" TITLE="命令类的头文件。该名称无法编辑并且依赖于行集合头文件的名称。">
+				 	<BUTTON CLASS="buttonClass3Custom" ID="BROWSE_COMMAND_HEADER" TYPE="BUTTON" TITLE="浏览头文件。" onClick="OnBrowseHeaderFile(this);">...</BUTTON>
+				  </SPAN>
+				  </SPAN>
+				</NOBR>
+			  </TD>
+  		  	  <TD VALIGN="TOP" WIDTH="12">
+  				&nbsp;
+  		  	  </TD>
+  			  <TD VALIGN="TOP">
+				&nbsp;
+			  </TD>
+  		  	  <TD VALIGN="TOP" WIDTH="12">
+  				&nbsp;
+  		  	  </TD>
+ 		  	 </TR>
+			 
+ 			 <TR>
+  			  <TD VALIGN="TOP" HEIGHT="8" COLSPAN="5">
+  				&nbsp;
+  			  </TD>
+ 			 </TR>
+			 
+ 			 <TR VALIGN="TOP">
+ 			 <TD VALIGN="TOP" WIDTH="12">
+  				&nbsp;
+  			  </TD>
+  			  <TD VALIGN="TOP">
+  				<SPAN CLASS="itemText" ID="ROWSET_CLASS_SPAN" TITLE="行集合类的名称，其形式为 CShortnameRowset。">
+	  	 			 <LABEL FOR="ROWSET_CLASS" ID="ROWSET_CLASS_LABEL" TITLE="行集合类的名称，其形式为 CShortnameRowset。">行集合类(<U>R</U>): </LABEL>
+	  	 			 <BR>
+	  	 			 <INPUT CLASS="sideBtnThreeColumn" ID="ROWSET_CLASS" ACCESSKEY="R" TYPE="text" TITLE="行集合类的名称，其形式为 CShortnameRowset。">
+				</SPAN>
+  		  	  </TD>
+  		  	  <TD VALIGN="TOP" WIDTH="12">
+  				&nbsp;
+  		  	  </TD>
+  			  <TD VALIGN="TOP">
+			  	<NOBR>
+				  <SPAN CLASS="itemText" ID="ROWSET_HEADER_SPAN" TITLE="行集合类的头文件。可以编辑该文件的名称或选择现有的头文件。">
+	  	 			<LABEL FOR="ROWSET_HEADER" ID="ROWSET_HEADER_LABEL" TITLE="行集合类的头文件。可以编辑该文件的名称或选择现有的头文件。">行集 .h 文件(<U>W</U>): </LABEL>
+	  	 			<BR>
+	  	 			<INPUT CLASS="sideBtn21" ID="ROWSET_HEADER" ACCESSKEY="W" TITLE="行集合类的头文件。可以编辑该文件的名称或选择现有的头文件。" TYPE="text" onPropertyChange="OnRowsetName();">
+				 	<BUTTON CLASS="buttonClass3Custom" ID="BROWSE_ROWSET_HEADER" TYPE="BUTTON" TITLE="浏览头文件。" onClick="OnBrowseHeaderFile(this);">...</BUTTON>
+				  </SPAN>
+				</NOBR>
+			  </TD>
+  		  	  <TD VALIGN="TOP" WIDTH="12">
+  				&nbsp;
+  		  	  </TD>
+  			  <TD VALIGN="TOP">
+			  	<NOBR>
+				  <SPAN CLASS="itemText" ID="ROWSET_IMPL_SPAN" TITLE="提供程序的实现文件。可以编辑该文件的名称或选择现有的实现文件。">
+	  	 			<LABEL FOR="ROWSET_IMPL" ID="ROWSET_IMPL_LABEL" TITLE="提供程序的实现文件。可以编辑该文件的名称或选择现有的实现文件。">行集 .cpp 文件(<U>P</U>): </LABEL>
+	  	 			<BR>
+	  	 			<INPUT CLASS="sideBtn21" ID="ROWSET_IMPL" ACCESSKEY="P" TITLE="提供程序的实现文件。可以编辑该文件的名称或选择现有的实现文件。" TYPE="text" onPropertyChange="window.external.AddSymbol('ROWSET_IMPL_VALID', false);">
+				 	<BUTTON CLASS="buttonClass3Custom" ID="BrowseBtnImpl" TYPE="BUTTON" TITLE="浏览实现文件。" onClick="OnBrowseImplFile();">...</BUTTON>
+				  </SPAN>
+				</NOBR>
+			  </TD>
+  		  	  <TD VALIGN="TOP" WIDTH="12">
+  				&nbsp;
+  		  	  </TD>
+ 		  	 </TR>
+			 
+ 			 <TR VALIGN="TOP">
+  			  <TD VALIGN="TOP" HEIGHT="100%" COLSPAN="7">
+  				&nbsp;
+  			  </TD>
+ 			 </TR>
+		 	</TABLE>
+			
+	   	  <!--CLOSE OF CONTENT//-->
+		  </TD>
+		 </TR>
+		 <TR VALIGN="BOTTOM">
+		  <TD>
+	   	  <!--OPEN OF BUTTON HTML//-->
+		  
+		  	<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="0">
+			<COL WIDTH="12"><COL><COL WIDTH="75"><COL WIDTH="4"><COL WIDTH="75"><COL WIDTH="4"><COL WIDTH="75"><COL WIDTH="12">
+			 <TR>
+  			  <TD VALIGN="TOP" CLASS="RULE" COLSPAN="8" HEIGHT="2">
+				<TABLE BORDER="0" WIDTH="100%" HEIGHT="1" CELLPADDING="0" CELLSPACING="0">
+  	 			 <TR VALIGN="TOP">
+  	  			  <TD HEIGHT="1" WIDTH="100%" BGCOLOR="BUTTONSHADOW"></TD>
+  	  			  <TD HEIGHT="1" WIDTH="1" BGCOLOR="WINDOW"></TD>
+  	 			 </TR>
+				</TABLE>
+  			   </TD>
+ 			  </TR>
+ 
+ 			  <TR>
+  			   <TD VALIGN="TOP" HEIGHT="11" COLSPAN="8">
+  				&nbsp;
+  			   </TD>
+ 			  </TR>
+ 
+ 			 <TR>
+  			  <TD VALIGN="MIDDLE" HEIGHT="23" WIDTH="12">
+  				&nbsp;
+  			  </TD>
+  			  <TD VALIGN="TOP" HEIGHT="23">
+  				&nbsp;
+  			  </TD>
+  			  <TD VALIGN="MIDDLE" HEIGHT="23" WIDTH="75">
+  				<BUTTON CLASS="BUTTONS" ID="FinishBtn" onClick="OnFinish(document);">完成</BUTTON>
+  			  </TD>
+  			  <TD VALIGN="MIDDLE" HEIGHT="23" WIDTH="4">
+  				&nbsp;
+  			  </TD>
+  			  <TD VALIGN="MIDDLE" HEIGHT="23" WIDTH="75">
+  				<BUTTON CLASS="BUTTONS" ID="CancelBtn" onClick="window.external.Finish(document, 'cancel');">取消</BUTTON>
+  			  </TD>
+  			  <TD VALIGN="MIDDLE" HEIGHT="23" WIDTH="4">
+  				&nbsp;
+  			  </TD>
+  			  <TD VALIGN="MIDDLE" HEIGHT="23" WIDTH="75">
+  				<BUTTON CLASS="BUTTONS" ID="HelpBtn" onClick="window.external.OnHelp('vc.codewiz.class.atl.provider.overview');">帮助</BUTTON>
+  			  </TD>
+  			  <TD VALIGN="MIDDLE" HEIGHT="23" WIDTH="12">
+  				&nbsp;
+  			  </TD>
+ 			 </TR>
+ 
+ 			 <TR>
+  			  <TD VALIGN="TOP" HEIGHT="12" COLSPAN="8">
+  				&nbsp;
+  			  </TD>
+ 			 </TR>
+			</TABLE>
+			
+	   	  <!--CLOSE OF BUTTON HTML//-->
+		  </TD>
+		 </TR>
+		</TABLE>
+	
+	   <!--CLOSE OF CONTENT AND BUTTON TABLE//-->
+	   </TD>
+	  </TR>
+	 </TABLE>
+	
+	<!--CLOSE OF ALL ENCOMPASSING TABLE ROW TWO//-->
+	</TD>
+  </TR>
+</TABLE>
+
+</BODY>
+</HTML>
+
+<SCRIPT LANGUAGE="JSCRIPT">
+
+var tab_array = new Array();
+
+function InitDocument(document)
+{
+	setDirection();
+	
+	if (window.external.FindSymbol("DOCUMENT_FIRST_LOAD"))
+	{
+		var L_WizardDialogTitle_Text = "ATL OLEDB 提供程序向导";
+		window.external.AddSymbol("WIZARD_DIALOG_TITLE", L_WizardDialogTitle_Text);
+		window.external.SetDefaults(document);
+		var strProjName = window.external.FindSymbol("PROJECT_NAME");
+		window.external.AddSymbol("SAFE_PROJECT_IDENTIFIER_NAME", CreateIdentifierSafeName(strProjName));
+	}
+	window.external.Load(document);
+	if (IsAttributedProject(window.external))
+	{
+		ATTRIBUTED.checked = true;
+		COCLASS_LABEL.disabled = true;
+		COCLASS.disabled = true;
+	}	
+	else
+	{
+		ATTRIBUTED.checked = false;
+		COCLASS_LABEL.disabled = false;
+		COCLASS.disabled = false;
+	}
+
+	// Attributed ATL is deprecated starting with Orcas
+	ATTRIBUTED.disabled = true;
+	ATTRIBUTED_LABEL.disabled = true;
+
+	COMMAND_HEADER_SECTION.disabled	= true;
+	COMMAND_HEADER.disabled	= true;
+	BROWSE_COMMAND_HEADER.disabled	= true;
+}
+
+function Next(document, linkto)
+{
+	ATTRIBUTED.disabled = false;
+	window.external.Next(document, linkto);
+}
+
+function OnFinish(document)
+{
+	if (!ValidateInput())
+		return;
+
+	ATTRIBUTED.disabled = false;
+	OnWizFinish(document);
+}
+
+function OnRowsetName()
+{
+	window.external.AddSymbol("ROWSET_HEADER_VALID", false);
+	var strName = ROWSET_HEADER.value;
+	COMMAND_HEADER.value = strName;
+}
+
+function OnShortName()
+{
+	var strShortName = SHORT_NAME.value;
+	window.external.AddSymbol("SHORT_NAME", strShortName);
+	if (strShortName.length)
+	{
+		COCLASS.value = CreateASCIIName(strShortName);
+		VERSION.value = "1";
+
+		DATASOURCE_CLASS.value = "C" + strShortName + "Source";
+		SESSION_CLASS.value = "C" + strShortName + "Session";
+		COMMAND_CLASS.value = "C" + strShortName + "Command";
+		ROWSET_CLASS.value = "C" + strShortName + "Rowset";
+		DATASOURCE_HEADER.value = strShortName + "DS.h";
+		SESSION_HEADER.value = strShortName + "Sess.h";
+		COMMAND_HEADER.value = strShortName + "RS.h";
+		ROWSET_HEADER.value = strShortName + "RS.h";
+		ROWSET_IMPL.value = strShortName + "RS.cpp";
+	}
+	else	
+	{
+		COCLASS.value = "";
+		VERSION.value = "";
+
+		DATASOURCE_CLASS.value = "";
+		SESSION_CLASS.value = "";
+		COMMAND_CLASS.value = "";
+		ROWSET_CLASS.value = "";
+		DATASOURCE_HEADER.value = "";
+		SESSION_HEADER.value = "";
+		COMMAND_HEADER.value = "";
+		ROWSET_HEADER.value = "";
+		ROWSET_IMPL.value = "";
+	}	
+}
+
+function OnBrowseHeaderFile(obj)
+{
+	var strCurrentEntry = "";
+	switch(obj.id)
+	{
+		case "BRWOSE_DATASOURCE_HEADER":
+			strCurrentEntry = DATASOURCE_HEADER.value;
+			break;
+		case "BRWOSE_SESSION_HEADER":
+			strCurrentEntry = SESSION_HEADER.value;
+			break;
+		case "BROWSE_ROWSET_HEADER":
+			strCurrentEntry = ROWSET_HEADER.value;
+			break;
+		case "BROWSE_COMMAND_HEADER":
+			strCurrentEntry = COMMAND_HEADER.value;
+			break;
+		default:
+			break;
+	}
+
+	var strFile;
+
+	try
+	{
+		L_Title1_Text = "VS 向导选择文件";
+		L_Title2_Text = "Visual C++ 头文件(*.h)\0*.h\0\0";
+		strFile = window.external.GetExistingFileNameViaDlg(L_Title1_Text, window.external.FindSymbol("PROJECT_PATH"), L_Title2_Text, strCurrentEntry);
+	}
+	catch(e)
+	{
+		if (e.number != OLE_E_PROMPTSAVECANCELLED)
+		{
+			var L_ErrMsg1_Text = "OnBrowseHeaderFile() 中有错误";
+			if (e.description.length != 0)
+			{
+				L_ErrMsg1_Text += ": ";
+				L_ErrMsg1_Text += e.description;
+			}
+			window.external.ReportError(L_ErrMsg1_Text);
+		}
+		return;
+	}
+
+	switch(obj.id)
+	{
+		case "BRWOSE_DATASOURCE_HEADER":
+			DATASOURCE_HEADER.value = strFile;
+			break;
+		case "BRWOSE_SESSION_HEADER":
+			SESSION_HEADER.value = strFile;
+			break;
+		case "BROWSE_ROWSET_HEADER":
+			ROWSET_HEADER.value = strFile;
+			COMMAND_HEADER.value = strFile;
+			break;
+		case "BROWSE_COMMAND_HEADER":
+			COMMAND_HEADER.value = strFile;
+			break;
+		default:
+			break;
+	}
+}
+
+function OnBrowseImplFile()
+{
+	var strFile;
+	try
+	{
+		var L_Prompt1_Text = "VS 向导选择文件";
+		var L_Prompt2_Text = "Visual C++ 文件(*.cpp;*.h;*.inl;*.c)\0*.cpp;*.h;*.inl;*.c\0\0";
+		strFile = window.external.GetExistingFileNameViaDlg( L_Prompt1_Text, window.external.FindSymbol("PROJECT_PATH"), L_Prompt2_Text, ROWSET_IMPL.value);
+	}
+	catch(e)
+	{
+		if (e.number != OLE_E_PROMPTSAVECANCELLED)
+		{
+			var L_ErrMsg2_Text = "OnBrowseImplFile() 中有错误";
+			if (e.description.length != 0)
+			{
+				L_ErrMsg2_Text += ": ";
+				L_ErrMsg2_Text += e.description;
+			}
+			window.external.ReportError(L_ErrMsg2_Text);
+		}
+		return;
+	}
+	ROWSET_IMPL.value = strFile;
+}
+
+function ValidateInput()
+{
+	var oInvalid = null;
+
+	if (!Validate(SHORT_NAME))
+		oInvalid = SHORT_NAME;
+
+	if (oInvalid == null && !COCLASS.disabled)
+		if (!Validate(COCLASS))
+			oInvalid = COCLASS;
+
+	if (oInvalid == null)
+		if (!Validate(VERSION_INDEPENDENT_PROGID))
+			oInvalid = VERSION_INDEPENDENT_PROGID;
+
+	if (oInvalid == null)
+		if (!Validate(VERSION))
+			oInvalid = VERSION;
+
+	if (oInvalid == null)
+		if (!Validate(DATASOURCE_CLASS))
+			oInvalid = DATASOURCE_CLASS;
+
+	if (oInvalid == null)
+		if (!Validate(SESSION_CLASS))
+			oInvalid = SESSION_CLASS;
+
+	if (oInvalid == null)
+		if (!Validate(COMMAND_CLASS))
+			oInvalid = COMMAND_CLASS;
+
+	if (oInvalid == null)
+		if (!Validate(ROWSET_CLASS))
+			oInvalid = ROWSET_CLASS;
+
+	if (oInvalid == null)
+		if (!Validate(DATASOURCE_HEADER))
+			oInvalid = DATASOURCE_HEADER;
+
+	if (oInvalid == null)
+		if (!Validate(SESSION_HEADER))
+			oInvalid = SESSION_HEADER;
+
+	if (oInvalid == null)
+		if (!Validate(ROWSET_HEADER))
+			oInvalid = ROWSET_HEADER;
+
+	if (oInvalid == null)
+		if (!Validate(ROWSET_IMPL))
+			oInvalid = ROWSET_IMPL;
+
+	if (oInvalid != null)
+	{
+		if (gbShowError)
+			window.external.ReportError();
+		else
+			gbShowError = true;
+		oInvalid.focus();
+		return false;
+	}
+	var L_ErrMsg3_Text = "重复类名";
+	if(DATASOURCE_CLASS.value==SESSION_CLASS.value ||
+		DATASOURCE_CLASS.value==COMMAND_CLASS.value ||
+		DATASOURCE_CLASS.value==ROWSET_CLASS.value)
+	{
+		window.external.ReportError(L_ErrMsg3_Text);
+		DATASOURCE_CLASS.focus();
+		return false;
+	}
+	if(SESSION_CLASS.value==COMMAND_CLASS.value ||
+		SESSION_CLASS.value==ROWSET_CLASS.value)
+	{
+		window.external.ReportError(L_ErrMsg3_Text);
+		SESSION_CLASS.focus();
+		return false;
+	}
+	if(COMMAND_CLASS.value==ROWSET_CLASS.value)
+	{
+		window.external.ReportError(L_ErrMsg3_Text);
+		COMMAND_CLASS.focus();
+		return false;
+	}
+	return true;
+}
+
+var gbShowError = true;
+
+function Validate(obj)
+{
+	var bValid = true;
+	switch(obj.id)
+	{
+		case "SHORT_NAME":
+			bValid = window.external.ProjectObject.CodeModel.IsValidID(obj.value);
+			break;
+		case "COCLASS":
+			if (window.external.ParentObject.IDLLibraries.Count < 1)
+			{
+				var L_NoIDL_Text = "添加非特性化 ATL 对象需要 .IDL 文件。";
+				oErrObj = new Error(L_NoIDL_Text);
+				SetErrorInfo(oErrObj);
+				bValid = false;				
+			}
+			else
+				bValid = window.external.ParentObject.IDLLibraries(1).ValidateMember(obj.value, vsCMElementIDLCoClass);
+			break;
+		case "VERSION_INDEPENDENT_PROGID":
+			if (obj.value == null || obj.value == "") 
+			{
+				bValid = true; 
+			}
+			else
+			{
+				bValid = window.external.IsValidProgID(obj.value);
+			}
+			break;
+		case "VERSION":
+			bValid = window.external.IsValidNumericValue(obj.value);
+			break;
+		case "DATASOURCE_CLASS":
+		case "SESSION_CLASS":
+		case "COMMAND_CLASS":
+		case "ROWSET_CLASS":
+			bValid = window.external.ParentObject.ValidateMember(obj.value, vsCMElementClass);
+			break;
+		case "DATASOURCE_HEADER":
+			if (!window.external.FindSymbol("DATASOURCE_HEADER_VALID"))
+			{
+				gbShowError = bValid = CanUseFileName(obj.value, true);
+				if (!bValid)
+					break;
+				window.external.AddSymbol("DATASOURCE_HEADER_VALID", true)
+			}
+			bValid = ValidateFileNameAndEnsureInProject(obj.value, vsCMValidateFileExtCpp);
+			break;
+		case "SESSION_HEADER":
+			if (!window.external.FindSymbol("SESSION_HEADER_VALID"))
+			{
+				gbShowError = bValid = CanUseFileName(obj.value, true);
+				if (!bValid)
+					break;
+				window.external.AddSymbol("SESSION_HEADER_VALID", true)
+			}
+			bValid = ValidateFileNameAndEnsureInProject(obj.value, vsCMValidateFileExtCpp);
+			break;
+		case "ROWSET_HEADER":
+			if (!window.external.FindSymbol("ROWSET_HEADER_VALID"))
+			{
+				gbShowError = bValid = CanUseFileName(obj.value, true);
+				if (!bValid)
+					break;
+				window.external.AddSymbol("ROWSET_HEADER_VALID", true)
+			}
+			bValid = ValidateFileNameAndEnsureInProject(obj.value, vsCMValidateFileExtCpp);
+			break;
+		case "ROWSET_IMPL":
+			if (!window.external.FindSymbol("ROWSET_IMPL_VALID"))
+			{
+				gbShowError = bValid = CanUseFileName(obj.value);
+				if (!bValid)
+					break;
+				window.external.AddSymbol("ROWSET_IMPL_VALID", true)
+			}
+			bValid = ValidateFileNameAndEnsureInProject(obj.value, vsCMValidateFileExtCppSource);
+			break;
+		default:
+			break;
+	}
+
+	if (typeof(bValid) == "undefined")
+		bValid = false;
+
+	return bValid;
+}
+
+</SCRIPT>
+<SCRIPT ID="INCLUDE_SCRIPT" LANGUAGE="JSCRIPT"></SCRIPT>
+<SCRIPT ID="INCLUDE_COMMON" LANGUAGE="JSCRIPT"></SCRIPT>
+<SCRIPT>
+	document.scripts("INCLUDE_SCRIPT").src = window.external.FindSymbol("SCRIPT_COMMON_PATH") + "/Script.js";
+	document.scripts("INCLUDE_COMMON").src = window.external.FindSymbol("SCRIPT_COMMON_PATH") + "/Common.js";
+</SCRIPT>

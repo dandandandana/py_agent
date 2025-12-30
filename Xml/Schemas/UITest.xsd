@@ -1,0 +1,722 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns="http://schemas.microsoft.com/VisualStudio/TeamTest/UITest/2010"
+           xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://schemas.microsoft.com/VisualStudio/TeamTest/UITest/2010"
+           elementFormDefault="qualified">
+  <!-- UITest and related types.-->
+  <xs:element name="UITest" nillable="true" type="UITest" />
+  <xs:complexType name="UITest">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="Configuration" type="Configuration" />
+      <xs:element ref="ActionList" minOccurs="0"  maxOccurs="unbounded"/>
+      <xs:element minOccurs="0" maxOccurs="1" name="Maps" type="ArrayOfUIMap" />
+      <xs:element minOccurs="0" maxOccurs="1" name="ValueMap" type="ValueMap" />
+      <xs:element minOccurs="0" maxOccurs="1" name="Extensions" type="UITestExtension" />
+    </xs:sequence>
+    <xs:attribute name="Name" type="xs:string" />
+    <xs:attribute name="Id" type="xs:string" use="required" />
+    <xs:attribute name="AssemblyVersion" type="xs:string" />
+    <xs:attribute name="Version" type="xs:string" />
+    <xs:anyAttribute/>
+  </xs:complexType>
+  <xs:element name="Entry"/>
+  <xs:complexType name="Entry">
+    <xs:sequence>
+      <xs:element name="ValueString" type="xs:string"/>
+    </xs:sequence>
+    <xs:attribute name="Type" type="xs:string"/>
+  </xs:complexType>
+  <xs:element name="ContextEntryType"/>
+  <xs:complexType name="ContextEntryType">
+    <xs:sequence>
+      <xs:element name="Format" type="xs:string"/>
+      <xs:element name="Target" type="xs:string" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="ControlType" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name ="UITestExtension">
+    <xs:sequence>
+      <xs:any minOccurs="0" maxOccurs="unbounded" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="Configuration">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="Group" type="SettingGroup" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="SettingGroup">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="Setting" type="Setting" />
+    </xs:sequence>
+    <xs:attribute name="Name" type="xs:string" />
+  </xs:complexType>
+  <xs:complexType name="Setting">
+    <xs:attribute name="Name" type="xs:string" />
+    <xs:attribute name="Value" type="xs:string" />
+    <xs:attribute name="WarningLevel" type="xs:int" use="required" />
+  </xs:complexType>
+  <xs:element name="ActionList" nillable="true" type="ActionList" />
+  <xs:complexType name="ActionList">
+    <xs:sequence>
+      <xs:element ref="UITestAction"  minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:element name="InitializeActions"  nillable="true" substitutionGroup="ActionList" />
+  <xs:element name="ExecuteActions" nillable="true" substitutionGroup="ActionList" />
+  <xs:element name="CleanupActions" nillable="true" substitutionGroup="ActionList" />
+  <xs:element name="OnErrorActions" nillable="true" substitutionGroup="ActionList" />
+
+  <!-- UIMap, UIObject and related types-->
+  <xs:complexType name="ArrayOfUIMap">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="UIMap" nillable="true" type="UIMap" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="UIMap">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="TopLevelWindows" type="ArrayOfTopLevelElement" />
+      <xs:element minOccurs="0" maxOccurs="1" name="Images" type="ArrayOfImage" />
+    </xs:sequence>
+    <xs:attribute name="Id" type="xs:string" />
+  </xs:complexType>
+  <xs:complexType name="ArrayOfTopLevelElement">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="TopLevelWindow" nillable="true" type="TopLevelElement" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="TopLevelElement">
+    <xs:complexContent mixed="false">
+      <xs:extension base="UIObject">
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="UIObject">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="TechnologyName" type="xs:string" />
+      <!-- Changed the minOccurs to 0 from 1 for backward compatibility-->
+      <xs:element minOccurs="0" maxOccurs="1" name="WindowTitles" type="ArrayOfWindowTitle" />
+      <xs:element minOccurs="0" maxOccurs="1" name="SearchConfigurations" type="ArrayOfSearchConfiguration" />
+      <xs:element ref="QueryCondition" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element minOccurs="0" maxOccurs="1" name="SupportLevel" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="Descendants" type="ArrayOfUIObject" />
+      <xs:element name="UIObjectExtension" minOccurs="0" maxOccurs="1" type="UIObjectExtension" />
+    </xs:sequence>
+    <xs:attribute name="ControlType" type="xs:string" />
+    <xs:attribute name="Id" type="xs:string" />
+    <xs:attribute name="FriendlyName" type="xs:string" />
+    <xs:attribute name="SpecialControlType" type="SpecialControlType" />
+    <xs:attribute name="SessionId" type="xs:string" />
+    <xs:anyAttribute/>
+  </xs:complexType>
+  <xs:complexType name="UIObjectExtension">
+    <xs:sequence>
+      <xs:any minOccurs="0" maxOccurs="unbounded" />
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="ArrayOfSearchConfiguration">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="SearchConfiguration" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ArrayOfWindowTitle">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="WindowTitle" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ArrayOfUIObject">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="UIObject" type="UIObject" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:simpleType name="SpecialControlType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="None" />
+      <xs:enumeration value="BrowserWindow" />
+      <xs:enumeration value="DocumentWindow" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:complexType name="ArrayOfImage">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="Image" nillable="true" type="Image" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="Image">
+    <xs:simpleContent>
+      <xs:extension base="xs:base64Binary">
+        <xs:attribute name="Id" type="xs:int" use="required" />
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:complexType name="ValueMap">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="ParameterList" type="ArrayOfActionParameter" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ArrayOfActionParameter">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="ActionParameter" nillable="true" type="ActionParameter" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ActionParameter">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="Name" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="Value" />
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- UITest Action type-->
+  <xs:element name="UITestAction" nillable="true" type="UITestAction" />
+  <xs:complexType name="UITestAction" abstract="true">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="ContinueOnError" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="ParameterName" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="1" name="UITestActionExtension" type="UITestActionExtension" />
+      <xs:element minOccurs="0" maxOccurs="1" name="ActionLogEntry">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="Format" type="xs:string" />
+            <xs:element name="Action" type="xs:string" minOccurs="0" maxOccurs="1"/>
+            <xs:element name="Value" type="Entry" minOccurs="0" maxOccurs="1"/>
+            <xs:element name="Target" type="xs:string" minOccurs="0" maxOccurs="1"/>
+            <xs:element name="ControlType" type="xs:string" minOccurs="0" maxOccurs="1"/>
+            <xs:element name="Context" minOccurs="0" maxOccurs="1">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="ContextEntry" minOccurs="0" maxOccurs="unbounded" type="ContextEntryType"/>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+    <xs:attribute name="UIObjectName" type="xs:string" />
+    <xs:attribute name="Comment" type="xs:string" />
+    <xs:attribute name="ThinkTime" type="xs:string" />
+    <xs:anyAttribute />
+  </xs:complexType>
+
+  <!-- UITestAction extension type-->
+  <xs:complexType name="UITestActionExtension">
+    <xs:sequence>
+      <xs:any minOccurs="0" maxOccurs="1" />
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- UITest Action sub type and related types. -->
+  <xs:element name="ErrorAction" nillable="true" type="ErrorAction" substitutionGroup="UITestAction"/>
+  <xs:complexType name="ErrorAction">
+    <xs:complexContent mixed="false">
+      <xs:extension base="UITestAction">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="1" name="Message" type="xs:string" />
+          <xs:element minOccurs="0" maxOccurs="1" name="IdTag" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="ValidationAction" nillable="true" type="ValidationAction" substitutionGroup="UITestAction"/>
+  <xs:complexType name="ValidationAction">
+    <xs:complexContent mixed="false">
+      <xs:extension base="UITestAction">
+        <xs:sequence>
+          <xs:element minOccurs="1" maxOccurs="1" name="PropertyName" type="xs:string" />
+          <xs:element minOccurs="0" maxOccurs="1" name="ExpectedValue" type="xs:string" />
+          <xs:element minOccurs="0" maxOccurs="1" name="MessageOnValidationFailure" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="AggregatedAction" nillable="true" type="AggregatedAction" substitutionGroup="UITestAction"/>
+  <xs:complexType name="AggregatedAction" abstract="true">
+    <xs:complexContent mixed="false">
+      <xs:extension base="UITestAction" />
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="SetBaseAction" nillable="true" type="SetBaseAction" substitutionGroup="UITestAction"/>
+  <xs:complexType name="SetBaseAction" abstract="true">
+    <xs:complexContent mixed="false">
+      <xs:extension base="AggregatedAction" />
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="AssertAction" nillable="true" type="AssertAction" substitutionGroup="UITestAction"/>
+  <xs:complexType name="AssertAction">
+    <xs:complexContent mixed="false">
+      <xs:extension base="ValidationAction">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="1" name="Type" type="xs:string" />
+          <xs:element minOccurs="1" maxOccurs="1" name="PropertyCondition" type="AssertCondition" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="StringAssertAction" nillable="true" type="StringAssertAction" substitutionGroup="UITestAction"/>
+  <xs:complexType name="StringAssertAction">
+    <xs:complexContent mixed="false">
+      <xs:extension base="ValidationAction">
+        <xs:sequence>
+          <xs:element minOccurs="1" maxOccurs="1" name="Comparison" type="StringComparison" />
+          <xs:element minOccurs="1" maxOccurs="1" name="PropertyCondition" type="StringAssertCondition" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="StringComparison" type="StringComparison" />
+  <xs:simpleType name="StringComparison">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="CurrentCulture" />
+      <xs:enumeration value="CurrentCultureIgnoreCase" />
+      <xs:enumeration value="InvariantCulture" />
+      <xs:enumeration value="InvariantCultureIgnoreCase" />
+      <xs:enumeration value="Ordinal" />
+      <xs:enumeration value="OrdinalIgnoreCase" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="AssertCondition" type="AssertCondition" />
+  <xs:simpleType name="AssertCondition">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="AreEqual" />
+      <xs:enumeration value="AreNotEqual" />
+      <xs:enumeration value="IsNull" />
+      <xs:enumeration value="IsNotNull" />
+      <xs:enumeration value="IsInstanceOfType" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="StringAssertCondition" type="StringAssertCondition" />
+  <xs:simpleType name="StringAssertCondition">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Matches" />
+      <xs:enumeration value="DoesNotMatch" />
+      <xs:enumeration value="StartsWith" />
+      <xs:enumeration value="EndsWith" />
+      <xs:enumeration value="Contains" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="MouseActionType" type="MouseActionType" />
+  <xs:simpleType name="MouseActionType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="ButtonDown" />
+      <xs:enumeration value="ButtonUp" />
+      <xs:enumeration value="Click" />
+      <xs:enumeration value="DoubleClick" />
+      <xs:enumeration value="Drag" />
+      <xs:enumeration value="WheelRotate" />
+      <xs:enumeration value="Hover" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="InputAction" nillable="true" type="InputAction" substitutionGroup="UITestAction"/>
+  <xs:complexType name="InputAction" abstract="true">
+    <xs:complexContent mixed="false">
+      <xs:extension base="UITestAction">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="1" name="ModifierKeys" type="ModifierKeys" />
+          <!-- Changed the minOccurs to 0 from 1 for backward compatibility. -->
+          <xs:element minOccurs="0" maxOccurs="1" name="IsGlobalHotkey" type="xs:boolean" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="MouseAction" nillable="true" type="MouseAction" substitutionGroup="UITestAction"/>
+  <xs:complexType name="MouseAction">
+    <xs:complexContent mixed="false">
+      <xs:extension base="InputAction">
+        <xs:sequence>
+          <xs:element minOccurs="1" maxOccurs="1" name="Location" type="Point" />
+          <xs:element minOccurs="1" maxOccurs="1" name="WheelDirection" type="xs:int" />
+          <xs:element minOccurs="1" maxOccurs="1" name="ActionType" type="MouseActionType" />
+          <xs:element minOccurs="1" maxOccurs="1" name="MouseButton" type="MouseButtons" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="Point">
+    <xs:attribute name="X" type="xs:int" />
+    <xs:attribute name="Y" type="xs:int" />
+  </xs:complexType>
+  <xs:simpleType name="MouseButtons">
+    <xs:list>
+      <xs:simpleType>
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="Left" />
+          <xs:enumeration value="None" />
+          <xs:enumeration value="Right" />
+          <xs:enumeration value="Middle" />
+          <xs:enumeration value="XButton1" />
+          <xs:enumeration value="XButton2" />
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:list>
+  </xs:simpleType>
+  <xs:element name="TouchAction" nillable="true" type="TouchAction" substitutionGroup="UITestAction"/>
+  <xs:complexType name="TouchAction">
+    <xs:complexContent mixed="false">
+      <xs:extension base="MouseAction">
+        <xs:sequence>
+          <xs:element minOccurs="1" maxOccurs="1" name="IsGestureComplete" type="xs:boolean"/>
+          <xs:element minOccurs="1" maxOccurs="1" name="GestureType" type="GestureType" />
+          <xs:element minOccurs="0" maxOccurs="1" name="Manipulations" type="ArrayOfManipulationType" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:simpleType name="GestureType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="PrimaryTap"/>
+      <xs:enumeration value="PrimaryDoubleTap"/>
+      <xs:enumeration value="SecondaryTap"/>
+      <xs:enumeration value="PressAndTap"/>
+      <xs:enumeration value="TwoFingerTap"/>
+      <xs:enumeration value="Hold"/>
+      <xs:enumeration value="Drag"/>
+      <xs:enumeration value="CrossSlide"/>
+      <xs:enumeration value="Manipulation"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:complexType name="ArrayOfManipulationType">
+  <xs:sequence>
+    <xs:element minOccurs="0" maxOccurs="unbounded" name="ManipulationType" type="ManipulationType" />
+  </xs:sequence>
+  </xs:complexType>
+  <xs:simpleType name="ManipulationType">
+  <xs:restriction base="xs:string">
+    <xs:enumeration value="NoManipulation" />
+    <xs:enumeration value="Pan" />
+    <xs:enumeration value="PanUp" />
+    <xs:enumeration value="PanDown" />
+    <xs:enumeration value="PanLeft" />
+    <xs:enumeration value="PanRight" />
+    <xs:enumeration value="ZoomIn" />
+    <xs:enumeration value="ZoomOut" />
+    <xs:enumeration value="RotateAnticlockwise" />
+    <xs:enumeration value="RotateClockwise" />
+  </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="LaunchApplicationAction" nillable="true" type="LaunchApplicationAction" substitutionGroup="UITestAction"/>
+  <xs:complexType name="LaunchApplicationAction">
+    <xs:complexContent mixed="false">
+      <xs:extension base="AggregatedAction">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="1" name="FileName" type="xs:string" />
+          <xs:element minOccurs="0" maxOccurs="1" name="AlternateFileName" type="xs:string" />
+          <xs:element minOccurs="0" maxOccurs="1" name="Arguments" type="xs:string" />
+          <xs:element minOccurs="0" maxOccurs="1" name="Domain" type="xs:string" />
+          <xs:element minOccurs="0" maxOccurs="1" name="UserName" type="xs:string" />
+          <xs:element minOccurs="0" maxOccurs="1" name="Password" type="EncryptionInformation" />
+          <xs:element minOccurs="0" maxOccurs="1" name="RunAsAdmin" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="EncryptionInformation">
+    <xs:simpleContent>
+      <xs:extension base="xs:string">
+        <xs:attribute name="Encoded" type="xs:boolean" use="required" />
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:element name="DelayAction" nillable="true" type="DelayAction" substitutionGroup="UITestAction"/>
+  <xs:complexType name="DelayAction">
+    <xs:complexContent mixed="false">
+      <xs:extension base="UITestAction">
+        <xs:sequence>
+          <xs:element minOccurs="1" maxOccurs="1" name="Duration" type="xs:int" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="DragDropAction" nillable="true" type="DragDropAction" substitutionGroup="UITestAction"/>
+  <xs:complexType name="DragDropAction">
+    <xs:complexContent mixed="false">
+      <xs:extension base="InputAction">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="1" name="TargetElementName" type="xs:string" />
+          <xs:element minOccurs="1" maxOccurs="1" name="MouseButton" type="MouseButtons" />
+          <xs:element minOccurs="1" maxOccurs="1" name="StartLocation" type="Point" />
+          <xs:element minOccurs="1" maxOccurs="1" name="StopLocation" type="Point" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="SendKeysAction" nillable="true" type="SendKeysAction" substitutionGroup="UITestAction"/>
+  <xs:complexType name="SendKeysAction">
+    <xs:complexContent mixed="false">
+      <xs:extension base="InputAction">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="1" name="Text" type="EncryptionInformation" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="DragAction" nillable="true" type="DragAction" substitutionGroup="UITestAction"/>
+  <xs:complexType name="DragAction">
+    <xs:complexContent mixed="false">
+      <xs:extension base="InputAction">
+        <xs:sequence>
+          <xs:element minOccurs="1" maxOccurs="1" name="MouseButton" type="MouseButtons" />
+          <xs:element minOccurs="1" maxOccurs="1" name="StartLocation" type="Point" />
+          <xs:element minOccurs="1" maxOccurs="1" name="MoveBy" type="Point" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="BrowserAction" nillable="true" type="BrowserAction" substitutionGroup="UITestAction"/>
+  <xs:complexType name="BrowserAction">
+    <xs:complexContent mixed="false">
+      <xs:extension base="AggregatedAction">
+        <xs:sequence>
+          <xs:element minOccurs="1" maxOccurs="1" name="ActionType" type="BrowserActionType" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="BrowserActionType" type="BrowserActionType" />
+  <xs:simpleType name="BrowserActionType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Back" />
+      <xs:enumeration value="Forward" />
+      <xs:enumeration value="Refresh" />
+      <xs:enumeration value="Stop" />
+      <xs:enumeration value="Close" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="MarkerAction" nillable="true" type="MarkerAction" substitutionGroup="UITestAction"/>
+  <xs:complexType name="MarkerAction">
+    <xs:complexContent mixed="false">
+      <xs:extension base="UITestAction">
+        <xs:attribute name="MarkerInformation" type="xs:string" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="NavigateToUrlAction" nillable="true" type="NavigateToUrlAction" substitutionGroup="UITestAction"/>
+  <xs:complexType name="NavigateToUrlAction">
+    <xs:complexContent mixed="false">
+      <xs:extension base="AggregatedAction">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="1" name="Url" type="xs:string" />
+          <xs:element minOccurs="1" maxOccurs="1" name="NewInstance" type="xs:boolean" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:simpleType name="BrowserDialogAction">
+    <xs:list>
+      <xs:simpleType>
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="Close" />
+          <xs:enumeration value="Ok" />
+          <xs:enumeration value="Cancel" />
+          <xs:enumeration value="PromptText" />
+          <xs:enumeration value="Yes" />
+          <xs:enumeration value="No" />
+          <xs:enumeration value="Ignore" />
+          <xs:enumeration value="Retry" />
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:list>
+  </xs:simpleType>
+  <xs:element name="WebDialogAction" nillable="true" type="WebDialogAction" substitutionGroup="UITestAction"/>
+  <xs:complexType name="WebDialogAction">
+    <xs:complexContent mixed="false">
+      <xs:extension base="AggregatedAction">
+        <xs:sequence>
+          <xs:element minOccurs="1" maxOccurs="1" name="PromptText" type="xs:string" />
+          <xs:element minOccurs="1" maxOccurs="1" name="ActionType"  type="BrowserDialogAction"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="WarningAction" nillable="true" type="WarningAction" substitutionGroup="UITestAction"/>
+  <xs:complexType name="WarningAction">
+    <xs:complexContent mixed="false">
+      <xs:extension base="UITestAction">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="1" name="Message" type="xs:string" />
+          <xs:element minOccurs="0" maxOccurs="1" name="IdTag" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="SetValueAction" nillable="true" type="SetValueAction" substitutionGroup="UITestAction"/>
+  <xs:complexType name="SetValueAction">
+    <xs:complexContent mixed="false">
+      <xs:extension base="SetBaseAction">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="1" name="Value" type="EncryptionInformation" />
+          <xs:element minOccurs="0" maxOccurs="1" name="Type" type="xs:string" />
+          <xs:element minOccurs="0" maxOccurs="1" name="PreferEdit" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="SharedStepsReferenceAction" nillable="true" type="SharedStepsReferenceAction" substitutionGroup="UITestAction"/>
+  <xs:complexType name="SharedStepsReferenceAction">
+    <xs:complexContent mixed="false">
+      <xs:extension base="NoOperationAction">
+        <xs:attribute name="SharedSetSetId" type="xs:int" use="required" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="NoOperationAction" nillable="true" type="NoOperationAction" substitutionGroup="UITestAction"/>
+  <xs:complexType name="NoOperationAction">
+    <xs:complexContent mixed="false">
+      <xs:extension base="UITestAction" />
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="VerifyConfigurationAction" nillable="true" type="VerifyConfigurationAction" substitutionGroup="UITestAction"/>
+  <xs:complexType name="VerifyConfigurationAction">
+    <xs:complexContent mixed="false">
+      <xs:extension base="UITestAction">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="1" name="MinimumWarningLevel" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="TestStepMarkerAction" nillable="true" type="TestStepMarkerAction" substitutionGroup="UITestAction"/>
+  <xs:complexType name="TestStepMarkerAction">
+    <xs:complexContent mixed="false">
+      <xs:extension base="MarkerAction">
+        <xs:sequence>
+          <xs:element minOccurs="1" maxOccurs="1" name="StepId" type="xs:int" />
+          <xs:element minOccurs="1" maxOccurs="1" name="Direction" type="MarkerDirections" />
+          <xs:element minOccurs="0" maxOccurs="1" name="Outcome" type="xs:string" />
+          <xs:element minOccurs="1" maxOccurs="1" name="Disabled" type="xs:boolean" />
+          <xs:element minOccurs="0" maxOccurs="1" name ="WorkItemId" type="xs:int" />
+          <xs:element minOccurs="0" maxOccurs="1" name ="MarkerRegionType" type="MarkerRegionType" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:simpleType name="MarkerDirections">
+    <xs:list>
+      <xs:simpleType>
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="None" />
+          <xs:enumeration value="Start" />
+          <xs:enumeration value="End" />
+          <xs:enumeration value="Both" />
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:list>
+  </xs:simpleType>
+  <xs:simpleType name="MarkerRegionType">
+    <xs:list>
+      <xs:simpleType>
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="Default" />
+          <xs:enumeration value="Action" />
+          <xs:enumeration value="Assertion" />
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:list>
+  </xs:simpleType>
+  <xs:simpleType name="ModifierKeys">
+    <xs:list>
+      <xs:simpleType>
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="None" />
+          <xs:enumeration value="Alt" />
+          <xs:enumeration value="Control" />
+          <xs:enumeration value="Shift" />
+          <xs:enumeration value="Windows" />
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:list>
+  </xs:simpleType>
+  <xs:element name="MarkerDirections" type="MarkerDirections" />
+  <xs:element name="SetStateAction" nillable="true" type="SetStateAction" substitutionGroup="UITestAction"/>
+  <xs:complexType name="SetStateAction" >
+    <xs:complexContent mixed="false">
+      <xs:extension base="SetBaseAction">
+        <xs:sequence>
+          <xs:element name="State" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="EncryptionInformation" nillable="true" type="EncryptionInformation" />
+  <xs:simpleType name="MediaActionType">
+    <xs:list>
+      <xs:simpleType>
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="Play" />
+          <xs:enumeration value="Pause" />
+          <xs:enumeration value="VolumeChange" />
+          <xs:enumeration value="Seek" />
+          <xs:enumeration value="Mute" />
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:list>
+  </xs:simpleType>
+  <xs:element name="MediaAction" nillable="true" type="MediaAction" substitutionGroup="UITestAction" />
+  <xs:complexType name="MediaAction">
+    <xs:complexContent mixed="false">
+      <xs:extension base="AggregatedAction">
+        <xs:sequence>
+          <xs:element minOccurs="1" maxOccurs="1" name="ActionType" type="MediaActionType" />
+          <xs:element minOccurs="0" maxOccurs="1" name="Time" type="xs:string" />
+          <xs:element minOccurs="0" maxOccurs="1" name="Volume" type="xs:string" />
+          <xs:element minOccurs="0" maxOccurs="1" name="Mute" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+  <xs:element name="SystemAction" nillable="true" type="SystemAction" substitutionGroup="UITestAction" />
+  <xs:complexType name="SystemAction">
+    <xs:complexContent mixed="false">
+      <xs:extension base="UITestAction">
+        <xs:sequence>
+          <xs:element type="xs:string" minOccurs="0" maxOccurs="1" name="ActionType"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+  <xs:element name="InvokeAction" nillable="true" type="InvokeAction" substitutionGroup="UITestAction" />
+  <xs:complexType name="InvokeAction">
+    <xs:complexContent mixed="false">
+      <xs:extension base="UITestAction">
+        <xs:sequence>
+          <xs:element type="xs:string" minOccurs="0" maxOccurs="1" name="ActionType"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+  <!-- Query Condition and related types-->
+  <xs:element name="QueryCondition" nillable="true" type="QueryCondition" />
+  <xs:complexType name="QueryCondition" abstract="true">
+    <xs:sequence>
+      <xs:choice>
+        <xs:element ref="QueryCondition" minOccurs="0" maxOccurs="unbounded"/>
+        <xs:element ref="PropertyCondition" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:choice>
+    </xs:sequence>
+    <xs:attribute name="Id" type="xs:string" />
+  </xs:complexType>
+  <xs:element name="AndCondition" nillable="true" type="AndCondition" substitutionGroup="QueryCondition"/>
+  <xs:complexType name="AndCondition">
+    <xs:complexContent mixed="false">
+      <xs:extension base="QueryCondition" />
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="FilterCondition" nillable="true" type="FilterCondition" substitutionGroup="QueryCondition"/>
+  <xs:complexType name="FilterCondition">
+    <xs:complexContent mixed="false">
+      <xs:extension base="QueryCondition" />
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="PropertyCondition" nillable="true" type="PropertyCondition" />
+  <xs:complexType name="PropertyCondition" mixed="true">
+    <xs:simpleContent>
+      <xs:extension base="xs:string">
+        <xs:attribute name="Name" type="xs:string" />
+        <xs:attribute name="Operator" type="xs:string" />
+        <xs:attribute name="ParameterName" type="xs:string" />
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+</xs:schema>

@@ -1,0 +1,50 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+    <title>Load Test Manager</title>
+    <link href="../_Content/TestRunDetail.css" rel="stylesheet" type="text/css"/>
+    <link href="../_Content/Default/Site.css" rel="stylesheet" data-plugin-theme="true" />
+    <link href="../_Content/Default/jQueryUI-Modified.css" rel="stylesheet" />
+    <link href="../_Content/TestRunResults.css" rel="stylesheet" data-plugin-theme="true" />
+    <script src="../Scripts/plugin.js" type="text/javascript"></script>
+    <script src="../Scripts/jquery/jquery-1.6.2.min.js" type="text/javascript"></script>
+    <script src="../Scripts/jquery/jquery-ui-1.8.11.min.js" type="text/javascript"></script>        
+    <script src="../Scripts/Loader.js" type="text/javascript" ></script>
+    <script src="../Scripts/MicrosoftAjax.js" type="text/javascript"></script>
+    <script src="../Scripts/ELS.CodeMarkers.js" type="text/javascript"></script>
+    <script src="../Scripts/ELS.WebConfiguration.js" type="text/javascript"></script>
+    <script src="../Scripts/ELS.FrameworkNative.js" type="text/javascript"></script>
+    <script src="../Scripts/ELS.Framework.js" type="text/javascript"></script>
+    <script src="../Scripts/ELS.TestRunFilter.js" type="text/javascript"></script>
+    <script src="../Scripts/ELS.TestServiceClient.js" type="text/javascript"></script>
+    <script src="../Scripts/ELS.TestStatus.js" type="text/javascript"></script>
+    <script src="../Scripts/ELS.Utils.TimeSpan.js" type="text/javascript"></script>
+    <script src="../Scripts/ELS.Utils.DateTime.js" type="text/javascript"></script>
+    <script src="../Scripts/ELS.Utils.Dialogs.js" type="text/javascript"></script>
+    <script src="../Scripts/ELS.TestRunResults.js" type="text/javascript"></script>
+    <script type="text/javascript">
+        require.config({
+            "baseUrl": "/",
+            "flavor": ".min",
+            "paths": {
+                "Presentation/Scripts/TFS/": "../Scripts/Presentation/Scripts/TFS/",
+                "Presentation/Scripts/TFS/Generated/": "../Scripts/Presentation/Scripts/TFS/Generated/",
+                "Presentation/TestScripts/Resources/": "../Scripts/Presentation/TestScripts/Resources/",
+                "Diagnostics/Scripts/": "../Scripts/Diagnostics/Scripts/",
+            }
+        });
+    </script>
+</head>
+<body>
+   <div class="main-container">
+        <div class="main">
+            <div class="content-section">
+                <div class="hub-view explorer work-items-view triage-view">
+                    <div class="hub-content"></div>
+                </div>
+            </div>
+        </div>
+   </div>   
+</body>
+</html>

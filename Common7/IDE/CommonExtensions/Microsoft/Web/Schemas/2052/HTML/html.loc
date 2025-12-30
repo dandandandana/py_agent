@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<root>
+  <element id="100" url="http://www.w3.org/TR/html5/semantics.html#the-html-element">
+    The html element represents the root of an HTML document.
+  </element>
+  <element id="101" url="http://www.w3.org/TR/html5/semantics.html#the-head-element">
+    The head element represents a collection of metadata for the document. 
+    Head element must be the first element in an html element.
+  </element>
+  <element id="102" url="http://www.w3.org/TR/html5/semantics.html#the-title-element">
+    The title element represents the document's title or name. Authors should use titles that identify their 
+    documents even when they are used out of context, for example in a user's history or bookmarks, 
+    or in search results. The document's title is often different from its first heading, 
+    since the first heading does not have to stand alone when taken out of context.
+  </element>  
+</root>

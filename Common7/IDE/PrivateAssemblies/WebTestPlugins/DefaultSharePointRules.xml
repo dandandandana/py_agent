@@ -1,0 +1,1127 @@
+﻿<Rules>
+  <!-- ======================================================Configure Non Dynamic Parameter List===============================================================-->
+  <Rule Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.ConfigureNonDynamicParameters, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" Description="" DisplayName="">
+    <RuleParameters>
+      <RuleParameter Name="NonDynamicQueryStringParameters" Value="PageType,WOPISrc" />
+    </RuleParameters>
+  </Rule>
+  <!-- ======================================================Configure Always Dynamic Parameters rule===============================================================-->
+  <Rule Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.FindAndReplaceRule, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" Description="" DisplayName="">
+    <Condition FindOptions="FindOnly,FormPostName, QueryStringName">
+      <FindPattern>
+        <Pattern MatchUsing="Equals" String="__VIEWSTATE" IgnoreCase="False" />
+        <Pattern MatchUsing="Equals" String="__EVENTVALIDATION" IgnoreCase="False" />
+      </FindPattern>
+    </Condition>
+    <OnMatchAction Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.ConfigureAlwaysDynamicParameters, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" >
+    </OnMatchAction>
+  </Rule>
+
+  <!-- ======================================================Remove noise requests rule===============================================================-->
+  <Rule Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.FindAndReplaceRule, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" Description="" DisplayName="">
+    <Condition FindOptions="FindOnly,URL,DeleteMatchingRequest">
+      <URLFilters>
+        <Pattern MatchUsing="EndsWith" String="blank.gif" IgnoreCase="True" />
+        <Pattern MatchUsing="EndsWith" String="blank.htm" IgnoreCase="True" />
+        <Pattern MatchUsing="EndsWith" String="ScriptResx.ashx" IgnoreCase="True" />
+        <Pattern MatchUsing="EndsWith" String="commandui.ashx" IgnoreCase="True" />
+      </URLFilters>
+    </Condition>
+  </Rule>
+
+  <!-- ======================================================Sharepoint Error Text Validation rule===============================================================-->
+  <Rule Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.AddErrorTextValidationRule, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" Description="" DisplayName="">
+    <RuleParameters>
+      <RuleParameter Name="AddErrorValidationRule" Value="true" />
+      <RuleParameter Name="ErrorPatterns" Value="\[{&quot;Error&quot;:[^n];&quot;SharepointError&quot;;&quot;HasException&quot;:true" />
+      <RuleParameter Name="PassIfErrorTextFound" Value="false" />
+      <RuleParameter Name="UseRegex" Value="true" />
+      <RuleParameter Name="StopTestPattern" Value="" />
+      <RuleParameter Name="StopTestPassIfTextFound" Value="false" />
+      <RuleParameter Name="StopTestUseRegex" Value="false" />
+      <RuleParameter Name="SeperatorString" Value=";" />
+    </RuleParameters>
+  </Rule>
+
+  <!-- ======================================================Response URL Validation rule===============================================================-->
+  <Rule Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.AddValidateResponseUrlRule, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" Description="" DisplayName="">
+    <RuleParameters>
+      <RuleParameter Name="ValidationResponseUrlIgnoreCase" Value="true" />
+    </RuleParameters>
+  </Rule>
+
+  <!--======================================================= Fixup QueryStrings With GUID URL Encoding False================================================================-->
+  <Rule Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.FindAndReplaceRule, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" Description="" DisplayName="">
+    <Condition FindOptions="FindOnly,QueryStringValue">
+      <URLFilters>
+        <Pattern MatchUsing="EndsWith" String=".aspx" IgnoreCase="True" />
+        <Pattern MatchUsing="EndsWith" String=".ashx" IgnoreCase="True" />
+      </URLFilters>
+      <FindPattern>
+        <Pattern MatchUsing="Regex" String="[0-9a-fA-F]{8}[%]2[dD][0-9a-fA-F]{4}[%]2[dD][0-9a-fA-F]{4}[%]2[dD][0-9a-fA-F]{4}[%]2[dD][0-9a-fA-F]{12}" IgnoreCase="false" />
+        <Pattern MatchUsing="Regex" String="[%]7[dD][0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}[%]7[bB]" IgnoreCase="true" />
+        <Pattern MatchUsing="Regex" String="[0-9a-fA-F]{8}[%]5[fF][0-9a-fA-F]{4}[%]5[fF][0-9a-fA-F]{4}[%]5[fF][0-9a-fA-F]{4}[%]5[fF][0-9a-fA-F]{12}" IgnoreCase="false" />
+      </FindPattern>
+    </Condition>
+    <OnMatchAction Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.FixQueryStringsWithGuidsURLEncoded, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" >
+    </OnMatchAction>
+  </Rule>
+
+  <!--======================================================= Process Form Fields With Double Guids================================================================-->
+  <Rule Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.FindAndReplaceRule, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" Description="" DisplayName="">
+    <Condition FindOptions="FindOnly,FormPostName">
+      <URLFilters>
+        <Pattern MatchUsing="EndsWith" String=".aspx" IgnoreCase="True" />
+        <Pattern MatchUsing="EndsWith" String=".ashx" IgnoreCase="True" />
+      </URLFilters>
+      <FindPattern>
+        <Pattern MatchUsing="Regex" String="[$]g_[0-9a-fA-F]{8}_[0-9a-fA-F]{4}_[0-9a-fA-F]{4}_[0-9a-fA-F]{4}_[0-9a-fA-F]{12}[$][^\\s]*[0-9a-fA-F]{8}_[0-9a-fA-F]{4}_[0-9a-fA-F]{4}_[0-9a-fA-F]{4}_[0-9a-fA-F]{12}[^\\s]*[$]" IgnoreCase="false" />
+      </FindPattern>
+    </Condition>
+    <OnMatchAction Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.ProcessFormFieldsWithDoubleGuids, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" >
+      <!-- AddExtractRegexRuleForText uses following URLFilters and Condition to parameterize regex pattern with ContextParameterName -->
+      <Condition FindOptions="FormPostValue,FormPostName">
+        <URLFilters>
+          <Pattern MatchUsing="EndsWith" String=".aspx" IgnoreCase="True" />
+          <Pattern MatchUsing="EndsWith" String=".ashx" IgnoreCase="True" />
+        </URLFilters>
+      </Condition>
+      <RuleParameters>
+        <RuleParameter Name="RegexPattern" Value="[$]g_[0-9a-fA-F]{8}_[0-9a-fA-F]{4}_[0-9a-fA-F]{4}_[0-9a-fA-F]{4}_[0-9a-fA-F]{12}[^\\s]*([0-9a-fA-F]{8}_[0-9a-fA-F]{4}_[0-9a-fA-F]{4}_[0-9a-fA-F]{4}_[0-9a-fA-F]{12})[^\\s]*[$]" />
+        <RuleParameter Name="ContextParameterName" Value="GUID2" />
+      </RuleParameters>
+    </OnMatchAction>
+  </Rule>
+
+  <!--======================================================= Process Form Fields With MOSS Guids================================================================-->
+  <Rule Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.FindAndReplaceRule, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" Description="" DisplayName="">
+    <Condition FindOptions="FindOnly,FormPostName">
+      <URLFilters>
+        <Pattern MatchUsing="EndsWith" String=".aspx" IgnoreCase="True" />
+        <Pattern MatchUsing="EndsWith" String=".ashx" IgnoreCase="True" />
+      </URLFilters>
+      <FindPattern>
+        <Pattern MatchUsing="Regex" String="[$]m[$]g_[0-9a-fA-F]{8}_[0-9a-fA-F]{4}_[0-9a-fA-F]{4}_[0-9a-fA-F]{4}_[0-9a-fA-F]{12}[$]" IgnoreCase="true" />
+      </FindPattern>
+    </Condition>
+    <OnMatchAction Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.ProcessFormFieldsWithMOSSGuids, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" >
+      <RuleParameters>
+        <RuleParameter Name="GuidReplacement" Value="$m$g_{{GUID}}$" />
+      </RuleParameters>
+      <Condition FindOptions="SearchBackwards,CustomWebTestRequest">
+        <URLFilters>
+          <Pattern MatchUsing="EndsWith" String=".aspx" IgnoreCase="True" />
+          <Pattern MatchUsing="EndsWith" String=".ashx" IgnoreCase="True" />
+        </URLFilters>
+      </Condition>
+      <CustomCondition Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.IsMatch_ProcessFormFieldsWithMOSSGuids, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" >
+        <RuleParameters>
+          <RuleParameter Name="ContextParamName" Value="GUID" />
+          <RuleParameter Name="ListGuidStartsWith" Value="$m$g_" />
+          <RuleParameter Name="ListGuidEndsWith" Value="$" />
+          <RuleParameter Name="ListGuidEnabled" Value="true" />
+          <RuleParameter Name="ListGuidRequired" Value="true" />
+        </RuleParameters>
+      </CustomCondition>
+      <OnMatchAction Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.FindAndReplaceRule, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" >
+        <Condition FindOptions="FormPostName" ReplaceWith="$m$g_{{GUID}}$">
+          <URLFilters>
+            <Pattern MatchUsing="EndsWith" String=".aspx" IgnoreCase="True" />
+            <Pattern MatchUsing="EndsWith" String=".ashx" IgnoreCase="True" />
+          </URLFilters>
+          <FindPattern>
+            <Pattern MatchUsing="Regex" String="[$]m[$]g_[0-9a-fA-F]{8}_[0-9a-fA-F]{4}_[0-9a-fA-F]{4}_[0-9a-fA-F]{4}_[0-9a-fA-F]{12}[$]" IgnoreCase="true" />
+          </FindPattern>
+        </Condition>
+      </OnMatchAction>
+    </OnMatchAction>
+  </Rule>
+
+  <!--======================================================= Process UpLoad Ex ID================================================================-->
+  <Rule Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.FindAndReplaceRule, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" Description="" DisplayName="">
+    <Condition FindOptions="FindOnly,URL">
+      <FindPattern>
+        <Pattern MatchUsing="EndsWith" String="UploadEx.aspx" IgnoreCase="false" />
+      </FindPattern>
+    </Condition>
+    <OnMatchAction Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.ProcessUpLoadExID, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" >
+      <Condition FindOptions="QueryStringName,StringBody,FindOnly">
+        <URLFilters>
+          <Pattern MatchUsing="EndsWith" String=".aspx" IgnoreCase="True" />
+          <Pattern MatchUsing="EndsWith" String="ProcessQuery" IgnoreCase="True" />
+        </URLFilters>
+        <FindPattern>
+          <Pattern MatchUsing="Contains" String="Name=&quot;GetItemById&quot;" IgnoreCase="true" />
+          <Pattern MatchUsing="Equals" String="ID" IgnoreCase="true" />
+        </FindPattern>
+      </Condition>
+      <RuleParameters>
+        <RuleParameter Name="ContextParameterName" Value="UpLoadEx_ID" />
+        <RuleParameter Name="UploadExIdStartsWith" Value="\u0026ID=" />
+        <RuleParameter Name="UploadExIdEndsWith" Value="\u0026" />
+        <RuleParameter Name="MatchCase" Value="false" />
+        <RuleParameter Name="Required" Value="true" />
+      </RuleParameters>
+    </OnMatchAction>
+  </Rule>
+
+  <!--======================================================= Process_ListViewWebPart_ID_Values ================================================================-->
+  <Rule Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.FindAndReplaceRule, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" Description="" DisplayName="">
+    <Condition FindOptions="QueryStringName,FormPostName,StringBody,FindOnly">
+      <URLFilters>
+        <Pattern MatchUsing="EndsWith" String=".aspx" IgnoreCase="True" />
+        <Pattern MatchUsing="EndsWith" String=".ashx" IgnoreCase="True" />
+        <Pattern MatchUsing="EndsWith" String=".dll" IgnoreCase="True" />
+        <Pattern MatchUsing="EndsWith" String="ProcessQuery" IgnoreCase="True" />
+      </URLFilters>
+      <FindPattern>
+        <Pattern MatchUsing="Equals" String="ID" IgnoreCase="true" />
+        <Pattern MatchUsing="Contains" String="Name=&quot;GetItemById&quot;" IgnoreCase="true" />
+        <Pattern MatchUsing="Contains" String="Name=&quot;GetItemByStringId&quot;" IgnoreCase="true" />
+        <Pattern MatchUsing="Contains" String="ListItemId" IgnoreCase="true" />
+      </FindPattern>
+    </Condition>
+    <OnMatchAction Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.ProcessItemIDValues, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" >
+      <Condition FindOptions="SearchBackwards">
+      </Condition>
+      <CustomCondition Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.IsMatchProcessItemIdValues, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" >
+        <Rule Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.ProcessCalendarItem, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" Description="" DisplayName="">
+          <RuleParameters>
+            <RuleParameter Name="IgnoreUrls" Value="inplview.aspx" />
+          </RuleParameters>
+        </Rule>
+        <Rule Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.ProcessDocumentItem, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" Description="" DisplayName="">
+          <Condition FindOptions="QueryStringValue,FormPostValue,FindOnly">
+          </Condition>
+          <RuleParameters>
+            <RuleParameter Name="IgnoreUrls" Value="inplview.aspx" />
+            <RuleParameter Name="DocumentFilter" Value="*" />
+          </RuleParameters>
+        </Rule>
+        <Rule Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.ProcessListItem, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" Description="" DisplayName="">
+          <RuleParameters>
+            <RuleParameter Name="IgnoreUrls" Value="inplview.aspx" />
+          </RuleParameters>
+        </Rule>
+        <Rule Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.ProcessSocialAppItem, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" Description="" DisplayName="">
+          <RuleParameters>
+            <RuleParameter Name="IgnoreUrls" Value="inplview.aspx" />
+            <RuleParameter Name="AppIdStartsWith" Value="item:" />
+            <RuleParameter Name="AppIdEndsWith" Value="," />
+          </RuleParameters>
+        </Rule>
+        <!--=======================================================Process ItemId with pattern \\uoo26=12\\=========================================================================-->
+        <Rule Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.ProcessSocialAppItem, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" Description="" DisplayName="">
+          <RuleParameters>
+            <RuleParameter Name="IgnoreUrls" Value="inplview.aspx" />
+            <RuleParameter Name="AppIdStartsWith" Value="\\u0026ID=" />
+            <RuleParameter Name="AppIdEndsWith" Value="\\" />
+          </RuleParameters>
+        </Rule>
+        <Rule Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.ProcessSpecialItem, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" Description="" DisplayName="">
+          <RuleParameters>
+            <RuleParameter Name="IgnoreUrls" Value="inplview.aspx" />
+            <RuleParameter Name="IdPattern" Value="iid=&quot;[0-9]*," />
+            <RuleParameter Name="BoundStartsWith" Value="&lt;tr" />
+            <RuleParameter Name="BoundEndsWith" Value="/tr&gt;" />
+            <RuleParameter Name="SubStringStartsWith" Value="title=&quot;" />
+            <RuleParameter Name="SubStringEndsWith" Value="[&quot;|\r|\n]" />
+            <RuleParameter Name="Keystring" Value="&quot; onmousedown=&quot;return VerifyHref\\(this,&quot;" />
+            <RuleParameter Name="KeystringStartsWith" Value="iid=&quot;[0-9]*," />
+            <RuleParameter Name="KeystringEndsWith" Value="," />
+            <RuleParameter Name="UseRegex" Value="true" />
+            <RuleParameter Name="MatchCase" Value="false" />
+            <RuleParameter Name="UseFullKeyString" Value="false" />
+          </RuleParameters>
+        </Rule>
+        <Rule Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.ProcessSpecialItem, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" Description="" DisplayName="">
+          <RuleParameters>
+            <RuleParameter Name="IgnoreUrls" Value="inplview.aspx" />
+            <RuleParameter Name="IdPattern" Value="&quot;ID&quot;: &quot;" />
+            <RuleParameter Name="BoundStartsWith" Value="{" />
+            <RuleParameter Name="BoundEndsWith" Value="}" />
+            <RuleParameter Name="SubStringStartsWith" Value="&quot;DiscussionTitleLookup&quot;: &quot;" />
+            <RuleParameter Name="SubStringEndsWith" Value="&quot;" />
+            <RuleParameter Name="Keystring" Value="" />
+            <RuleParameter Name="KeystringStartsWith" Value="&quot;ID&quot;: &quot;" />
+            <RuleParameter Name="KeystringEndsWith" Value="&quot;" />
+            <RuleParameter Name="UseRegex" Value="true" />
+            <RuleParameter Name="MatchCase" Value="false" />
+            <RuleParameter Name="UseFullKeyString" Value="true" />
+          </RuleParameters>
+        </Rule>
+        <Rule Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.ProcessSpecialItem, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" Description="" DisplayName="">
+          <RuleParameters>
+            <RuleParameter Name="IgnoreUrls" Value="inplview.aspx" />
+            <RuleParameter Name="IdPattern" Value="&quot;ID&quot;: &quot;" />
+            <RuleParameter Name="BoundStartsWith" Value="{" />
+            <RuleParameter Name="BoundEndsWith" Value="}" />
+            <RuleParameter Name="SubStringStartsWith" Value="&quot;Title&quot;: &quot;" />
+            <RuleParameter Name="SubStringEndsWith" Value="&quot;" />
+            <RuleParameter Name="Keystring" Value="" />
+            <RuleParameter Name="KeystringStartsWith" Value="&quot;ID&quot;: &quot;" />
+            <RuleParameter Name="KeystringEndsWith" Value="&quot;" />
+            <RuleParameter Name="UseRegex" Value="false" />
+            <RuleParameter Name="MatchCase" Value="false" />
+            <RuleParameter Name="UseFullKeyString" Value="false" />
+          </RuleParameters>
+        </Rule>
+        <Rule Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.ProcessSpecialItem, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" Description="" DisplayName="">
+          <RuleParameters>
+            <RuleParameter Name="IgnoreUrls" Value="inplview.aspx" />
+            <RuleParameter Name="IdPattern" Value="&quot;ID&quot;: &quot;" />
+            <RuleParameter Name="BoundStartsWith" Value="{" />
+            <RuleParameter Name="BoundEndsWith" Value="}" />
+            <RuleParameter Name="SubStringStartsWith" Value="&quot;FileLeafRef&quot;: &quot;" />
+            <RuleParameter Name="SubStringEndsWith" Value="&quot;" />
+            <RuleParameter Name="Keystring" Value="" />
+            <RuleParameter Name="KeystringStartsWith" Value="&quot;ID&quot;: &quot;" />
+            <RuleParameter Name="KeystringEndsWith" Value="&quot;" />
+            <RuleParameter Name="UseRegex" Value="false" />
+            <RuleParameter Name="MatchCase" Value="false" />
+            <RuleParameter Name="UseFullKeyString" Value="false" />
+          </RuleParameters>
+        </Rule>
+      </CustomCondition>
+      <OnMatchAction Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.FindAndReplaceRule, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" >
+        <Condition FindOptions="QueryStringName,FindOnly">
+          <FindPattern>
+            <Pattern MatchUsing="Contains" String="obj" IgnoreCase="true" />
+            <Pattern MatchUsing="Equals" String="ID" IgnoreCase="true" />
+          </FindPattern>
+        </Condition>
+        <OnMatchAction Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.OnMatchIDQueryStringsGoingForward, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" >
+          <RuleParameters>
+            <RuleParameter Name="id" Value="ID" />
+            <RuleParameter Name="Obj" Value="obj" />
+            <RuleParameter Name="PossibleListIdNames" Value="List,listName,ListID" />
+          </RuleParameters>
+        </OnMatchAction>
+      </OnMatchAction>
+      <RuleParameters>
+        <RuleParameter Name="ContextParameterName" Value="ItemID_" />
+        <RuleParameter Name="PossibleListIdNames" Value="List,listName,ListID" />
+      </RuleParameters>
+    </OnMatchAction>
+  </Rule>
+  <!--======================================================= Process List Schema Version================================================================-->
+  <Rule Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.FindAndReplaceRule, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" Description="" DisplayName="">
+    <Condition FindOptions="FindOnly,FormPostName">
+      <URLFilters>
+        <Pattern MatchUsing="EndsWith" String=".aspx" IgnoreCase="True" />
+        <Pattern MatchUsing="EndsWith" String=".ashx" IgnoreCase="True" />
+      </URLFilters>
+      <FindPattern>
+        <Pattern MatchUsing="Regex" String="_ListSchemaVersion_[{][0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}[}]" IgnoreCase="true" />
+      </FindPattern>
+    </Condition>
+    <OnMatchAction Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.ProcessListSchemaVersion, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" >
+      <Condition FindOptions="SearchBackwards,ResponseBodyString">
+      </Condition>
+      <RuleParameters>
+        <RuleParameter Name="ListSchemaValueParamName" Value="ListSchemaVersionValue" />
+        <RuleParameter Name="ListSchemaNameParamName" Value="ListSchemaVersionName" />
+        <RuleParameter Name="HiddenFormFieldStart" Value="&lt;input type=&quot;hidden&quot; name=&quot;" />
+        <RuleParameter Name="HiddenFormFieldEnd" Value="&quot;" />
+        <RuleParameter Name="KeyString" Value="name=&quot;_ListSchemaVersion_{" />
+        <RuleParameter Name="LeftBound" Value="&lt;input" />
+        <RuleParameter Name="RightBound" Value="&gt;" />
+        <RuleParameter Name="ValueSubstringStartsWith" Value="value=&quot;" />
+        <RuleParameter Name="NameSubstringStartsWith" Value="id=&quot;" />
+        <RuleParameter Name="SubstringEndsWith" Value="&quot;" />
+      </RuleParameters>
+    </OnMatchAction>
+  </Rule>
+
+  <!--=======================================================List and View Id rules start================================================================-->
+  <Rule Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.FindAndReplaceRule, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" Description="" DisplayName="">
+    <Condition FindOptions="FindOnly,FormPostName,QueryStringName">
+      <FindPattern>
+        <Pattern MatchUsing="EndsWith" String="List" IgnoreCase="True" />
+        <Pattern MatchUsing="EndsWith" String="listName" IgnoreCase="True" />
+        <Pattern MatchUsing="EndsWith" String="ListID" IgnoreCase="True" />
+      </FindPattern>
+    </Condition>
+    <OnMatchAction Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.ProcessListIdAndViewIdAction, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" Description="" DisplayName="">
+      <RuleParameters>
+        <RuleParameter Name="ContextParameterName" Value="ListID" />
+        <RuleParameter Name="ScriptFieldName" Value="ListName" />
+        <RuleParameter Name="ScriptStartTag" Value="&lt;script "/>
+        <RuleParameter Name="ScriptEndTag" Value="&lt;/script&gt;" />
+        <RuleParameter Name="ScriptFieldPrefix" Value="ctx." />
+        <RuleParameter Name="DeltaBoundary" Value="-deltaboundary-" />
+        <RuleParameter Name="ListTitleField" Value="ctx.ListTitle" />
+        <RuleParameter Name="PageListIdStartsWith1" Value="pageListId:&quot;" />
+        <RuleParameter Name="PageListIdTagEndsWith1" Value="&quot;" />
+        <RuleParameter Name="PageListIdStartsWith2" Value="pageListId:&quot;{" />
+        <RuleParameter Name="PageListIdTagEndsWith2" Value="}&quot;" />
+        <RuleParameter Name="SubfieldStartsWith1" Value="&quot;" />
+        <RuleParameter Name="SubfieldEndsWith1" Value="&quot;" />
+        <RuleParameter Name="SubfieldStartsWith2" Value="&quot;{" />
+        <RuleParameter Name="SubfieldEndsWith2" Value="}&quot;" />
+      </RuleParameters>
+    </OnMatchAction>
+  </Rule>
+
+  <Rule Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.FindAndReplaceRule, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" Description="" DisplayName="">
+    <Condition FindOptions="FindOnly,FormPostName,QueryStringName">
+      <FindPattern>
+        <Pattern MatchUsing="EndsWith" String="View" IgnoreCase="True" />
+        <Pattern MatchUsing="EndsWith" String="viewName" IgnoreCase="True" />
+        <Pattern MatchUsing="EndsWith" String="ViewID" IgnoreCase="True" />
+      </FindPattern>
+    </Condition>
+    <OnMatchAction Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.ProcessListIdAndViewIdAction, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" Description="" DisplayName="">
+      <RuleParameters>
+        <RuleParameter Name="ContextParameterName" Value="ViewID" />
+        <RuleParameter Name="ScriptFieldName" Value="view" />
+        <RuleParameter Name="ScriptStartTag" Value="&lt;script "/>
+        <RuleParameter Name="ScriptEndTag" Value="&lt;/script&gt;" />
+        <RuleParameter Name="ScriptFieldPrefix" Value="ctx." />
+        <RuleParameter Name="DeltaBoundary" Value="-deltaboundary-" />
+        <RuleParameter Name="ListTitleField" Value="ctx.ListTitle" />
+        <RuleParameter Name="PageListIdStartsWith1" Value="pageListId:&quot;" />
+        <RuleParameter Name="PageListIdTagEndsWith1" Value="&quot;" />
+        <RuleParameter Name="PageListIdStartsWith2" Value="pageListId:&quot;{" />
+        <RuleParameter Name="PageListIdTagEndsWith2" Value="}&quot;" />
+        <RuleParameter Name="SubfieldStartsWith1" Value="&quot;" />
+        <RuleParameter Name="SubfieldEndsWith1" Value="&quot;" />
+        <RuleParameter Name="SubfieldStartsWith2" Value="&quot;{" />
+        <RuleParameter Name="SubfieldEndsWith2" Value="}&quot;" />
+      </RuleParameters>
+    </OnMatchAction>
+  </Rule>
+  <!--=======================================================Process Guids================================================================-->
+  <Rule Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.FindAndReplaceRule, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" Description="" DisplayName="">
+    <Condition FindOptions="FindOnly,QueryStringValue">
+      <URLFilters>
+        <Pattern IgnoreCase="True" String=".aspx" MatchUsing="EndsWith"/>
+        <Pattern IgnoreCase="True" String=".ashx" MatchUsing="EndsWith"/>
+      </URLFilters>
+      <FindPattern>
+        <Pattern IgnoreCase="True" String="[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}" MatchUsing="Regex"/>
+        <Pattern IgnoreCase="True" String="[0-9a-fA-F]{8}[%]2[dD][0-9a-fA-F]{4}[%]2[dD][0-9a-fA-F]{4}[%]2[dD][0-9a-fA-F]{4}[%]2[dD][0-9a-fA-F]{12}" MatchUsing="Regex"/>
+        <Pattern IgnoreCase="True" String="[{][0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}[}]" MatchUsing="Regex"/>
+        <Pattern IgnoreCase="True" String="[%]7[dD][0-9a-fA-F]{8}[%]2[dD][0-9a-fA-F]{4}[%]2[dD][0-9a-fA-F]{4}[%]2[dD][0-9a-fA-F]{4}[%]2[dD][0-9a-fA-F]{12}[%]7[bB]" MatchUsing="Regex"/>
+        <Pattern IgnoreCase="True" String="[0-9a-fA-F]{8}_[0-9a-fA-F]{4}_[0-9a-fA-F]{4}_[0-9a-fA-F]{4}_[0-9a-fA-F]{12}" MatchUsing="Regex"/>
+        <Pattern IgnoreCase="True" String="[0-9a-fA-F]{8}[%]5[fF][0-9a-fA-F]{4}[%]5[fF][0-9a-fA-F]{4}[%]5[fF][0-9a-fA-F]{4}[%]5[fF][0-9a-fA-F]{12}" MatchUsing="Regex"/>
+      </FindPattern>
+    </Condition>
+    <OnMatchAction Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.ProcessQueryStringsWithGuids, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+      <RuleParameters>
+        <RuleParameter Name="ContextParamNameView" Value="ViewId" />
+        <RuleParameter Name="ViewStartsWith" Value="viewId: &#39;" />
+        <RuleParameter Name="ViewEndsWith" Value="&#39;" />
+        <RuleParameter Name="ContextParamNameWebpart" Value="WebPartId" />
+        <RuleParameter Name="WebpartStartsWithPrefix" Value="_spWebPartComponents[&quot;" />
+        <RuleParameter Name="WebpartStartsWithSuffix" Value="&quot;].initPageComponentScript = &quot;SP.Ribbon.WebPartComponent.fetchListViewWebPartPageComponent\u0028\u0027" />
+        <RuleParameter Name="WebpartEndsWith" Value="\u0027" />
+      </RuleParameters>
+    </OnMatchAction>
+  </Rule>
+
+  <Rule Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.FindAndReplaceRule, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" Description="" DisplayName="">
+    <Condition FindOptions="FindOnly,FormPostValue">
+      <URLFilters>
+        <Pattern IgnoreCase="True" String=".aspx" MatchUsing="EndsWith"/>
+        <Pattern IgnoreCase="True" String=".ashx" MatchUsing="EndsWith"/>
+      </URLFilters>
+      <FindPattern>
+        <Pattern IgnoreCase="True" String="[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}" MatchUsing="Regex"/>
+        <Pattern IgnoreCase="True" String="[{][0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}[}]" MatchUsing="Regex"/>
+      </FindPattern>
+    </Condition>
+    <OnMatchAction Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.ProcessFormPostValuesWithGuids, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+      <RuleParameters>
+        <RuleParameter Name="ContextParamNameView" Value="viewName" />
+        <RuleParameter Name="ViewStartsWith" Value=".storageId=&quot;" />
+        <RuleParameter Name="ViewEndsWith" Value="&quot;" />
+        <RuleParameter Name="ContextParamNameWebpart" Value="dataSourceId" />
+        <RuleParameter Name="WebpartStartsWith" Value="WebPartID=&quot;" />
+        <RuleParameter Name="WebpartEndsWith" Value="&quot;" />
+      </RuleParameters>
+    </OnMatchAction>
+  </Rule>
+  <!--=======================================================Paramaterize x-request-header================================================================-->
+  <Rule Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.FindAndReplaceRule, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" Description="" DisplayName="">
+    <Condition FindOptions="FindOnly,HeaderName">
+      <FindPattern>
+        <Pattern IgnoreCase="True" String="x-requestdigest" MatchUsing="Equals"/>
+      </FindPattern>
+    </Condition>
+    <OnMatchAction Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.ProcessXRequestHeaders, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+      <RuleParameters>
+        <RuleParameter Name="ContextParamName" Value="__REQUESTDIGEST" />
+        <RuleParameter Name="HeaderName" Value="x-requestdigest" />
+        <RuleParameter Name="HeaderPattern" Value="&lt;input type=&quot;hidden&quot; name=&quot;__REQUESTDIGEST&quot;" />
+      </RuleParameters>
+    </OnMatchAction>
+  </Rule>
+
+
+  <Rule Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.AddNestedContextParametersResolveRequestPluginRule, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" Description="" DisplayName="">
+  </Rule>
+
+  <Rule Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.IgnoreHttpStatusCodeErrorsForHeadRequestRule, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" Description="" DisplayName="">
+  </Rule>
+
+  <Rule Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.FindAndReplaceRule, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" Description="" DisplayName="">
+    <Condition FindOptions="FindOnly, CustomWebTestRequest">
+    </Condition>
+    <CustomCondition Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.FileUploadParameterization, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" >
+      <RuleParameters>
+        <RuleParameter Name="GenerateUniqueName" Value="true" />
+        <RuleParameter Name="UseGuids" Value="true" />
+      </RuleParameters>
+    </CustomCondition>
+  </Rule>
+
+  <Rule Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.FindAndReplaceRule, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" Description="" DisplayName="">
+    <Condition FindOptions="FindOnly, StringBody, QueryStringValue">
+      <URLFilters>
+        <Pattern MatchUsing="Contains" String="DynamicGridContent" IgnoreCase="True" />
+        <Pattern MatchUsing="Contains" String="EwaInternalWebService" IgnoreCase="True" />
+      </URLFilters>
+      <FindPattern>
+        <Pattern MatchUsing="Contains" String="SessionId" />
+        <Pattern MatchUsing="Contains" String="PermissionFlagsHash" />
+      </FindPattern>
+    </Condition>
+    <OnMatchAction Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.SessionParameterization, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" >
+      <RuleParameters>
+        <RuleParameter Name="SessionId" Value="SessionId" />
+        <RuleParameter Name="PermissionFlagsHash" Value="PermissionFlagsHash" />
+        <RuleParameter Name="SessionIdContextParamNamePrefix" Value="SessionId_" />
+        <RuleParameter Name="PermissionFlagsHashContextParamNamePrefix" Value="PermissionFlagsHash_" />
+        <RuleParameter Name="EncodedStringPrefix" Value="UrlEncoded" />
+        <RuleParameter Name="SessionIdPattern" Value="SessionId%22%3A%22(.*?)%22%2C%22" />
+        <RuleParameter Name="PermissionFlagsHashPattern" Value="PermissionFlagsHash%22%3A%22(.*?)%22%2C%22" />
+      </RuleParameters>
+    </OnMatchAction>
+  </Rule>
+
+  <!--=======================================================Workflow rules Start=========================================================================-->
+
+  <!-- Handles parameterization of dynamic values present in StringBody in workflow postback Requests -->
+  <Rule Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.FindAndReplaceRule, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" Description="" DisplayName="">
+    <Condition FindOptions="FindOnly, StringBody">
+      <URLFilters>
+        <Pattern MatchUsing="EndsWith" String="Postback.FormServer.aspx" IgnoreCase="True" />
+      </URLFilters>
+      <FindPattern>
+        <Pattern MatchUsing="Regex" String=";([0-9a-fA-F]{32}_[0-9a-fA-F]{32});" />
+      </FindPattern>
+    </Condition>
+    <OnMatchAction Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.HandleParamtersForWorkflow, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" >
+      <RuleParameters>
+        <RuleParameter Name="ContextParamRoot" Value="WorkflowParameter" />
+        <RuleParameter Name="RegexPatternInRequest0" Value=";[0-9a-fA-F]{32}_[0-9a-fA-F]{32};(.+?);" />
+        <RuleParameter Name="RegexPatternInResponse0" Value=",&quot;[0-9a-fA-F]{32}_[0-9a-fA-F]{32}&quot;,&quot;(.+?)&quot;," />
+        <RuleParameter Name="RegexPatternInRequest1" Value=";([0-9a-fA-F]{32}_[0-9a-fA-F]{32});" />
+        <RuleParameter Name="RegexPatternInResponse1" Value=",&quot;([0-9a-fA-F]{32}_[0-9a-fA-F]{32})&quot;," />
+        <RuleParameter Name="RegexPatternInRequest2" Value=".+;(.+?==\|.+?) " />
+        <RuleParameter Name="RegexPatternInResponse2" Value=",&quot;([^&quot;]*==\\|[^&quot;]*)&quot;" />
+      </RuleParameters>
+    </OnMatchAction>
+  </Rule>
+
+  <!-- Handles parameterization of dynamic values present in FormPost values in workflow postback Requests -->
+  <Rule Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.FindAndReplaceRule, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" Description="" DisplayName="">
+    <Condition FindOptions="FindOnly,FormPostName">
+      <URLFilters>
+        <Pattern MatchUsing="EndsWith" String="WrkTaskIP.aspx" IgnoreCase="True" />
+        <Pattern MatchUsing="EndsWith" String="WrkflIP.aspx" IgnoreCase="True" />
+      </URLFilters>
+      <FindPattern>
+        <Pattern MatchUsing="Contains" String="ctl00_PlaceHolderMain_XmlFormControl__EventLog" />
+      </FindPattern>
+    </Condition>
+    <OnMatchAction Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.HandleParamtersForWorkflow, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" >
+      <Condition FindOptions="FindOnly,FormPostName">
+        <URLFilters>
+          <Pattern MatchUsing="EndsWith" String=".aspx" IgnoreCase="True" />
+        </URLFilters>
+      </Condition>
+      <RuleParameters>
+        <RuleParameter Name="ContextParamRoot" Value="WorkflowParameter" />
+        <RuleParameter Name="RegexPatternInRequest0" Value=";[0-9a-fA-F]{32}_[0-9a-fA-F]{32};(.+?);" />
+        <RuleParameter Name="RegexPatternInResponse0" Value=",&quot;[0-9a-fA-F]{32}_[0-9a-fA-F]{32}&quot;,&quot;(.+?)&quot;," />
+        <RuleParameter Name="RegexPatternInRequest1" Value=";([0-9a-fA-F]{32}_[0-9a-fA-F]{32});" />
+        <RuleParameter Name="RegexPatternInResponse1" Value=",&quot;([0-9a-fA-F]{32}_[0-9a-fA-F]{32})&quot;," />
+        <RuleParameter Name="RegexPatternInRequest2" Value=".+;(.+?==\\|.+?) " />
+        <RuleParameter Name="RegexPatternInResponse2" Value=",&quot;([^&quot;]*==\\|[^&quot;]*)&quot;" />
+      </RuleParameters>
+    </OnMatchAction>
+  </Rule>
+
+  <!-- Handles parameterization of TaskList and History List values present in FormPost values in workflow postback Requests -->
+  <Rule Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.FindAndReplaceRule, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" Description="" DisplayName="">
+    <Condition FindOptions="FindOnly,FormPostName">
+      <URLFilters>
+        <Pattern MatchUsing="EndsWith" String=".aspx" IgnoreCase="True" />
+      </URLFilters>
+      <FindPattern>
+        <Pattern MatchUsing="Equals" String="TaskList" />
+        <Pattern MatchUsing="Equals" String="HistoryList" />
+      </FindPattern>
+    </Condition>
+    <OnMatchAction Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.ParameterizeFormPostParamterValueWithExtractTextViaKeyString, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" >
+      <Condition FindOptions="FindOnly,FormPostName">
+        <URLFilters>
+          <Pattern MatchUsing="EndsWith" String="Addwrkfl.aspx" IgnoreCase="True" />
+        </URLFilters>
+      </Condition>
+
+      <RuleParameters>
+        <RuleParameter Name="LeftBounds" Value="&lt;option" />
+        <RuleParameter Name="RightBounds" Value="/option&gt;" />
+        <RuleParameter Name="SubStringStartsWith" Value="value=&quot;" />
+        <RuleParameter Name="SubStringEndsWith" Value="&quot;" />
+        <RuleParameter Name="KeyStringStartsWith" Value="&gt;" />
+        <RuleParameter Name="KeyStringEndsWith" Value="&lt;" />
+      </RuleParameters>
+    </OnMatchAction>
+  </Rule>
+
+  <!-- Handles parameterization of WorkflowInstanceID  -->
+  <Rule Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.FindAndReplaceRule, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" Description="" DisplayName="">
+    <Condition FindOptions="FindOnly, QueryStringName">
+      <URLFilters>
+        <Pattern MatchUsing="EndsWith" String=".aspx" IgnoreCase="True" />
+      </URLFilters>
+      <FindPattern>
+        <Pattern MatchUsing="Equals" String="WorkflowInstanceID" />
+      </FindPattern>
+    </Condition>
+    <OnMatchAction Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.ParameterizeQueryStringValueWithExtractText2, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" >
+
+      <RuleParameters>
+        <RuleParameter Name="HandleUrlEncoding" Value="true" />
+      </RuleParameters>
+    </OnMatchAction>
+  </Rule>
+
+  <!-- Handles parameterization of data and time parameters  -->
+  <Rule Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.FindAndReplaceRule, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" Description="" DisplayName="">
+    <Condition FindOptions="FindOnly, QueryStringName">
+      <URLFilters>
+        <Pattern MatchUsing="EndsWith" String="ScriptResource.axd" IgnoreCase="True" />
+        <Pattern MatchUsing="EndsWith" String="WebResource.axd" IgnoreCase="True" />
+      </URLFilters>
+      <FindPattern>
+        <Pattern MatchUsing="Equals" String="d" />
+        <Pattern MatchUsing="Equals" String="t" />
+      </FindPattern>
+    </Condition>
+    <OnMatchAction Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.ParameterizeQueryStringValueWithExtractText, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" >
+    </OnMatchAction>
+  </Rule>
+
+  <!-- Handles parameterization of TemplateId parameter  -->
+  <Rule Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.FindAndReplaceRule, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" Description="" DisplayName="">
+    <Condition FindOptions="FindOnly, QueryStringName">
+      <URLFilters>
+        <Pattern MatchUsing="EndsWith" String="WrkflIP.aspx" IgnoreCase="True" />
+      </URLFilters>
+      <FindPattern>
+        <Pattern MatchUsing="Equals" String="TemplateID" />
+      </FindPattern>
+    </Condition>
+    <OnMatchAction Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.ParameterizeQueryStringValueWithExtractText, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" >
+    </OnMatchAction>
+  </Rule>
+
+  <!--=======================================================Parameterize Headers=========================================================================-->
+
+  <Rule Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.FindAndReplaceRule, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" Description="" DisplayName="">
+    <Condition FindOptions="FindOnly, HeaderName">
+      <FindPattern>
+        <Pattern MatchUsing="Contains" String="x-key" />
+        <Pattern MatchUsing="Contains" String="pragma" />
+      </FindPattern>
+    </Condition>
+    <OnMatchAction Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.ParameterizeHeadersWithExtractText, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" >
+      <Condition FindOptions="FindOnly,FormPostName">
+        <URLFilters>
+          <Pattern MatchUsing="EndsWith" String=".aspx" IgnoreCase="True" />
+        </URLFilters>
+      </Condition>
+      <RuleParameters>
+        <RuleParameter Name="ContextParamRoot" Value="HeaderContextParam-" />
+      </RuleParameters>
+    </OnMatchAction>
+  </Rule>
+
+  <!--=======================================================ProcessExcelDocuments=========================================================================-->
+  <Rule Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.FindAndReplaceRule, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" Description="" DisplayName="">
+    <Condition FindOptions="FindOnly, StringBody">
+      <FindPattern>
+        <Pattern MatchUsing="Contains" String="OpenWorkbook" />
+        <Pattern MatchUsing="Contains" String="encryptedWorkbookUri" />
+      </FindPattern>
+    </Condition>
+    <OnMatchAction Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.ProcessExcelDocuments, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" >
+      <Condition FindOptions="FindOnly,FormPostName">
+        <URLFilters>
+          <Pattern MatchUsing="EndsWith" String="xlviewer.aspx" IgnoreCase="True" />
+        </URLFilters>
+      </Condition>
+      <RuleParameters>
+        <RuleParameter Name="ContextParamRoot" Value="XLSParam_" />
+      </RuleParameters>
+    </OnMatchAction>
+  </Rule>
+
+  <Rule Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.FindAndReplaceRule, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" Description="" DisplayName="">
+    <Condition FindOptions="FindOnly, QueryStringName">
+      <FindPattern>
+        <Pattern MatchUsing="Equals" String="d" />
+      </FindPattern>
+    </Condition>
+    <OnMatchAction Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.ProcessPowerPointAndOneNoteDocuments, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" >
+      <RuleParameters>
+        <RuleParameter Name="ContextParamRoot" Value="PPTParam_" />
+        <RuleParameter Name="KeyString" Value="&lt;iframe id=" />
+        <RuleParameter Name="LeftBounds" Value="&lt;div style=" />
+        <RuleParameter Name="RightBounds" Value="&lt;/iframe&gt;" />
+        <RuleParameter Name="SubStringStartsWith" Value="[?&amp;]d=" />
+        <RuleParameter Name="SubStringEndsWith" Value="&amp;source" />
+      </RuleParameters>
+    </OnMatchAction>
+  </Rule>
+  <!--=======================================================Process PowerPoint and one Note Documents=========================================================================-->
+  <Rule Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.FindAndReplaceRule, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" Description="" DisplayName="">
+    <Condition FindOptions="FindOnly, StringBody">
+      <FindPattern>
+        <Pattern MatchUsing="Contains" String="&amp;z=" />
+      </FindPattern>
+    </Condition>
+    <OnMatchAction Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.ProcessPowerPointAndOneNoteDocuments, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" >
+      <RuleParameters>
+        <RuleParameter Name="ContextParamRoot" Value="PPTParam_" />
+        <RuleParameter Name="KeyString" Value="&lt;iframe id=" />
+        <RuleParameter Name="LeftBounds" Value="&lt;div style= " />
+        <RuleParameter Name="RightBounds" Value="&lt;/iframe&gt;" />
+        <RuleParameter Name="SubStringStartsWith" Value="[?&amp;]d=" />
+        <RuleParameter Name="SubStringEndsWith" Value="&amp;source" />
+      </RuleParameters>
+    </OnMatchAction>
+  </Rule>
+  <!--=======================================================Process OWS Hidden Version in StringBody=========================================================================-->
+  <Rule Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.FindAndReplaceRule, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" Description="" DisplayName="">
+    <Condition FindOptions="FindOnly, StringBody">
+      <URLFilters>
+        <Pattern MatchUsing="Contains" String="ProcessQuery" IgnoreCase="True" />
+      </URLFilters>
+      <FindPattern>
+        <Pattern MatchUsing="Contains" String="owshiddenversion" />
+      </FindPattern>
+    </Condition>
+    <OnMatchAction Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.ParameterizeStringBodyWithExtractText, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" >
+      <RuleParameters>
+        <RuleParameter Name="ContextParamRoot" Value="OWSHiddenVersion_" />
+        <RuleParameter Name="NodeXPath" Value="//*[text()=&#39;owshiddenversion&#39;]" />
+        <RuleParameter Name="AttributeName" Value="FieldValue" />
+        <RuleParameter Name="StartsWith" Value="{&quot;owshiddenversion&quot;:" />
+        <RuleParameter Name="EndsWith" Value="," />
+      </RuleParameters>
+    </OnMatchAction>
+  </Rule>
+  <!--=======================================================Process OWS Hidden Version in FormPost Value=========================================================================-->
+  <Rule Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.FindAndReplaceRule, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" Description="" DisplayName="">
+    <Condition FindOptions="FindOnly, FormPostName">
+      <URLFilters>
+        <Pattern MatchUsing="EndsWith" String="EditForm.aspx" IgnoreCase="True" />
+      </URLFilters>
+      <FindPattern>
+        <Pattern MatchUsing="Contains" String="owshiddenversion" />
+      </FindPattern>
+    </Condition>
+    <OnMatchAction Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.ParameterizeValueWithExtractText, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" >
+      <RuleParameters>
+        <RuleParameter Name="ContextParamRoot" Value="OWSHiddenVersion_" />
+        <RuleParameter Name="StartsWith" Value="{&quot;owshiddenversion&quot;:" />
+        <RuleParameter Name="EndsWith" Value="," />
+      </RuleParameters>
+    </OnMatchAction>
+  </Rule>
+  <!--=======================================================Process OWS Hidden Version in FormPost Value(different pattern)=========================================================================-->
+  <Rule Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.FindAndReplaceRule, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" Description="" DisplayName="">
+    <Condition FindOptions="FindOnly, FormPostName">
+      <URLFilters>
+        <Pattern MatchUsing="EndsWith" String="EditForm.aspx" IgnoreCase="True" />
+      </URLFilters>
+      <FindPattern>
+        <Pattern MatchUsing="Contains" String="owshiddenversion" />
+      </FindPattern>
+    </Condition>
+    <OnMatchAction Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.ParameterizeValueWithExtractText, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" >
+      <RuleParameters>
+        <RuleParameter Name="ContextParamRoot" Value="OWSHiddenVersion_" />
+        <RuleParameter Name="StartsWith" Value="owshiddenversion&quot; value=&quot;" />
+        <RuleParameter Name="EndsWith" Value="&quot;" />
+      </RuleParameters>
+    </OnMatchAction>
+  </Rule>
+  <!--=======================================================Process File lead ref in StringBody=========================================================================-->
+  <Rule Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.FindAndReplaceRule, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" Description="" DisplayName="">
+    <Condition FindOptions="FindOnly, StringBody">
+      <URLFilters>
+        <Pattern MatchUsing="Contains" String="ProcessQuery" IgnoreCase="True" />
+      </URLFilters>
+      <FindPattern>
+        <Pattern MatchUsing="Contains" String="FileLeafRef" />
+      </FindPattern>
+    </Condition>
+    <OnMatchAction Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.ParameterizeStringBodyWithExtractText, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" >
+      <RuleParameters>
+        <RuleParameter Name="ContextParamRoot" Value="FileLeafRef_" />
+        <RuleParameter Name="NodeXPath" Value="//*[text()=&#39;FileLeafRef&#39;]" />
+        <RuleParameter Name="AttributeName" Value="FieldValue" />
+        <RuleParameter Name="StartsWith" Value="&quot;FileLeafRef&quot;:" />
+        <RuleParameter Name="EndsWith" Value="," />
+      </RuleParameters>
+    </OnMatchAction>
+  </Rule>
+  <!--=======================================================Process FileUpload VariableName=========================================================================-->
+  <Rule Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.FindAndReplaceRule, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" Description="" DisplayName="">
+    <Condition FindOptions="FindOnly, FormPostName">
+      <URLFilters>
+        <Pattern MatchUsing="EndsWith" String="EditForm.aspx" IgnoreCase="True" />
+      </URLFilters>
+      <FindPattern>
+        <Pattern MatchUsing="EndsWith" String="FileLeafRef" />
+      </FindPattern>
+    </Condition>
+    <OnMatchAction Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.ParameterizeValueWithExtractText, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" >
+      <RuleParameters>
+        <RuleParameter Name="ContextParamRoot" Value="FileLeafRef_" />
+        <RuleParameter Name="StartsWith" Value="&quot;FileLeafRef&quot;:&quot;" />
+        <RuleParameter Name="EndsWith" Value="&quot;" />
+      </RuleParameters>
+    </OnMatchAction>
+  </Rule>
+  <!--=======================================================Process ContentType Field=========================================================================-->
+  <Rule Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.FindAndReplaceRule, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" Description="" DisplayName="">
+    <Condition FindOptions="FindOnly, FormPostName">
+      <URLFilters>
+        <Pattern MatchUsing="EndsWith" String="EditForm.aspx" IgnoreCase="True" />
+      </URLFilters>
+      <FindPattern>
+        <Pattern MatchUsing="Contains" String="ContentTypeChoice" />
+      </FindPattern>
+    </Condition>
+    <OnMatchAction Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.ParameterizeValueWithExtractText, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" >
+      <RuleParameters>
+        <RuleParameter Name="ContextParamRoot" Value="ContentType_" />
+        <RuleParameter Name="StartsWith" Value="&quot;ItemContentTypeId&quot;:&quot;" />
+        <RuleParameter Name="EndsWith" Value="&quot;" />
+      </RuleParameters>
+    </OnMatchAction>
+  </Rule>
+  <!--==================================================Process Moss control guids in form post name and values=====================================================================-->
+  <Rule Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.FindAndReplaceRule, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" Description="" DisplayName="">
+    <Condition FindOptions="FormPostName, FormPostValue, FindOnly">
+      <URLFilters>
+        <Pattern MatchUsing="EndsWith" String="EditForm.aspx" IgnoreCase="True" />
+        <Pattern MatchUsing="EndsWith" String="NewForm.aspx" IgnoreCase="True" />
+        <Pattern MatchUsing="EndsWith" String="DispForm.aspx" IgnoreCase="True" />
+      </URLFilters>
+      <FindPattern>
+        <Pattern MatchUsing="Regex" String="[$]g_([0-9a-fA-F]{8}_[0-9a-fA-F]{4}_[0-9a-fA-F]{4}_[0-9a-fA-F]{4}_[0-9a-fA-F]{12})[$]" />
+      </FindPattern>
+    </Condition>
+    <OnMatchAction Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.ParameterizeValueWithExtractRegex, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" >
+      <Condition FindOptions="FormPostName, FormPostValue">
+      </Condition>
+      <RuleParameters>
+        <RuleParameter Name="ContextParamRoot" Value="CONTROL_GUID" />
+        <RuleParameter Name="PatternInResponse" Value="_g_([0-9a-fA-F]{8}_[0-9a-fA-F]{4}_[0-9a-fA-F]{4}_[0-9a-fA-F]{4}_[0-9a-fA-F]{12})_ctl" />
+      </RuleParameters>
+    </OnMatchAction>
+  </Rule>
+  <!--==================================================Process and parameterize access_token and access_token_ttl=====================================================================-->
+  <Rule Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.FindAndReplaceRule, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" Description="" DisplayName="">
+    <Condition FindOptions="FindOnly, FormPostName, QueryStringName">
+      <FindPattern>
+        <Pattern MatchUsing="Contains" String="access_token" />
+        <Pattern MatchUsing="Contains" String="access_token_ttl" />
+      </FindPattern>
+    </Condition>
+    <OnMatchAction Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.ParameterizeAccessToken, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" >
+      <RuleParameters>
+        <RuleParameter Name="ContextParamRoot" Value="AccessToken-" />
+      </RuleParameters>
+    </OnMatchAction>
+  </Rule>
+  <!--==================================================Process item Id in SP 2013 App requests with JSON Response=====================================================================-->
+  <Rule Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.FindAndReplaceRule, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" Description="" DisplayName="">
+    <Condition FindOptions="URL">
+      <FindPattern>
+        <Pattern MatchUsing="Regex" String="getbyTitle\(.*?\)/items\((\d+)\)" IgnoreCase="True" />
+        <Pattern MatchUsing="Regex" String="Lists\(.*?\)/items\((\d+)\)" IgnoreCase="True" />
+      </FindPattern>
+    </Condition>
+    <OnMatchAction Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.ParameterizeAppItemIdWithExtractViaKeyString, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" >
+      <Condition>
+        <URLFilters>
+          <Pattern MatchUsing="Regex" String="/getbytitle\(.*?\)/items" IgnoreCase="True" />
+        </URLFilters>
+      </Condition>
+      <RuleParameters>
+        <RuleParameter Name="ContextParamRoot" Value="AppItemId" />
+        <RuleParameter Name="KeyString" Value="&quot;ID&quot;:" />
+        <RuleParameter Name="LeftBounds" Value="ListItem&quot;}" />
+        <RuleParameter Name="RightBounds" Value="}" />
+        <RuleParameter Name="SubStringStartsWith" Value="&quot;ID&quot;:" />
+        <RuleParameter Name="SubStringEndsWith" Value="," />
+        <RuleParameter Name="ItemIndex" Value="-1" />
+      </RuleParameters>
+    </OnMatchAction>
+  </Rule>
+  <!--==================================================Process ETags in SP 2013 App requests with JSON Response=====================================================================-->
+  <Rule Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.FindAndReplaceRule, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" Description="" DisplayName="">
+    <Condition FindOptions="HeaderName,URL">
+      <URLFilters>
+        <Pattern MatchUsing="Regex" String="Lists\(.*?\)/items\((.*?)\)" IgnoreCase="True" />
+      </URLFilters>
+      <FindPattern>
+        <Pattern MatchUsing="Equals" String="IF-MATCH" />
+      </FindPattern>
+    </Condition>
+    <OnMatchAction Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.ParameterizeETagWithExtractViaKeyString, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" >
+      <Condition>
+        <URLFilters>
+          <Pattern MatchUsing="Regex" String="/getbytitle\(.*?\)/items" IgnoreCase="True" />
+        </URLFilters>
+      </Condition>
+      <RuleParameters>
+        <RuleParameter Name="ContextParamRoot" Value="ETag_" />
+        <RuleParameter Name="KeyString" Value="&quot;etag&quot;:" />
+        <RuleParameter Name="LeftBounds" Value="&quot;," />
+        <RuleParameter Name="RightBounds" Value="}" />
+        <RuleParameter Name="SubStringStartsWith" Value="&quot;etag&quot;:" />
+        <RuleParameter Name="SubStringEndsWith" Value="," />
+        <RuleParameter Name="UseJSEncoding" Value="true" />
+      </RuleParameters>
+    </OnMatchAction>
+  </Rule>
+  <!--==================================================Process List Guids in SP 2013 App requests Urls=====================================================================-->
+  <Rule Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.FindAndReplaceRule, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" Description="" DisplayName="">
+    <Condition FindOptions="URL,FindOnly">
+      <FindPattern>
+        <Pattern MatchUsing="Regex" String="Lists\(guid&#39;([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})&#39;\)/Items\(.*?\)" IgnoreCase="True" />
+      </FindPattern>
+    </Condition>
+    <OnMatchAction Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.ParameterizeListGuidWithExtractViaKeyString, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" >
+      <Condition>
+        <URLFilters>
+          <Pattern MatchUsing="Regex" String="/getbytitle\(.*?\)/items" IgnoreCase="True" />
+        </URLFilters>
+      </Condition>
+      <RuleParameters>
+        <RuleParameter Name="ContextParamRoot" Value="ListGuid_" />
+        <RuleParameter Name="KeyString" Value="guid&#39;" />
+        <RuleParameter Name="LeftBounds" Value="&quot;uri&quot;:" />
+        <RuleParameter Name="RightBounds" Value="&quot;" />
+        <RuleParameter Name="SubStringStartsWith" Value="Lists(guid&#39;" />
+        <RuleParameter Name="SubStringEndsWith" Value="&#39;" />
+      </RuleParameters>
+    </OnMatchAction>
+  </Rule>
+  <!--================================================== Parameterize WOPISrc =====================================================================-->
+  <Rule Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.FindAndReplaceRule, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" Description="" DisplayName="">
+    <Condition FindOptions="FindOnly, QueryStringName">
+      <FindPattern>
+        <Pattern MatchUsing="Equals" String="WOPISrc" />
+      </FindPattern>
+    </Condition>
+    <OnMatchAction Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.WopiSrcParameterization, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" >
+      <RuleParameters>
+        <RuleParameter Name="WopiSrc" Value="WOPISrc" />
+        <RuleParameter Name="WopiSrcPattern" Value="([^&amp;]*|[^&amp;]*&amp;)" />
+        <RuleParameter Name="ContextParamRoot" Value="WOPISrc_" />
+      </RuleParameters>
+    </OnMatchAction>
+  </Rule>
+  <!--==================================================Process Instance Id in SP 2013 App =====================================================================-->
+  <Rule Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.FindAndReplaceRule, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" Description="" DisplayName="">
+    <Condition FindOptions="FindOnly, QueryStringName">
+      <URLFilters>
+        <Pattern MatchUsing="EndsWith" String="appredirect.aspx" IgnoreCase="True" />
+      </URLFilters>
+      <FindPattern>
+        <Pattern MatchUsing="Contains" String="instance_id" />
+      </FindPattern>
+    </Condition>
+    <OnMatchAction Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.ParameterizeUsingExtractTextOnKey, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" >
+      <Condition FindOptions="QueryStringValue,FormPostValue,StringBody,HeaderValue">
+      </Condition>
+      <RuleParameters>
+        <RuleParameter Name="ContextParameterName" Value="AppInstanceId_" />
+        <RuleParameter Name="BoundStartsWith" Value="&lt;li" />
+        <RuleParameter Name="BoundEndsWith" Value="&lt;/li&gt;" />
+        <RuleParameter Name="KeystringStartsWith" Value="&lt;span class=&quot;menu-item-text&quot;&gt;" />
+        <RuleParameter Name="KeystringEndsWith" Value="&lt;/span&gt;" />
+        <RuleParameter Name="SubStringStartsWith" Value="instance_id=" />
+        <RuleParameter Name="SubStringEndsWith" Value="&quot;" />
+        <RuleParameter Name="UseRegex" Value="false" />
+        <RuleParameter Name="MatchCase" Value="false" />
+      </RuleParameters>
+    </OnMatchAction>
+  </Rule>
+  <!-- ======================================================Parameterize AppIDs ===============================================================-->
+  <Rule Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.FindAndReplaceRule, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" Description="" DisplayName="">
+    <Condition FindOptions="FindOnly, URL">
+      <FindPattern>
+        <Pattern MatchUsing="Regex" String="app-([0-9a-fA-F]{14})" />
+      </FindPattern>
+    </Condition>
+    <OnMatchAction Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.ParameterizeAppId, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" >
+      <RuleParameters>
+        <RuleParameter Name="AppContextParamRoot" Value="AppId_" />
+        <RuleParameter Name="AppIdPrefix" Value="app-" />
+        <RuleParameter Name="AppIdPattern" Value="([0-9a-fA-F]{14})" />
+      </RuleParameters>
+    </OnMatchAction>
+  </Rule>
+  <!--================================================== Handle Social scenarios for posting images =====================================================================-->
+  <Rule Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.FindAndReplaceRule, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" Description="" DisplayName="">
+    <Condition FindOptions="FindOnly, StringBody">
+      <URLFilters>
+        <Pattern MatchUsing="EndsWith" String="ProcessQuery" IgnoreCase="True" />
+      </URLFilters>
+      <FindPattern>
+        <Pattern MatchUsing="XPath" String="/ns:Request/ns:Actions/ns:Method[@Name=&quot;CreatePost&quot;]/ns:Parameters/ns:Parameter[@TypeId]/ns:Property/ns:Property[@Name=&quot;PreviewUri&quot;]" />
+      </FindPattern>
+    </Condition>
+    <OnMatchAction Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.HandleSocialImagePost, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" >
+      <RuleParameters>
+        <RuleParameter Name="ContextParamRoot" Value="UploadParams_" />
+        <RuleParameter Name="KeyStartsWith" Value="key=&#39;" />
+        <RuleParameter Name="KeyEndsWith" Value="&#39;" />
+      </RuleParameters>
+    </OnMatchAction>
+  </Rule>
+  <Rule Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.FindAndReplaceRule, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" Description="" DisplayName="">
+    <Condition FindOptions="FindOnly, StringBody">
+      <URLFilters>
+        <Pattern MatchUsing="EndsWith" String="ProcessQuery" IgnoreCase="True" />
+      </URLFilters>
+      <FindPattern>
+        <Pattern MatchUsing="XPath" String="/ns:Request/ns:Actions/ns:Method[@Name=&quot;CreatePost&quot;]/ns:Parameters/ns:Parameter[@TypeId]/ns:Property/ns:Property[@Name=&quot;PreviewUri&quot;]" />
+      </FindPattern>
+    </Condition>
+    <OnMatchAction Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.HandleSocialImagePost, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" >
+      <RuleParameters>
+        <RuleParameter Name="ContextParamRoot" Value="UploadParams_" />
+        <RuleParameter Name="KeyStartsWith" Value="iv=&#39;" />
+        <RuleParameter Name="KeyEndsWith" Value="&#39;" />
+      </RuleParameters>
+    </OnMatchAction>
+  </Rule>
+  <Rule Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.FindAndReplaceRule, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" Description="" DisplayName="">
+    <Condition FindOptions="FindOnly, StringBody">
+      <URLFilters>
+        <Pattern MatchUsing="EndsWith" String="ProcessQuery" IgnoreCase="True" />
+      </URLFilters>
+      <FindPattern>
+        <Pattern MatchUsing="XPath" String="/ns:Request/ns:Actions/ns:Method[@Name=&quot;CreatePost&quot;]/ns:Parameters/ns:Parameter[@TypeId]/ns:Property/ns:Property[@Name=&quot;Uri&quot;]" />
+      </FindPattern>
+    </Condition>
+    <OnMatchAction Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.HandleSocialImagePost, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" >
+      <RuleParameters>
+        <RuleParameter Name="ContextParamRoot" Value="UploadParams_" />
+        <RuleParameter Name="KeyStartsWith" Value="key=" />
+        <RuleParameter Name="KeyEndsWith" Value="&amp;amp;iv" />
+      </RuleParameters>
+    </OnMatchAction>
+  </Rule>
+  <Rule Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.FindAndReplaceRule, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" Description="" DisplayName="">
+    <Condition FindOptions="FindOnly, StringBody">
+      <URLFilters>
+        <Pattern MatchUsing="EndsWith" String="ProcessQuery" IgnoreCase="True" />
+      </URLFilters>
+      <FindPattern>
+        <Pattern MatchUsing="XPath" String="/ns:Request/ns:Actions/ns:Method[@Name=&quot;CreatePost&quot;]/ns:Parameters/ns:Parameter[@TypeId]/ns:Property/ns:Property[@Name=&quot;Uri&quot;]" />
+      </FindPattern>
+    </Condition>
+    <OnMatchAction Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.HandleSocialImagePost, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" >
+      <RuleParameters>
+        <RuleParameter Name="ContextParamRoot" Value="UploadParams_" />
+        <RuleParameter Name="KeyStartsWith" Value="iv=" />
+        <RuleParameter Name="KeyEndsWith" Value="$" />
+      </RuleParameters>
+    </OnMatchAction>
+  </Rule>
+  <!--================================================== Handle Social scenario of deleting a post =====================================================================-->
+  <Rule Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.FindAndReplaceRule, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" Description="" DisplayName="">
+    <Condition FindOptions="FindOnly, StringBody">
+      <URLFilters>
+        <Pattern MatchUsing="EndsWith" String="ProcessQuery" IgnoreCase="True" />
+      </URLFilters>
+      <FindPattern>
+        <Pattern MatchUsing="XPath" String="/ns:Request/ns:Actions/ns:Method[@Name=&quot;DeletePost&quot;]/ns:Parameters/ns:Parameter[@Type=&quot;String&quot;]" />
+      </FindPattern>
+    </Condition>
+    <OnMatchAction Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.HandleDeletePost, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" >
+      <RuleParameters>
+        <RuleParameter Name="ContextParamRoot" Value="PostID_" />
+        <RuleParameter Name="LeftBounds" Value="RootPost" />
+        <RuleParameter Name="RightBounds" Value="&quot;SP.Social.SocialPostActorInfo&quot;" />
+        <RuleParameter Name="SubStringStartsWith" Value="&quot;Id&quot;:&quot;" />
+        <RuleParameter Name="SubStringEndsWith" Value="&quot;" />
+        <RuleParameter Name="KeyString" Value="&quot;SP.Social.SocialPost&quot;" />
+      </RuleParameters>
+    </OnMatchAction>
+  </Rule>
+  <!-- =================================================Parameterize Url Encoded Document Names. Must run before Parameterization of SiteNames Rule =========================================================-->
+  <Rule RunAfterDynamicParameterDetection="True" Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.FindAndReplaceRule, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" Description="" DisplayName="" >
+    <Condition FindOptions="FindOnly, QueryStringName">
+      <FindPattern>
+        <Pattern MatchUsing="Equals" String="SourceUrl" IgnoreCase="false" />
+      </FindPattern>
+    </Condition>
+    <OnMatchAction Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.ParameterizeUrlEncodedDocumentNames, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" >
+      <RuleParameters>
+        <RuleParameter Name="ContextParamRoot" Value="Document_" />
+      </RuleParameters>
+    </OnMatchAction>
+  </Rule>
+  <!-- ======================================================Parameterize SiteNames ===============================================================-->
+  <Rule RunAfterDynamicParameterDetection="True" Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.ParameterizeSiteNames, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" Description="" DisplayName="" >
+    <RuleParameters>
+      <RuleParameter Name="ContextParamRoot" Value="SiteName" />
+    </RuleParameters>
+  </Rule>
+
+  <Rule Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.FindAndReplaceRule, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" Description="" DisplayName="">
+    <Condition FindOptions="FindOnly, QueryStringName">
+      <FindPattern>
+        <Pattern MatchUsing="Equals" String="WOPISrc" />
+      </FindPattern>
+    </Condition>
+    <OnMatchAction Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.WopiSrcParameterization, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" >
+      <RuleParameters>
+        <RuleParameter Name="WopiSrc" Value="WOPISrc" />
+        <RuleParameter Name="WopiSrcPattern" Value="([^&amp;]*|[^&amp;]*&amp;)" />
+        <RuleParameter Name="ContextParamRoot" Value="WOPISrc_" />
+      </RuleParameters>
+    </OnMatchAction>
+  </Rule>
+  <!--=======================================================Process Request Digest in Header value in case it has not been paremterrized after the dynamic paramter detection step=========================================================================-->
+  <Rule RunAfterDynamicParameterDetection="True" Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.FindAndReplaceRule, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" Description="" DisplayName="">
+    <Condition FindOptions="FindOnly, HeaderName">
+      <FindPattern>
+        <Pattern MatchUsing="Contains" String="X-RequestDigest" />
+      </FindPattern>
+    </Condition>
+    <OnMatchAction Classname="Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin.Rules.ParameterizeValueWithExtractText, Microsoft.VisualStudio.QualityTools.WebTest.SharePointPlugin, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" >
+      <RuleParameters>
+        <RuleParameter Name="ContextParamRoot" Value="__REQUESTDIGEST" />
+        <RuleParameter Name="StartsWith" Value="__REQUESTDIGEST|" />
+        <RuleParameter Name="EndsWith" Value="|" />
+      </RuleParameters>
+    </OnMatchAction>
+  </Rule>
+</Rules>

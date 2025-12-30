@@ -1,0 +1,9 @@
+﻿[$RootKey$\RuntimeConfiguration\dependentAssembly\codeBase\{C0502367-D918-429C-9716-1880E220178F}]
+"Name"="Microsoft.VisualStudio.CodeSense.ReferencesProvider"
+"PublicKeyToken"="b03f5f7f11d50a3a"
+"Culture"="neutral"
+"Version"="12.0.0.0"
+"CodeBase"="$PackageFolder$\Microsoft.VisualStudio.CodeSense.ReferencesProvider.dll"
+
+[$RootKey$\BindingPaths\{23B231EF-070B-43FF-B134-C707F734422C}]
+"$PackageFolder$"=""

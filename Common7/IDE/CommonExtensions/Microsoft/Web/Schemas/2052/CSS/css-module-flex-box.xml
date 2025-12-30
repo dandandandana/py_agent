@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Visual Studio 2012: http://microsoft.com/visualstudio
+Some portions are "Copyright© 2012 World Wide Web Consortium, 
+(Massachusetts Institute of Technology, European Research Consortium for Informatics and Mathematics, Keio University), 
+All Rights Reserved" and are included "AS IS" under the W3C® Software License [http://www.w3.org/Consortium/Legal/2002/copyright-software-20021231].
+-->
+<CssModule name="Flexible Box Layout" standard-reference="http://www.w3.org/TR/css3-flexbox/" status="CR" pub-date="2012-09-18">
+
+  <CssPropertyValue type="flexdirections">
+    <entry value="row"/>
+    <entry value="row-reverse"/>
+    <entry value="column"/>
+    <entry value="column-reverse"/>
+  </CssPropertyValue>
+
+  <CssPropertyValue type="flexwraps">
+    <entry _locID="flex-wrap_nowrap" _locAttrData="description" value="nowrap" description="弹性框为单线条。cross-start 方向等效于当前书写模式的“start”或“before”方向，以位于横轴上的方向为准，并且 cross-end 方向是 cross-start 的反方向。"/>
+    <entry _locID="flex-pack_wrap" _locAttrData="description" value="wrap" description="弹性框为多线条。cross-start 方向等效于当前书写模式的“start”或“before”方向，以位于横轴上的方向为准，并且 cross-end 方向是 cross-start 的反方向。"/>
+    <entry _locID="flex-pack_wrap-reverse" _locAttrData="description" value="wrap-reverse" description="与“wrap”相同，只不过将交换 cross-start 和 cross-end 方向。"/>
+  </CssPropertyValue>
+
+  <CssProperty _locID="align-content" _locAttrData="description" version="3.0" browsers="IE11,O12.1" restriction="enum" syntax="p { $(name): flex-start; }" description="当横轴中有多余空间时在弹性容器内对齐弹性容器的行，类似于“justify-content”在主轴中对齐单个的项目。" standard-reference="http://www.w3.org/TR/css3-flexbox/#align-content">
+
+    <entry value="flex-start"/>
+    <entry value="flex-end"/>
+    <entry value="center"/>
+    <entry value="space-between"/>
+    <entry value="space-around"/>
+    <entry value="stretch"/>
+  </CssProperty>
+
+  <CssProperty _locID="align-items" _locAttrData="description" version="3.0" browsers="IE11,O12.1" restriction="enum" syntax="p { $(name): flex-start; }" description="弹性项目可以在弹性容器的当前行的横轴中对齐，类似于“justify-content”，但方向为垂直方向。" standard-reference="http://www.w3.org/TR/css3-flexbox/#align-items">
+
+    <entry value="flex-start"/>
+    <entry value="flex-end"/>
+    <entry value="center"/>
+    <entry value="baseline"/>
+    <entry value="stretch"/>
+  </CssProperty>
+
+  <CssProperty _locID="align-self" _locAttrData="description" version="3.0" browsers="IE11,O12.1" restriction="enum" syntax="p { $(name): flex-start; }" description="弹性项目可以在弹性容器的当前行的横轴中对齐，类似于“justify-content”，但方向为垂直方向。" standard-reference="http://www.w3.org/TR/css3-flexbox/#align-items">
+
+    <entry value="auto"/>
+    <entry value="flex-start"/>
+    <entry value="flex-end"/>
+    <entry value="center"/>
+    <entry value="baseline"/>
+    <entry value="stretch"/>
+  </CssProperty>
+
+  <CssProperty _locID="display">
+    <entry value="flexbox" browsers="IE11,O12.1"/>
+    <entry value="inline-flexbox" browsers="IE11,O12.1"/>
+  </CssProperty>
+
+  <CssProperty _locID="flex-basis" _locAttrData="description" version="3.0" browsers="IE11,O12.1" restriction="length, number, percentage" syntax="p { $(name): 30%; }" description="“flex-basis”属性设置弹性基础。负长度值无效。" standard-reference="http://www.w3.org/TR/css3-flexbox/#flex-basis-propdef">
+
+    <entry value="auto"/>
+  </CssProperty>
+
+  <CssProperty _locID="flex-direction" _locAttrData="description" version="3.0" browsers="IE11,O12.1" type="flexdirections" restriction="enum" syntax="div { $(name): column; }" description="指定弹性框项目在弹性框中的放置方式。" standard-reference="http://www.w3.org/TR/css3-flexbox/#flex-direction"/>
+
+  <CssProperty _locID="flex-flow" _locAttrData="description" version="3.0" browsers="IE11,O12.1" type="flexwraps, flexdirections" restriction="enum" syntax="div { $(name): column wrap; }" description="指定 flexbox 项目在 flexbox 中的放置方式。" standard-reference="http://www.w3.org/TR/css3-flexbox/#flex-flow"/>
+
+  <CssProperty _locID="flex-grow" _locAttrData="description" version="3.0" browsers="IE11,O12.1" restriction="number" syntax="p { $(name): 4; }" description="“flex-grow”属性设置弹性增长因子。负数无效。" standard-reference="http://www.w3.org/TR/css3-flexbox/#flex-grow"/>
+
+  <CssProperty _locID="flex-shrink" _locAttrData="description" version="3.0" browsers="IE11,O12.1" restriction="number" syntax="p { $(name): 4; }" description="“flex-shrink”属性设置弹性收缩因子。负数无效。" standard-reference="http://www.w3.org/TR/css3-flexbox/#flex-shrink"/>
+
+  <CssProperty _locID="flex" _locAttrData="description" version="3.0" browsers="IE11,O12.1" restriction="length, number, percentage" syntax="p { $(name): 0 1 auto; }" description="指定弹性长度的组成:弹性增长因子和弹性收缩因子，以及弹性基础。" standard-reference="http://www.w3.org/TR/css3-flexbox/#flex">
+
+    <entry value="auto"/>
+    <entry value="none"/>
+  </CssProperty>
+
+  <CssProperty _locID="flex-wrap" _locAttrData="description" version="3.0" browsers="IE11,O12.1" type="flexwraps" restriction="enum" syntax="div { $(name): nowrap; }" description="控制弹性框是单线条还是多线条以及横轴的方向，这将影响新线条的堆叠方向以及“flex-align”、“flex-item-align”和“flex-line-pack”属性的含义。" standard-reference="http://www.w3.org/TR/css3-flexbox/#flex-wrap"/>
+
+  <CssProperty _locID="justify-content" _locAttrData="description" version="3.0" browsers="IE11,O12.1" restriction="enum" syntax="p { $(name): flex-start; }" description="当横轴中有多余空间时在弹性容器内对齐弹性容器的行，类似于“justify-content”在主轴中对齐单个的项目。" standard-reference="http://www.w3.org/TR/css3-flexbox/#align-content">
+
+    <entry value="flex-start"/>
+    <entry value="flex-end"/>
+    <entry value="center"/>
+    <entry value="space-between"/>
+    <entry value="space-around"/>
+  </CssProperty>
+
+  <CssProperty _locID="order" _locAttrData="description" version="3.0" browsers="IE11,O12.1" restriction="enum" syntax="p { $(name): -1; }" description="通过将弹性项目分配给序号组，控制这些项目出现在其弹性容器内的顺序。" standard-reference="http://www.w3.org/TR/css3-flexbox/#order"/>
+
+</CssModule>

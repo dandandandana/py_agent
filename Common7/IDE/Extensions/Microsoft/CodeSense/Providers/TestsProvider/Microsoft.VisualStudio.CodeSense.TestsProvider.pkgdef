@@ -1,0 +1,9 @@
+﻿[$RootKey$\RuntimeConfiguration\dependentAssembly\codeBase\{E4787F4F-6B74-4E80-A480-56178EBCEF11}]
+"Name"="Microsoft.VisualStudio.CodeSense.TestsProvider"
+"PublicKeyToken"="b03f5f7f11d50a3a"
+"Culture"="neutral"
+"Version"="12.0.0.0"
+"CodeBase"="$PackageFolder$\Microsoft.VisualStudio.CodeSense.TestsProvider.dll"
+
+[$RootKey$\BindingPaths\{1D1A0E03-B094-4753-A6B7-7C6255F10F92}]
+"$PackageFolder$"=""

@@ -1,0 +1,98 @@
+﻿
+.BPT-Toolbar {
+    width: 100%;
+    color: TRANSPARENT; /*[{plugin-color}]*/
+    background-color: TRANSPARENT; /*[{f12-toolbar-background-color}]*/
+    border-bottom: 1px solid TRANSPARENT; /*[1px solid {plugin-treeview-content-inactive-selected-background-color}]*/
+    display: -ms-grid;
+    padding-top: 1px;
+    padding-bottom: 2px;
+    -ms-grid-rows: auto;
+    -ms-grid-columns: 1fr auto;
+    cursor: default;
+}
+
+    .BPT-Toolbar > .BPT-ToolbarContents {
+        -ms-grid-column: 1;
+        margin-top: 1px;
+        padding-left: 14px;
+    }
+
+        .BPT-Toolbar > .BPT-ToolbarContents > .buttons {
+            display: inline-block;
+            margin-right: 10px;
+            white-space: nowrap;
+        }
+
+        .BPT-Toolbar > .BPT-ToolbarContents > .BPT-ToolTitle {
+            font-family: "Segoe UI", Arial, sans-serif; /*[{plugin-font-family} , Arial, sans-serif]*/
+            font-size: 20px;
+            font-weight: 200;
+            padding-right: 42px;
+            line-height: 29px;
+        }
+
+        .BPT-Toolbar > .BPT-ToolbarContents > .shellButtonSpacer {
+            display: inline-block;
+            float: right;
+            height: 29px;
+            width: 0; /* 0 is replaced during 'hostinfochanged' events */
+        }
+
+/* Hide the tool title in VS but not in F12 */
+.BPT-ToolTitle {
+    display: none;
+}
+
+html.hostedF12 .BPT-ToolTitle {
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.iconShell_18x18 {
+    background-color: transparent;
+    border: 1px solid transparent;
+    height: 18px;
+    width: 18px;
+    margin-left: 8px;
+}
+
+.iconShell_24x24 {
+    background-color: transparent;
+    border: 1px solid transparent;
+    height: 24px;
+    width: 24px;
+}
+
+.iconShell_33x24 {
+    background-color: transparent;
+    border: 1px solid transparent;
+    height: 24px;
+    width: 33px;
+}
+
+.icon_14x14 {
+    background-position: 0px 0px;
+    background-repeat: no-repeat;
+    background-size: 16px 48px;
+    height: 16px;
+    width: 16px;
+}
+
+.icon_16x16 {
+    background-position: 0px 0px;
+    background-repeat: no-repeat;
+    background-size: 18px 54px;
+    height: 18px;
+    margin: 3px 0px 0px 3px;
+    width: 18px;
+}
+
+.icon_25x16 {
+    background-position: 0px 0px;
+    background-repeat: no-repeat;
+    background-size: 27px 90px;
+    height: 18px;
+    margin: 3px 0px 0px 3px;
+    width: 27px;
+}

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CodeSnippets xmlns="http://schemas.microsoft.com/VisualStudio/2005/CodeSnippet">
+	<CodeSnippet Format="1.0.0">
+		<Header>
+			<Title>添加 RoutedCommand 注册</Title>
+			<Author>Microsoft Corporation</Author>
+			<Description>添加注册 RoutedCommand 的代码。</Description>
+			<Shortcut>wpfrc</Shortcut>
+			<SnippetTypes>
+				<SnippetType>Expansion</SnippetType>
+			</SnippetTypes>
+		</Header>
+		<Snippet>
+     		<Declarations>
+				<Literal>
+					<ID>commandName</ID>
+					<ToolTip>替换为 RoutedCommand 的名称。</ToolTip>
+					<Default>Routed1</Default>
+				</Literal>
+         <Object>
+          <ID>ownertype</ID>
+          <Type>Control</Type>
+          <ToolTip>替换为此代码段要添加到的类的名称。</ToolTip>
+          <Default>Window1</Default>
+        </Object>
+			</Declarations>
+			<Code Language="VB">
+				<![CDATA[
+          Public Shared ReadOnly $commandName$Command As RoutedCommand = _
+                                 New RoutedCommand("$commandName$", _
+                                 GetType($ownerType$))
+                                 ]]>
+			</Code>
+		</Snippet>
+	</CodeSnippet>
+</CodeSnippets>

@@ -1,0 +1,15 @@
+﻿.BPT-Events-EventName {
+	color:#FF0000;                  /* [{plugin-font-editor-html-attribute-name-color}] */
+ 	-ms-grid-column: 2;
+}
+
+.BPT-Events-Function-Name {
+    float: left;
+    width: 160px;
+}
+
+.BPT-Events-Location {
+    float: left;
+    margin-left: 10px;
+}
+

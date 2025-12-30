@@ -1,0 +1,2322 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<doc>
+  <assembly>
+    <name>Microsoft.VisualStudio.TestTools.WindowsStore.UITesting</name>
+  </assembly>
+  <members>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.Gesture">
+      <summary> 包含执行的连续笔势静态方法。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Gesture.DoubleTap(Microsoft.VisualStudio.TestTools.UITest.Input.Point)">
+      <summary>执行一个双重非常接头操作。</summary>
+      <param name="screenCoordinates">在二进制文件非常接头笔势将执行屏幕的坐标。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Gesture.DoubleTap(Microsoft.VisualStudio.TestTools.UITesting.UITestControl)">
+      <summary> 执行一个双重非常接头操作。</summary>
+      <param name="control">控件在哪些二进制文件非常接头笔势将执行。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Gesture.DoubleTap(Microsoft.VisualStudio.TestTools.UITesting.UITestControl,Microsoft.VisualStudio.TestTools.UITest.Input.Point)">
+      <summary>执行一个双重非常接头操作。</summary>
+      <param name="control">控件在哪些二进制文件非常接头笔势将执行。</param>
+      <param name="relativeCoordinates">相对于控件坐标的点，二进制文件非常接头笔势将执行。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Gesture.Flick(Microsoft.VisualStudio.TestTools.UITest.Input.Point,System.Int32,Microsoft.VisualStudio.TestTools.UITesting.UITestGestureDirection,System.Int32)">
+      <summary>执行与快速移动到该方向上拖动手指要导致快速滚动的灯光进行操作。</summary>
+      <param name="startPoint">点在小的笔势是出自的屏幕。</param>
+      <param name="flickLength">光源进行操作的长度 (以像素为单位)。</param>
+      <param name="flickDirection">光源进行操作的说明 (up/down//右侧)。</param>
+      <param name="durationInMilliseconds">光源进行操作的时间 (以毫秒为单位)。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Gesture.Flick(Microsoft.VisualStudio.TestTools.UITest.Input.Point,System.Int32,System.Double,System.Int32)">
+      <summary>执行与快速移动到该方向上拖动手指要导致快速滚动的灯光进行操作。</summary>
+      <param name="startPoint">点在小的笔势是出自的屏幕。</param>
+      <param name="flickLength">光源进行操作的长度 (以像素为单位)。</param>
+      <param name="directionInDegrees">以度为单位的笔势笔势的方向。值放在之间 [0,360]</param>
+      <param name="durationInMilliseconds">光源调用的持续时间 (以毫秒为单位)。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Gesture.Flick(Microsoft.VisualStudio.TestTools.UITesting.UITestControl,Microsoft.VisualStudio.TestTools.UITest.Input.Point,System.Int32,Microsoft.VisualStudio.TestTools.UITesting.UITestGestureDirection,System.Int32)">
+      <summary>执行与快速移动到该方向上拖动手指要导致快速滚动的灯光进行操作。</summary>
+      <param name="control">光源调用操作将执行的控件。</param>
+      <param name="flickLength">光源进行操作的长度 (以像素为单位)。</param>
+      <param name="flickDirection">光源进行操作的说明 (up/down//右侧)。</param>
+      <param name="durationInMilliseconds">光源进行操作的时间 (以毫秒为单位)。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Gesture.Flick(Microsoft.VisualStudio.TestTools.UITesting.UITestControl,Microsoft.VisualStudio.TestTools.UITest.Input.Point,System.Int32,System.Double,System.Int32)">
+      <summary>执行与快速移动到该方向上拖动手指要导致快速滚动的灯光进行操作。</summary>
+      <param name="control">光源调用操作将执行的控件。</param>
+      <param name="flickLength">光源进行操作的长度 (以像素为单位)。</param>
+      <param name="directionInDegrees">以度为单位的笔势笔势的方向。值放在之间 [0,360]</param>
+      <param name="durationInMilliseconds">光源进行操作的时间 (以毫秒为单位)。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Gesture.Pinch(Microsoft.VisualStudio.TestTools.UITest.Input.Point,Microsoft.VisualStudio.TestTools.UITest.Input.Point,System.UInt32)">
+      <summary>象对交互的三种类型的基本使用的双字节手势：光学缩放，调整和语义缩放。</summary>
+      <param name="point1">在用户将两个手指之一执行收缩手势屏幕的点。</param>
+      <param name="point2">在用户将第二个手指执行收缩手势屏幕的点。</param>
+      <param name="distanceToMove">每个手指朝着相互距离 (以像素为单位)。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Gesture.Pinch(Microsoft.VisualStudio.TestTools.UITesting.UITestControl,Microsoft.VisualStudio.TestTools.UITest.Input.Point,Microsoft.VisualStudio.TestTools.UITest.Input.Point,System.UInt32)">
+      <summary>象对交互的三种类型的基本使用的双字节手势：光学缩放，调整和语义缩放。</summary>
+      <param name="control">缩小手势将执行的控件。</param>
+      <param name="distanceToMove">每个手指朝着相互距离 (以像素为单位)。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Gesture.PressAndHold(Microsoft.VisualStudio.TestTools.UITest.Input.Point)">
+      <summary>执行一次按并保留主要与活动工具提示或上下文菜单的操作。</summary>
+      <param name="screenCoordinates">在新闻和保存操作将执行屏幕的坐标。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Gesture.PressAndHold(Microsoft.VisualStudio.TestTools.UITesting.UITestControl)">
+      <summary>执行一次按并保留主要与活动工具提示或上下文菜单的操作。</summary>
+      <param name="control">新闻和保存操作将执行的控件。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Gesture.PressAndHold(Microsoft.VisualStudio.TestTools.UITesting.UITestControl,Microsoft.VisualStudio.TestTools.UITest.Input.Point)">
+      <summary>执行一次按并保留主要与活动工具提示或上下文菜单的操作。</summary>
+      <param name="control">新闻和保存操作将执行的控件。</param>
+      <param name="relativeCoordinates">相对于控件坐标的点，新闻和保存操作将执行。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Gesture.PressAndHold(Microsoft.VisualStudio.TestTools.UITesting.UITestControl,Microsoft.VisualStudio.TestTools.UITest.Input.Point,System.Int32)">
+      <summary>执行一次按并保留主要与活动工具提示或上下文菜单的操作。</summary>
+      <param name="control">新闻和保存操作将执行的控件。</param>
+      <param name="durationInMilliseconds">要保持以毫秒为单位的工期。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Gesture.Slide(Microsoft.VisualStudio.TestTools.UITest.Input.Point,Microsoft.VisualStudio.TestTools.UITest.Input.Point)">
+      <summary>执行一个幻灯片操作。幻灯片笔势主要用于移动交互使用，但可能为移动，绘制或编写还使用。</summary>
+      <param name="startPoint">在将是启动屏幕的坐标。</param>
+      <param name="endPoint">在将是关闭的屏幕的坐标。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Gesture.Slide(Microsoft.VisualStudio.TestTools.UITest.Input.Point,Microsoft.VisualStudio.TestTools.UITest.Input.Point,System.Int32)">
+      <summary>执行一个幻灯片操作。幻灯片笔势主要用于移动交互使用，但可能为移动，绘制或编写还使用。</summary>
+      <param name="startPoint">在将是启动屏幕的坐标。</param>
+      <param name="endPoint">在将是关闭的屏幕的坐标。</param>
+      <param name="durationInMilliseconds">以毫秒为单位的幻灯片笔势的持续时间。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Gesture.Slide(Microsoft.VisualStudio.TestTools.UITesting.UITestControl,Microsoft.VisualStudio.TestTools.UITest.Input.Point,Microsoft.VisualStudio.TestTools.UITest.Input.Point)">
+      <summary>执行一个幻灯片操作。幻灯片笔势主要用于移动交互使用，但可能为移动，绘制或编写还使用。</summary>
+      <param name="control">幻灯片笔势将执行的控件。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Gesture.Slide(Microsoft.VisualStudio.TestTools.UITesting.UITestControl,Microsoft.VisualStudio.TestTools.UITest.Input.Point,Microsoft.VisualStudio.TestTools.UITest.Input.Point,System.Int32)">
+      <summary>执行一个幻灯片操作。幻灯片笔势主要用于移动交互使用，但可能为移动，绘制或编写还使用。</summary>
+      <param name="control">幻灯片笔势将执行的控件。</param>
+      <param name="durationInMilliseconds">以毫秒为单位的笔势的持续时间。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Gesture.Stretch(Microsoft.VisualStudio.TestTools.UITest.Input.Point,Microsoft.VisualStudio.TestTools.UITest.Input.Point,System.UInt32)">
+      <summary>象对交互的三种类型的基本使用的拉伸笔试：光学缩放，调整和语义缩放。</summary>
+      <param name="point1">在用户将两个手指之一执行拉伸笔试屏幕的点。</param>
+      <param name="point2">在用户将第二个手指执行拉伸笔试屏幕的点。</param>
+      <param name="distanceToMove">每个手指移开手指以像素为单位的距离。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Gesture.Stretch(Microsoft.VisualStudio.TestTools.UITesting.UITestControl,Microsoft.VisualStudio.TestTools.UITest.Input.Point,Microsoft.VisualStudio.TestTools.UITest.Input.Point,System.UInt32)">
+      <summary>象对交互的三种类型的基本使用的拉伸笔试：光学缩放，调整和语义缩放。</summary>
+      <param name="control">拉伸笔试将执行的控件。</param>
+      <param name="distanceToMove">每个手指移开手指以像素为单位的距离。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Gesture.Swipe(Microsoft.VisualStudio.TestTools.UITesting.UITestControl,Microsoft.VisualStudio.TestTools.UITesting.UITestGestureDirection)">
+      <summary>执行是一个手指一个快速幻灯片短距离的一重击操作。例如，在电子邮件中重击来选择它的收件箱或重击在平铺拉列表选择它。</summary>
+      <param name="control">重击笔势将执行的控件。</param>
+      <param name="swipeDirection">重击操作的说明 (up/down//右侧)。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Gesture.Swipe(Microsoft.VisualStudio.TestTools.UITesting.UITestControl,Microsoft.VisualStudio.TestTools.UITesting.UITestGestureDirection,System.Int32)">
+      <summary>执行是一个手指一个快速幻灯片短距离的一重击操作。例如，在电子邮件中重击来选择它的收件箱或重击在平铺拉列表选择它。</summary>
+      <param name="control">重击笔势将执行的控件。</param>
+      <param name="swipeDirection">重击操作的说明 (up/down//右侧)。</param>
+      <param name="swipeLength">为重击的长度 (以像素为单位)。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Gesture.Swipe(Microsoft.VisualStudio.TestTools.UITesting.UITestControl,System.Double)">
+      <summary>执行是一个手指一个快速幻灯片短距离的一重击操作。例如，在电子邮件中重击来选择它的收件箱或重击在平铺拉列表选择它。</summary>
+      <param name="control">重击笔势将执行的控件。</param>
+      <param name="directionInDegrees">以度为单位的刷笔势的方向。值放入之间 [0,360]。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Gesture.Swipe(Microsoft.VisualStudio.TestTools.UITesting.UITestControl,System.Double,System.Int32)">
+      <summary>执行是一个手指一个快速幻灯片短距离的一重击操作。例如，在电子邮件中重击来选择它的收件箱或重击在平铺拉列表选择它。</summary>
+      <param name="control">重击笔势将执行的控件。</param>
+      <param name="directionInDegrees">以度为单位的刷笔势的方向。值放入之间 [0,360]。</param>
+      <param name="swipeLength">为重击的长度 (以像素为单位)。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Gesture.Tap(Microsoft.VisualStudio.TestTools.UITest.Input.Point)">
+      <summary> 执行一个非常接头操作。</summary>
+      <param name="screenCoordinates">在下接头笔势将执行屏幕的坐标。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Gesture.Tap(Microsoft.VisualStudio.TestTools.UITesting.UITestControl)">
+      <summary> 执行一个非常接头操作。</summary>
+      <param name="control">确定接头笔势将执行的控件。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Gesture.Tap(Microsoft.VisualStudio.TestTools.UITesting.UITestControl,Microsoft.VisualStudio.TestTools.UITest.Input.Point)">
+      <summary> 执行一个非常接头操作。</summary>
+      <param name="control">确定接头笔势将执行的控件。</param>
+      <param name="relativeCoordinates">相对于控件坐标的点，执行非常接头操作。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Gesture.Turn(Microsoft.VisualStudio.TestTools.UITest.Input.Point,Microsoft.VisualStudio.TestTools.UITest.Input.Point,System.Double)">
+      <summary>执行一轮操作。</summary>
+      <param name="point1">在哪旋转周围焦点将执行在屏幕上。</param>
+      <param name="point2">在用户将第二个手指执行关闭操作的屏幕的点。</param>
+      <param name="rotationAngleInDegress">转动的角度。值放入之间 [- 360,360]。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Gesture.Turn(Microsoft.VisualStudio.TestTools.UITesting.UITestControl,Microsoft.VisualStudio.TestTools.UITest.Input.Point,Microsoft.VisualStudio.TestTools.UITest.Input.Point,System.Double)">
+      <summary>执行一轮操作。</summary>
+      <param name="control">关闭操作将执行的控件。</param>
+      <param name="rotationAngleInDegress">转动的角度。值放入之间 [- 360,360]。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Gesture.Turn(Microsoft.VisualStudio.TestTools.UITesting.UITestControl,System.Double)">
+      <summary>执行一轮操作。</summary>
+      <param name="control">关闭操作将执行的控件。</param>
+      <param name="rotationAngleInDegress">转动的角度。值放入之间 [- 360,360]。</param>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.Keyboard">
+      <summary>包含用于执行键盘操作的静态方法。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Keyboard.#ctor"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Keyboard.Dispose"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Keyboard.Dispose(System.Boolean)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Keyboard.Finalize"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.Keyboard.Instance"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Keyboard.PressModifierKeys(Microsoft.VisualStudio.TestTools.UITest.Input.ModifierKeys)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Keyboard.PressModifierKeys(Microsoft.VisualStudio.TestTools.UITesting.UITestControl,Microsoft.VisualStudio.TestTools.UITest.Input.ModifierKeys)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Keyboard.PressModifierKeysImplementation(Microsoft.VisualStudio.TestTools.UITesting.UITestControl,Microsoft.VisualStudio.TestTools.UITest.Input.ModifierKeys)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Keyboard.ReleaseModifierKeys(Microsoft.VisualStudio.TestTools.UITest.Input.ModifierKeys)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Keyboard.ReleaseModifierKeys(Microsoft.VisualStudio.TestTools.UITesting.UITestControl,Microsoft.VisualStudio.TestTools.UITest.Input.ModifierKeys)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Keyboard.ReleaseModifierKeysImplementation(Microsoft.VisualStudio.TestTools.UITesting.UITestControl,Microsoft.VisualStudio.TestTools.UITest.Input.ModifierKeys)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Keyboard.SendKeys(Microsoft.VisualStudio.TestTools.UITesting.UITestControl,System.String)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Keyboard.SendKeys(Microsoft.VisualStudio.TestTools.UITesting.UITestControl,System.String,Microsoft.VisualStudio.TestTools.UITest.Input.ModifierKeys)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Keyboard.SendKeys(Microsoft.VisualStudio.TestTools.UITesting.UITestControl,System.String,Microsoft.VisualStudio.TestTools.UITest.Input.ModifierKeys,System.Boolean)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Keyboard.SendKeys(Microsoft.VisualStudio.TestTools.UITesting.UITestControl,System.String,Microsoft.VisualStudio.TestTools.UITest.Input.ModifierKeys,System.Boolean,System.Boolean)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Keyboard.SendKeys(Microsoft.VisualStudio.TestTools.UITesting.UITestControl,System.String,System.Boolean)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Keyboard.SendKeys(System.String)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Keyboard.SendKeys(System.String,Microsoft.VisualStudio.TestTools.UITest.Input.ModifierKeys)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Keyboard.SendKeys(System.String,Microsoft.VisualStudio.TestTools.UITest.Input.ModifierKeys,System.Boolean)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Keyboard.SendKeys(System.String,Microsoft.VisualStudio.TestTools.UITest.Input.ModifierKeys,System.Boolean,System.Boolean)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Keyboard.SendKeys(System.String,System.Boolean)"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.Keyboard.SendKeysDelay"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Keyboard.SendKeysImplementation(Microsoft.VisualStudio.TestTools.UITesting.UITestControl,System.String,Microsoft.VisualStudio.TestTools.UITest.Input.ModifierKeys,System.Boolean,System.Boolean)"></member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.Mouse">
+      <summary> 包含执行的鼠标事件静态方法。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Mouse.#ctor"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Mouse.Click"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Mouse.Click(Microsoft.VisualStudio.TestTools.UITest.Input.ModifierKeys)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Mouse.Click(Microsoft.VisualStudio.TestTools.UITest.Input.MouseButtons)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Mouse.Click(Microsoft.VisualStudio.TestTools.UITest.Input.MouseButtons,Microsoft.VisualStudio.TestTools.UITest.Input.ModifierKeys,Microsoft.VisualStudio.TestTools.UITest.Input.Point)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Mouse.Click(Microsoft.VisualStudio.TestTools.UITest.Input.Point)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Mouse.Click(Microsoft.VisualStudio.TestTools.UITesting.UITestControl)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Mouse.Click(Microsoft.VisualStudio.TestTools.UITesting.UITestControl,Microsoft.VisualStudio.TestTools.UITest.Input.ModifierKeys)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Mouse.Click(Microsoft.VisualStudio.TestTools.UITesting.UITestControl,Microsoft.VisualStudio.TestTools.UITest.Input.MouseButtons)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Mouse.Click(Microsoft.VisualStudio.TestTools.UITesting.UITestControl,Microsoft.VisualStudio.TestTools.UITest.Input.MouseButtons,Microsoft.VisualStudio.TestTools.UITest.Input.ModifierKeys,Microsoft.VisualStudio.TestTools.UITest.Input.Point)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Mouse.Click(Microsoft.VisualStudio.TestTools.UITesting.UITestControl,Microsoft.VisualStudio.TestTools.UITest.Input.Point)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Mouse.ClickImplementation(Microsoft.VisualStudio.TestTools.UITesting.UITestControl,Microsoft.VisualStudio.TestTools.UITest.Input.MouseButtons,Microsoft.VisualStudio.TestTools.UITest.Input.ModifierKeys,Microsoft.VisualStudio.TestTools.UITest.Input.Point)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Mouse.Dispose"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Mouse.Dispose(System.Boolean)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Mouse.DoubleClick"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Mouse.DoubleClick(Microsoft.VisualStudio.TestTools.UITest.Input.ModifierKeys)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Mouse.DoubleClick(Microsoft.VisualStudio.TestTools.UITest.Input.MouseButtons)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Mouse.DoubleClick(Microsoft.VisualStudio.TestTools.UITest.Input.MouseButtons,Microsoft.VisualStudio.TestTools.UITest.Input.ModifierKeys,Microsoft.VisualStudio.TestTools.UITest.Input.Point)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Mouse.DoubleClick(Microsoft.VisualStudio.TestTools.UITest.Input.Point)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Mouse.DoubleClick(Microsoft.VisualStudio.TestTools.UITesting.UITestControl)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Mouse.DoubleClick(Microsoft.VisualStudio.TestTools.UITesting.UITestControl,Microsoft.VisualStudio.TestTools.UITest.Input.ModifierKeys)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Mouse.DoubleClick(Microsoft.VisualStudio.TestTools.UITesting.UITestControl,Microsoft.VisualStudio.TestTools.UITest.Input.MouseButtons)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Mouse.DoubleClick(Microsoft.VisualStudio.TestTools.UITesting.UITestControl,Microsoft.VisualStudio.TestTools.UITest.Input.MouseButtons,Microsoft.VisualStudio.TestTools.UITest.Input.ModifierKeys,Microsoft.VisualStudio.TestTools.UITest.Input.Point)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Mouse.DoubleClick(Microsoft.VisualStudio.TestTools.UITesting.UITestControl,Microsoft.VisualStudio.TestTools.UITest.Input.Point)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Mouse.DoubleClickImplementation(Microsoft.VisualStudio.TestTools.UITesting.UITestControl,Microsoft.VisualStudio.TestTools.UITest.Input.MouseButtons,Microsoft.VisualStudio.TestTools.UITest.Input.ModifierKeys,Microsoft.VisualStudio.TestTools.UITest.Input.Point)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Mouse.Finalize"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Mouse.Hover(Microsoft.VisualStudio.TestTools.UITest.Input.Point)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Mouse.Hover(Microsoft.VisualStudio.TestTools.UITest.Input.Point,System.Int32)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Mouse.Hover(Microsoft.VisualStudio.TestTools.UITesting.UITestControl)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Mouse.Hover(Microsoft.VisualStudio.TestTools.UITesting.UITestControl,Microsoft.VisualStudio.TestTools.UITest.Input.Point)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Mouse.Hover(Microsoft.VisualStudio.TestTools.UITesting.UITestControl,Microsoft.VisualStudio.TestTools.UITest.Input.Point,System.Int32)"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.Mouse.HoverDuration"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Mouse.HoverImplementation(Microsoft.VisualStudio.TestTools.UITesting.UITestControl,Microsoft.VisualStudio.TestTools.UITest.Input.Point,System.Int32)"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.Mouse.Instance"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.Mouse.Location"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.Mouse.LocationImplementation"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.Mouse.MouseDragSpeed"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.Mouse.MouseMoveSpeed"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Mouse.Move(Microsoft.VisualStudio.TestTools.UITest.Input.Point)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Mouse.Move(Microsoft.VisualStudio.TestTools.UITesting.UITestControl,Microsoft.VisualStudio.TestTools.UITest.Input.Point)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Mouse.MoveImplementation(Microsoft.VisualStudio.TestTools.UITesting.UITestControl,Microsoft.VisualStudio.TestTools.UITest.Input.Point)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Mouse.MoveScrollWheel(Microsoft.VisualStudio.TestTools.UITesting.UITestControl,System.Int32)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Mouse.MoveScrollWheel(Microsoft.VisualStudio.TestTools.UITesting.UITestControl,System.Int32,Microsoft.VisualStudio.TestTools.UITest.Input.ModifierKeys)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Mouse.MoveScrollWheel(System.Int32)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Mouse.MoveScrollWheel(System.Int32,Microsoft.VisualStudio.TestTools.UITest.Input.ModifierKeys)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Mouse.MoveScrollWheelImplementation(Microsoft.VisualStudio.TestTools.UITesting.UITestControl,System.Int32,Microsoft.VisualStudio.TestTools.UITest.Input.ModifierKeys)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Mouse.StartDragging"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Mouse.StartDragging(Microsoft.VisualStudio.TestTools.UITesting.UITestControl)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Mouse.StartDragging(Microsoft.VisualStudio.TestTools.UITesting.UITestControl,Microsoft.VisualStudio.TestTools.UITest.Input.MouseButtons)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Mouse.StartDragging(Microsoft.VisualStudio.TestTools.UITesting.UITestControl,Microsoft.VisualStudio.TestTools.UITest.Input.Point)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Mouse.StartDragging(Microsoft.VisualStudio.TestTools.UITesting.UITestControl,Microsoft.VisualStudio.TestTools.UITest.Input.Point,Microsoft.VisualStudio.TestTools.UITest.Input.MouseButtons,Microsoft.VisualStudio.TestTools.UITest.Input.ModifierKeys)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Mouse.StartDraggingImplementation(Microsoft.VisualStudio.TestTools.UITesting.UITestControl,Microsoft.VisualStudio.TestTools.UITest.Input.MouseButtons,Microsoft.VisualStudio.TestTools.UITest.Input.ModifierKeys,Microsoft.VisualStudio.TestTools.UITest.Input.Point)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Mouse.StopDragging(Microsoft.VisualStudio.TestTools.UITest.Input.Point)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Mouse.StopDragging(Microsoft.VisualStudio.TestTools.UITesting.UITestControl)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Mouse.StopDragging(Microsoft.VisualStudio.TestTools.UITesting.UITestControl,Microsoft.VisualStudio.TestTools.UITest.Input.Point)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Mouse.StopDragging(Microsoft.VisualStudio.TestTools.UITesting.UITestControl,System.Int32,System.Int32)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Mouse.StopDragging(System.Int32,System.Int32)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.Mouse.StopDraggingImplementation(Microsoft.VisualStudio.TestTools.UITesting.UITestControl,Microsoft.VisualStudio.TestTools.UITest.Input.Point,System.Boolean)"></member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.PlaybackErrorEventArgs">
+      <summary>表示在测试播放期间操作失败时可用的事件参数。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.PlaybackErrorEventArgs.#ctor(System.Exception)">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.PlaybackErrorEventArgs" />通过使用提供的异常类。</summary>
+      <param name="ex">导致播放错误事件的异常。</param>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.PlaybackErrorEventArgs.Error">
+      <summary>获取导致播放错误事件的异常。</summary>
+      <returns>导致播放错误事件的异常。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.PlaybackErrorEventArgs.Result">
+      <summary>获取或设置导致错误的用户选择。</summary>
+      <returns>一种  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.PlaybackErrorOptions" />值。</returns>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.PlaybackErrorOptions">
+      <summary>表示发生播放错误时用户可选择的选项。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.PlaybackErrorOptions.Default">
+      <summary>操作失败时的默认操作为停止播放。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.PlaybackErrorOptions.Retry">
+      <summary>重试播放中失败的操作。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.PlaybackErrorOptions.Skip">
+      <summary>跳过播放中失败的操作。</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.PlaybackSettings">
+      <summary>要用于播放的设置。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.PlaybackSettings.ContinueOnError"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.PlaybackSettings.DelayBetweenActions"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.PlaybackSettings.ImeLanguageList"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.PlaybackSettings.LoggerOverrideState">
+      <summary> 此状态将保持重写对 HtmlLoggerState 将在 Eqt 跟踪获取首选项，并重写 </summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.PlaybackSettings.MatchExactHierarchy"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.PlaybackSettings.MaximumRetryCount">
+      <summary> 获取或设置重试次数可以为单一操作完成通过为编码的用户界面的 PlaybackError 处理程序测试时的数目。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.PlaybackSettings.ResetToDefault"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.PlaybackSettings.SearchInMinimizedWindows"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.PlaybackSettings.SearchTimeout"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.PlaybackSettings.SendKeysAsScanCode"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.PlaybackSettings.SetEncryptionKeyLocation(System.String,System.Int32)"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.PlaybackSettings.ShouldSearchFailFast"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.PlaybackSettings.SkipSetPropertyVerification"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.PlaybackSettings.SmartMatchOptions"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.PlaybackSettings.ThinkTimeMultiplier"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.PlaybackSettings.WaitForReadyLevel"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.PlaybackSettings.WaitForReadyTimeout"></member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.PropertyExpressionObservableCollection">
+      <summary> 包含 UITestControl 可搜索的属性。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.PropertyExpressionObservableCollection.#ctor">
+      <summary>默认构造函数。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.PropertyExpressionObservableCollection.Add(Microsoft.VisualStudio.TestTools.UITesting.PropertyExpression)">
+      <summary>向集合中添加新的 PropertyExpression。如果同名的属性已经存在，然后更新其值。</summary>
+      <param name="propertyExpression">要添加的 PropertyExpression。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.PropertyExpressionObservableCollection.Add(System.String,System.String)">
+      <summary> 添加新属性，该属性的值匹配来属性集合。如果同名的属性已经存在，然后更新其值。</summary>
+      <param name="propertyName">属性的名称。</param>
+      <param name="propertyValue">属性的值。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.PropertyExpressionObservableCollection.Add(System.String,System.String,Microsoft.VisualStudio.TestTools.UITesting.PropertyExpressionOperator)">
+      <summary> 添加新的属性，值对和 PropertyExpressionOperator 到属性集合。如果同名的属性已经存在，然后更新其值。</summary>
+      <param name="propertyName">属性的名称。</param>
+      <param name="propertyValue">属性的值。</param>
+      <param name="conditionOperator">运算符如 包含。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.PropertyExpressionObservableCollection.Add(System.String[])">
+      <summary> 添加多个属性，该属性的值匹配来属性集合。如果同名的属性已经存在，然后更新其值。</summary>
+      <param name="nameValuePairs">名称/值对添加。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.PropertyExpressionObservableCollection.AddRange(Microsoft.VisualStudio.TestTools.UITesting.PropertyExpression[])">
+      <summary>向集合中添加 PropertyExpressions 范围。如果同名的属性已经存在，然后更新其值。</summary>
+      <param name="propertyExpressions">要添加的 PropertyExpressions</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.PropertyExpressionObservableCollection.AddRange(Microsoft.VisualStudio.TestTools.UITesting.PropertyExpressionObservableCollection)">
+      <summary> 从其他集合添加 PropertyExpressions 的大小。如果同名的属性已经存在，然后更新其值。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.PropertyExpressionObservableCollection.Clear">
+      <summary>清除集合。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.PropertyExpressionObservableCollection.Clone">
+      <summary> 创建是当前实例的克隆的 PropertyExpressionCollection。</summary>
+      <returns>这是当前实例的副本的新对象。</returns>
+    </member>
+    <member name="E:Microsoft.VisualStudio.TestTools.UITesting.PropertyExpressionObservableCollection.CollectionChanged">
+      <summary> 将激发的事件，请更改此集合。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.PropertyExpressionObservableCollection.Contains(Microsoft.VisualStudio.TestTools.UITesting.PropertyExpression)">
+      <summary> 选定具有相同的名称、值和运算符的 PropertyExpression 是否存在于集合 </summary>
+      <returns>如果存在为 true。</returns>
+      <param name="item">为选定的项存在的</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.PropertyExpressionObservableCollection.Contains(System.String)">
+      <summary> 选定该特定属性是否存在于集合 </summary>
+      <returns>如果存在为 true。</returns>
+      <param name="propertyName">将找到的属性名称。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.PropertyExpressionObservableCollection.CopyTo(Microsoft.VisualStudio.TestTools.UITesting.PropertyExpression[],System.Int32)">
+      <summary> 复制收集有关 PropertyExpression 数组。</summary>
+      <param name="expressionArray">要复制到的数组。</param>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.PropertyExpressionObservableCollection.Count">
+      <summary>获取集合中项的计数。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.PropertyExpressionObservableCollection.Equals(System.Object)">
+      <summary> 重写 Object.Equals </summary>
+      <returns>如果另一个对象是否等于此 PropertyExpressionCollection，为 false ； 否则为。</returns>
+      <param name="other">等价比较的另一个对象。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.PropertyExpressionObservableCollection.Find(System.String)">
+      <summary> 返回集合中的关联 PropertyExpression 的命名属性名称 </summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.PropertyExpressionObservableCollection.GetEnumerator">
+      <summary>获取一个枚举数，以循环访问集合</summary>
+      <returns>迭代的 IEnumerator 引用</returns>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.PropertyExpressionObservableCollection.GetHashCode">
+      <summary> PropertyExpressionCollection 的 Hashcode </summary>
+      <returns>PropertyExpressionCollection 的 Hashcode</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.PropertyExpressionObservableCollection.IsReadOnly">
+      <summary>如果集合是只读的则获取</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.PropertyExpressionObservableCollection.Item(System.String)">
+      <summary>获取或设置搜索的属性值。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.PropertyExpressionObservableCollection.Remove(Microsoft.VisualStudio.TestTools.UITesting.PropertyExpression)">
+      <summary> 移除 PropertyExpression 具有相同名称、值和运算符从集合 </summary>
+      <param name="propertyExpression">移除的 PropertyExpression</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.PropertyExpressionObservableCollection.Remove(System.String)">
+      <summary> 移除 PropertyExpression 与给定从集合。</summary>
+      <param name="propertyName">要移除的属性名。</param>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.UITestActionExecutor">
+      <summary> 实现的自定义操作抽象类为 UI 控件支持。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestActionExecutor.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.UITestActionExecutor" />类。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestActionExecutor.Click(Microsoft.VisualStudio.TestTools.UITest.Extension.UITechnologyElement,Microsoft.VisualStudio.TestTools.UITest.Input.MouseButtons,Microsoft.VisualStudio.TestTools.UITest.Input.ModifierKeys,Microsoft.VisualStudio.TestTools.UITest.Input.Point)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestActionExecutor.DoubleClick(Microsoft.VisualStudio.TestTools.UITest.Extension.UITechnologyElement,Microsoft.VisualStudio.TestTools.UITest.Input.MouseButtons,Microsoft.VisualStudio.TestTools.UITest.Input.ModifierKeys,Microsoft.VisualStudio.TestTools.UITest.Input.Point)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestActionExecutor.GetControlSupportLevel(Microsoft.VisualStudio.TestTools.UITest.Extension.UITechnologyElement)">
+      <summary> 获取提供的支持级别所指定的控制。</summary>
+      <returns>该控件的支持级别。</returns>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestActionExecutor.Hover(Microsoft.VisualStudio.TestTools.UITest.Extension.UITechnologyElement,Microsoft.VisualStudio.TestTools.UITest.Input.Point,System.Int32)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestActionExecutor.MouseMove(Microsoft.VisualStudio.TestTools.UITest.Extension.UITechnologyElement,Microsoft.VisualStudio.TestTools.UITest.Input.Point)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestActionExecutor.MoveScrollWheel(Microsoft.VisualStudio.TestTools.UITest.Extension.UITechnologyElement,System.Int32,Microsoft.VisualStudio.TestTools.UITest.Input.ModifierKeys)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestActionExecutor.PressModifierKeys(Microsoft.VisualStudio.TestTools.UITest.Extension.UITechnologyElement,Microsoft.VisualStudio.TestTools.UITest.Input.ModifierKeys)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestActionExecutor.ReleaseKeyboard">
+      <summary> 如果将重置键盘为正常状态。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestActionExecutor.ReleaseModifierKeys(Microsoft.VisualStudio.TestTools.UITest.Extension.UITechnologyElement,Microsoft.VisualStudio.TestTools.UITest.Input.ModifierKeys)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestActionExecutor.ReleaseMouse">
+      <summary> 如果将重置鼠标为正常状态。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestActionExecutor.SendKeys(Microsoft.VisualStudio.TestTools.UITest.Extension.UITechnologyElement,System.String,Microsoft.VisualStudio.TestTools.UITest.Input.ModifierKeys,System.Boolean)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestActionExecutor.StartDragging(Microsoft.VisualStudio.TestTools.UITest.Extension.UITechnologyElement,Microsoft.VisualStudio.TestTools.UITest.Input.MouseButtons,Microsoft.VisualStudio.TestTools.UITest.Input.ModifierKeys,Microsoft.VisualStudio.TestTools.UITest.Input.Point)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestActionExecutor.StopDragging(Microsoft.VisualStudio.TestTools.UITest.Extension.UITechnologyElement,Microsoft.VisualStudio.TestTools.UITest.Input.Point,System.Boolean)"></member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.UITestControl">
+      <summary>UITestControl 提供了查找用户界面上的控件的能力。它提供的属性和方法，它们跨技术是通用的控件。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.#ctor"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.#ctor(Microsoft.VisualStudio.TestTools.UITesting.UITestControl)"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.BoundingRectangle"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.ClassName"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.Container"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.ControlType"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.CopyFrom(Microsoft.VisualStudio.TestTools.UITesting.UITestControl)"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.Desktop"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.DrawHighlight"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.Enabled"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.EnsureClickable"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.EnsureClickable(Microsoft.VisualStudio.TestTools.UITest.Input.Point)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.Equals(System.Object)"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.Exists"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.FilterProperties"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.Find"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.FindMatchingControls"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.FriendlyName"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.GetChildren"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.GetClickablePoint"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.GetHashCode"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.GetParent"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.GetProperty(System.String)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.GetUITestControlsForSearch"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.HasFocus"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.Height"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.IsTopParent"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.Left"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.Name"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.NativeElement"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.op_Equality(Microsoft.VisualStudio.TestTools.UITesting.UITestControl,Microsoft.VisualStudio.TestTools.UITesting.UITestControl)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.op_Inequality(Microsoft.VisualStudio.TestTools.UITesting.UITestControl,Microsoft.VisualStudio.TestTools.UITesting.UITestControl)"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.SearchConfigurations"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.SearchProperties"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.SearchPropertiesSetExplicitly"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.SetFocus"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.SetProperty(System.String,System.Object)"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.State"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.TechnologyName"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.Top"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.TopParent"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.ToString"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.TryFind"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.TryGetClickablePoint(Microsoft.VisualStudio.TestTools.UITest.Input.Point@)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.WaitForCondition``1(``0,System.Predicate{``0})">
+      <typeparam name="T"></typeparam>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.WaitForCondition``1(``0,System.Predicate{``0},System.Int32)">
+      <typeparam name="T"></typeparam>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.WaitForControlCondition(System.Predicate{Microsoft.VisualStudio.TestTools.UITesting.UITestControl})"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.WaitForControlCondition(System.Predicate{Microsoft.VisualStudio.TestTools.UITesting.UITestControl},System.Int32)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.WaitForControlEnabled"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.WaitForControlEnabled(System.Int32)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.WaitForControlExist"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.WaitForControlExist(System.Int32)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.WaitForControlNotExist"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.WaitForControlNotExist(System.Int32)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.WaitForControlPropertyEqual(System.String,System.Object)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.WaitForControlPropertyEqual(System.String,System.Object,System.Int32)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.WaitForControlPropertyNotEqual(System.String,System.Object)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.WaitForControlPropertyNotEqual(System.String,System.Object,System.Int32)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.WaitForControlReady"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.WaitForControlReady(System.Int32)"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.Width"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.WindowHandle"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.WindowTitles"></member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.PropertyNames">
+      <summary>表示所有的公共属性的名称  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.UITestControl" />对象。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.PropertyNames.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.PropertyNames" />类。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.PropertyNames.BoundingRectangle">
+      <summary>返回“BoundingRectangle”。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.PropertyNames.ClassName">
+      <summary>返回“ClassName”。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.PropertyNames.ControlType">
+      <summary>返回“ControlType”。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.PropertyNames.Enabled">
+      <summary>返回“Enabled”。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.PropertyNames.Equals(System.Object)">
+      <summary>确定提供的对象是否等于当前实例。</summary>
+      <returns>如果对象相等 ； 否则为则返回 false。</returns>
+      <param name="obj">一个对象，它可以被强制转换为  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.PropertyNames" />对象。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.PropertyNames.Equals(System.Object,System.Object)">
+      <summary>确定所提供的对象是否相等。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.PropertyNames.Exists">
+      <summary>返回“Exists”。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.PropertyNames.FriendlyName">
+      <summary>返回“FriendlyName”。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.PropertyNames.GetHashCode"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.PropertyNames.GetType">
+      <summary>返回  <see cref="T:System.Type" />控件。</summary>
+      <returns><see cref="T:System.Type" />控件。</returns>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.PropertyNames.HasFocus">
+      <summary>返回“HasFocus”。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.PropertyNames.Height">
+      <summary>获取控件的高度。数据类型： System.Int32</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.PropertyNames.Instance">
+      <summary>返回“Instance”。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.PropertyNames.IsTopParent">
+      <summary>返回“IsTopParent”。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.PropertyNames.Left">
+      <summary>获取控件的左边缘的 x 坐标。数据类型： System.Int32</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.PropertyNames.MaxDepth">
+      <summary>返回“MaxDepth”。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.PropertyNames.Name">
+      <summary>返回“Name”。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.PropertyNames.NativeElement">
+      <summary>返回“NativeElement”。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.PropertyNames.QueryId">
+      <summary>返回“QueryId”。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.PropertyNames.ReferenceEquals(System.Object,System.Object)">
+      <summary>确定所提供的两个对象引用是否引用同一实例。</summary>
+      <returns>如果两个对象引用同一个实例 ； 否则为则返回 false。</returns>
+      <param name="objA">一个 <see cref="T:System.Object" />。</param>
+      <param name="objB">一个 <see cref="T:System.Object" />。</param>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.PropertyNames.State">
+      <summary>获取控件的状态。数据类型：ControlStates</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.PropertyNames.TechnologyName">
+      <summary>返回“TechnologyName”。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.PropertyNames.Top">
+      <summary>获取控件的上边缘的 x 坐标。数据类型： System.Int32</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.PropertyNames.TopParent">
+      <summary>返回“TopParent”。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.PropertyNames.ToString">
+      <summary>返回此实例的字符串表示形式。</summary>
+      <returns>此实例的字符串表示形式。</returns>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.PropertyNames.UITechnologyElement">
+      <summary>返回“UITechnologyElement”。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.PropertyNames.Width">
+      <summary>获取控件的宽度。数据类型： System.Int32</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.UITestControl.PropertyNames.WindowHandle">
+      <summary>返回“WindowHandle”。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.UITestControlCollection.Capacity"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestControlCollection.Clear"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.UITestControlCollection.Count"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestControlCollection.RemoveAt(System.Int32)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestControlCollection.System#Collections#IEnumerable#GetEnumerator"></member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.UITestControlFactory">
+      <summary> 创建 UITestControls 的工厂选件类从点，本机组件…等。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestControlFactory.FromNativeElement(System.Object,System.String)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestControlFactory.FromPoint(Microsoft.VisualStudio.TestTools.UITest.Input.Point)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestControlFactory.FromWindowHandle(System.IntPtr)"></member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.UITestGestureDirection">
+      <summary> 笔势方向。up/down/出/右侧。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.UITestGestureDirection.Down">
+      <summary />
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.UITestGestureDirection.Left">
+      <summary />
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.UITestGestureDirection.Right">
+      <summary />
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.UITestGestureDirection.Up">
+      <summary />
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.UITestPropertyAttributes">
+      <summary>枚举属性的特性。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.UITestPropertyAttributes.CommonToTechnology">
+      <summary>指示此属性是共有的所有技术 ； HTML、 Web 和 Windows 窗体。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.UITestPropertyAttributes.DoNotGenerateProperties">
+      <summary />
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.UITestPropertyAttributes.NonAssertable">
+      <summary />
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.UITestPropertyAttributes.None">
+      <summary />
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.UITestPropertyAttributes.Readable">
+      <summary>指示可读取此特性。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.UITestPropertyAttributes.Searchable">
+      <summary>指示可搜索此特性。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.UITestPropertyAttributes.Writable">
+      <summary>指示可写入到此特性。</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.UITestPropertyDescriptor">
+      <summary>包含属性相关信息的类。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestPropertyDescriptor.#ctor(System.Type)">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.UITestPropertyDescriptor" />类使用读取权限的默认。</summary>
+      <param name="dataType">属性值的数据类型。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestPropertyDescriptor.#ctor(System.Type,Microsoft.VisualStudio.TestTools.UITesting.UITestPropertyAttributes)">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.UITestPropertyDescriptor" />与任何类别的类。</summary>
+      <param name="dataType">属性值的数据类型。</param>
+      <param name="attributes">与属性相关联的权限。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestPropertyDescriptor.#ctor(System.Type,Microsoft.VisualStudio.TestTools.UITesting.UITestPropertyAttributes,System.String)">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.UITestPropertyDescriptor" />用指定的权限和类别。</summary>
+      <param name="dataType">属性值的数据类型。</param>
+      <param name="attributes">与属性相关联的权限。</param>
+      <param name="category">属性所属的类别。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestPropertyDescriptor.#ctor(System.Type,System.String)">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.UITestPropertyDescriptor" />类使用读取权限的默认。</summary>
+      <param name="dataType">属性值的数据类型。</param>
+      <param name="category">属性所属的类别。</param>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.UITestPropertyDescriptor.Attributes">
+      <summary>获取属性的权限。</summary>
+      <returns>属性的权限。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.UITestPropertyDescriptor.Category">
+      <summary>获取该属性所属的类别。</summary>
+      <returns>该属性所属的类别。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.UITestPropertyDescriptor.DataType">
+      <summary>获取属性值的数据类型。</summary>
+      <returns>属性值的数据类型。</returns>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestPropertyDescriptor.ToString">
+      <summary>此实例的字符串表示形式。</summary>
+      <returns>字符串表示形式。</returns>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.UITestPropertyProvider">
+      <summary>提供用于实现自定义支持的抽象基类，以便为用户界面 (UI) 测试控件提供属性。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestPropertyProvider.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.UITestPropertyProvider" />类。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestPropertyProvider.GetControlSupportLevel(Microsoft.VisualStudio.TestTools.UITesting.UITestControl)">
+      <summary>在派生类中重写时，返回一个值，该值指示此提供程序对给定控件的支持级别。</summary>
+      <returns>此提供程序对给定控件的支持级别。</returns>
+      <param name="uiTestControl">A  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.UITestControl" />对象。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestPropertyProvider.GetPredefinedSearchProperties(System.Type)">
+      <summary>在派生类中重写时，获取包含为关联控件预定义的搜索属性的字符串数组。</summary>
+      <returns>一个字符串数组，包含为关联控件预定义的搜索属性。</returns>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestPropertyProvider.GetPropertyDescriptor(Microsoft.VisualStudio.TestTools.UITesting.UITestControl,System.String)">
+      <summary>返回用于给定控件的指定属性的属性描述符。</summary>
+      <returns>请求的属性描述符。</returns>
+      <param name="uiTestControl">一个 <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.UITestControl" />。</param>
+      <param name="propertyName">属性的名称。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestPropertyProvider.GetPropertyForAction(Microsoft.VisualStudio.TestTools.UITesting.UITestControl,Microsoft.VisualStudio.TestTools.UITest.Common.UITestAction)">
+      <summary>当在派生类中重写时，返回给定控件的指定操作所使用的属性名称。</summary>
+      <returns>指定操作所使用的属性的名称。</returns>
+      <param name="uiTestControl">一个 <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.UITestControl" />。</param>
+      <param name="action">A  <see cref="T:Microsoft.VisualStudio.TestTools.UITest.Common.UITestAction" />对象。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestPropertyProvider.GetPropertyForControlState(Microsoft.VisualStudio.TestTools.UITesting.UITestControl,Microsoft.VisualStudio.TestTools.UITest.Extension.ControlStates,System.Boolean[]@)">
+      <summary>当在派生类中重写时，返回一个属性名称数组和一个状态值数组，其中状态值数组由给定控件的所有与指定控件状态值匹配的状态值组成。</summary>
+      <returns>由与指定控件状态值匹配的给定控件的属性名称组成的数组。</returns>
+      <param name="uiTestControl">A  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.UITestControl" />控件从其获取的属性名称。</param>
+      <param name="uiState">一种  <see cref="T:Microsoft.VisualStudio.TestTools.UITest.Extension.ControlStates" />值。</param>
+      <param name="stateValues">（输出）由返回的属性的布尔值组成的数组。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestPropertyProvider.GetPropertyNames(Microsoft.VisualStudio.TestTools.UITesting.UITestControl)">
+      <summary>在派生类中重写后，返回给定控件的属性名称的集合。</summary>
+      <returns>给定控件的属性名称的集合。</returns>
+      <param name="uiTestControl">A  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.UITestControl" />控件从其获取的属性名称。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestPropertyProvider.GetPropertyNamesClassType(Microsoft.VisualStudio.TestTools.UITesting.UITestControl)">
+      <summary>当在派生类中重写，则返回  <see cref="T:System.Type" />提供对给定控件的属性名称的类。</summary>
+      <returns><see cref="T:System.Type" />提供对给定控件的属性名称的类。</returns>
+      <param name="uiTestControl">A  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.UITestControl" />控件。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestPropertyProvider.GetPropertyValue(Microsoft.VisualStudio.TestTools.UITesting.UITestControl,System.String)">
+      <summary>在派生类中重写时，从给定控件返回指定属性的值。</summary>
+      <returns>给定控件的指定属性的值。</returns>
+      <param name="uiTestControl">A  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.UITestControl" />控件。</param>
+      <param name="propertyName">属性的名称。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestPropertyProvider.GetSpecializedClass(Microsoft.VisualStudio.TestTools.UITesting.UITestControl)">
+      <summary>当在派生类中重写，则返回  <see cref="T:System.Type" />为给定的测试控件相应的专用控件 （如 HTML、 Windows 窗体或 Windows Presentation Foundation）。</summary>
+      <returns>相应的  <see cref="T:System.Type" />为专用控件。</returns>
+      <param name="uiTestControl">A  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.UITestControl" />控件。</param>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.UITestPropertyProvider.IsGetProperty">
+      <summary>获取或设置一个值，该值指示对关联的属性的当前调用 get 呼叫或集调用。</summary>
+      <returns>如果对关联的属性的当前调用是 get 呼叫 ； 否则为则返回 false。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.UITestPropertyProvider.PropertyName">
+      <summary>获取或设置关联属性的名称。</summary>
+      <returns>关联属性的名称。</returns>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.UITestPropertyProvider.SetPropertyValue(Microsoft.VisualStudio.TestTools.UITesting.UITestControl,System.String,System.Object)">
+      <summary>在派生类中重写时，用提供的值设置给定控件的指定属性。</summary>
+      <param name="uiTestControl">A  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.UITestControl" />控件。</param>
+      <param name="propertyName">属性的名称。</param>
+      <param name="value">属性的值。</param>
+      <exception cref="T:System.NotSupportedException">该属性提供程序不支持所指定的属性。</exception>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.UITestPropertyProvider.UIControl">
+      <summary>获取或设置关联的用户界面测试控件。</summary>
+      <returns>关联的用户界面测试控件。</returns>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.WebViewActionExecutor"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WebViewActionExecutor.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.WebViewActionExecutor" />类。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WebViewActionExecutor.Click(Microsoft.VisualStudio.TestTools.UITest.Extension.UITechnologyElement,Microsoft.VisualStudio.TestTools.UITest.Input.MouseButtons,Microsoft.VisualStudio.TestTools.UITest.Input.ModifierKeys,Microsoft.VisualStudio.TestTools.UITest.Input.Point)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WebViewActionExecutor.DoubleClick(Microsoft.VisualStudio.TestTools.UITest.Extension.UITechnologyElement,Microsoft.VisualStudio.TestTools.UITest.Input.MouseButtons,Microsoft.VisualStudio.TestTools.UITest.Input.ModifierKeys,Microsoft.VisualStudio.TestTools.UITest.Input.Point)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WebViewActionExecutor.GetControlSupportLevel(Microsoft.VisualStudio.TestTools.UITest.Extension.UITechnologyElement)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WebViewActionExecutor.Hover(Microsoft.VisualStudio.TestTools.UITest.Extension.UITechnologyElement,Microsoft.VisualStudio.TestTools.UITest.Input.Point,System.Int32)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WebViewActionExecutor.MouseMove(Microsoft.VisualStudio.TestTools.UITest.Extension.UITechnologyElement,Microsoft.VisualStudio.TestTools.UITest.Input.Point)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WebViewActionExecutor.MoveScrollWheel(Microsoft.VisualStudio.TestTools.UITest.Extension.UITechnologyElement,System.Int32,Microsoft.VisualStudio.TestTools.UITest.Input.ModifierKeys)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WebViewActionExecutor.PressModifierKeys(Microsoft.VisualStudio.TestTools.UITest.Extension.UITechnologyElement,Microsoft.VisualStudio.TestTools.UITest.Input.ModifierKeys)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WebViewActionExecutor.ReleaseKeyboard"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WebViewActionExecutor.ReleaseModifierKeys(Microsoft.VisualStudio.TestTools.UITest.Extension.UITechnologyElement,Microsoft.VisualStudio.TestTools.UITest.Input.ModifierKeys)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WebViewActionExecutor.ReleaseMouse"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WebViewActionExecutor.SendKeys(Microsoft.VisualStudio.TestTools.UITest.Extension.UITechnologyElement,System.String,Microsoft.VisualStudio.TestTools.UITest.Input.ModifierKeys,System.Boolean)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WebViewActionExecutor.StartDragging(Microsoft.VisualStudio.TestTools.UITest.Extension.UITechnologyElement,Microsoft.VisualStudio.TestTools.UITest.Input.MouseButtons,Microsoft.VisualStudio.TestTools.UITest.Input.ModifierKeys,Microsoft.VisualStudio.TestTools.UITest.Input.Point)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WebViewActionExecutor.StopDragging(Microsoft.VisualStudio.TestTools.UITest.Extension.UITechnologyElement,Microsoft.VisualStudio.TestTools.UITest.Input.Point,System.Boolean)"></member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.DirectUIControls.DirectUIControl">
+      <summary>表示一个 DirectUI 控件。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.DirectUIControls.DirectUIControl.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.DirectUIControls.DirectUIControl" />类。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.DirectUIControls.DirectUIControl.#ctor(Microsoft.VisualStudio.TestTools.UITesting.UITestControl)">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.DirectUIControls.DirectUIControl" />类。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.DirectUIControls.DirectUIControl.AutomationId">
+      <summary>获取控件的自动化 id。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.DirectUIControls.DirectUIControl.GetUITestControlsForSearch">
+      <summary>获取将用于搜索的 UITestControl 的数组。重写验证搜索属性 </summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.DirectUIControls.DirectUIControl.GetValidSearchProperties">
+      <summary> 返回有效的搜索属性的 helper 函数 </summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.DirectUIControls.DirectUIControl.State">
+      <summary>获取或设置控件的状态。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.DirectUIControls.DirectUIControl.Value">
+      <summary>获取或设置控件的状态。</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.DirectUIControls.DirectUIControl.PropertyNames">
+      <summary> 包含属性名称共有的所有 DirectUI 控件。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.DirectUIControls.DirectUIControl.PropertyNames.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.DirectUIControls.DirectUIControl.PropertyNames" />类。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.DirectUIControls.DirectUIControl.PropertyNames.AutomationId">
+      <summary> 获取控件的 automationId。可用于进行搜索。数据类型： System.String</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.DirectUIControls.DirectUIControl.PropertyNames.FrameworkId">
+      <summary> 获取控件的结构 ID 数据类型：System.String </summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlAreaHyperlink">
+      <summary>表示用于测试网页用户界面 (UI) 的区域超链接控件。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlAreaHyperlink.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlAreaHyperlink" />类。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlAreaHyperlink.#ctor(Microsoft.VisualStudio.TestTools.UITesting.UITestControl)">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlAreaHyperlink" />通过提供的父控件的类。</summary>
+      <param name="parent"><see cref="T:Microsoft.VisualStudio.TestTools.UITesting.UITestControl" />，它包含此控件。</param>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlAreaHyperlink.AbsolutePath">
+      <summary>获取此区域超链接控件的 AbsolutePath 特性的值。</summary>
+      <returns>此区域超链接控件的绝对路径特性的值。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlAreaHyperlink.Alt">
+      <summary>获取此区域超链接控件的替换文字。</summary>
+      <returns>此区域超链接控件的替换文字。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlAreaHyperlink.Href">
+      <summary>获取此区域超链接控件的 href 特性的值。</summary>
+      <returns>此区域超链接控件的 href 特性的值。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlAreaHyperlink.Target">
+      <summary>获取此区域超链接控件的目标特性的值。</summary>
+      <returns>此区域超链接控件的目标特性的值。</returns>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlCheckBox">
+      <summary>表示用于网页用户界面 (UI) 测试的复选框。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlCheckBox.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlCheckBox" />类。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlCheckBox.#ctor(Microsoft.VisualStudio.TestTools.UITesting.UITestControl)">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlCheckBox" />通过提供的父控件的类。</summary>
+      <param name="parent"><see cref="T:Microsoft.VisualStudio.TestTools.UITesting.UITestControl" />，它包含此控件。</param>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlCheckBox.Checked">
+      <summary>获取或设置一个值，该值指示复选框是否被选中。</summary>
+      <returns>如果选中复选框 ； 否则为则返回 false。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlCheckBox.LabeledBy">
+      <summary>获取此控件的标签文本。</summary>
+      <returns>此控件的标签文本。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlCheckBox.Value">
+      <summary>获取复选框的值特性的值。</summary>
+      <returns>复选框的值特性的值。</returns>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlCheckBox.PropertyNames">
+      <summary>包含每个属性的字段  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlCheckBox" />用户界面 (UI) 测试的控件，其中的每个字段命名），并返回时，相应的属性的名称。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlCheckBox.PropertyNames.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlCheckBox.PropertyNames" />类。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlCheckBox.PropertyNames.Checked">
+      <summary>返回“Checked”。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlCheckBox.PropertyNames.LabeledBy">
+      <summary>返回“LabeledBy”。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlCheckBox.PropertyNames.Value">
+      <summary>返回“Value”。</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlComboBox">
+      <summary>表示用于网页用户界面 (UI) 测试的组合框。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlComboBox.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlComboBox" />类。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlComboBox.#ctor(Microsoft.VisualStudio.TestTools.UITesting.UITestControl)">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlComboBox" />通过提供的父控件的类。</summary>
+      <param name="parent"><see cref="T:Microsoft.VisualStudio.TestTools.UITesting.UITestControl" />，它包含此控件。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlComboBox.GetContent">
+      <summary>获取控件的内容。</summary>
+      <returns>该控件的内容。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlComboBox.ItemCount">
+      <summary>获取此组合框中的项数。</summary>
+      <returns>此组合框中的项数。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlComboBox.Items">
+      <summary>获取此组合框中项的集合。</summary>
+      <returns>此组合框中项的集合。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlComboBox.LabeledBy">
+      <summary>获取组合框标签部分的文本。</summary>
+      <returns>组合框标签部分的文本。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlComboBox.SelectedIndex">
+      <summary>获取或设置此组合框中选定项的索引。</summary>
+      <returns>此组合框中选定项的索引。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlComboBox.SelectedItem">
+      <summary>获取或设置此组合框中的选定项。</summary>
+      <returns>此组合框中的选定项。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlComboBox.Size">
+      <summary>获取此组合框 Size 特性的值。</summary>
+      <returns>此组合框 Size 特性的值。</returns>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlControl">
+      <summary>为用于测试网页用户界面 (UI) 的控件提供基类。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlControl.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlControl" />类。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlControl.#ctor(Microsoft.VisualStudio.TestTools.UITesting.UITestControl)">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlControl" />类。</summary>
+      <param name="parent"><see cref="T:Microsoft.VisualStudio.TestTools.UITesting.UITestControl" />，它包含此控件。</param>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlControl.AccessKey">
+      <summary>获取此控件的 AccessKey 特性的值。</summary>
+      <returns>控件的访问键。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlControl.Class">
+      <summary>获取此控件的 Class 特性的值。</summary>
+      <returns>此控件的 Class 特性的值。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlControl.ControlDefinition">
+      <summary>获取 HTML 页中控件的定义。</summary>
+      <returns>HTML 页中控件的定义。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlControl.HelpText">
+      <summary>获取此控件的 HelpText 特性的值。</summary>
+      <returns>与此控件关联的帮助文本。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlControl.Id">
+      <summary>获取此控件的 ID 特性的值。</summary>
+      <returns>此控件的 ID。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlControl.InnerText">
+      <summary>获取此控件的文本内容。</summary>
+      <returns>此控件的文本内容。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlControl.TagInstance">
+      <summary>获取页面上控件集合中具有相同标记名称的控件的索引。</summary>
+      <returns>页面上控件集合中具有相同标记名称的控件的索引。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlControl.TagName">
+      <summary>获取此控件的标记名称。</summary>
+      <returns>此控件的标记名称。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlControl.Title">
+      <summary>获取此控件的 Title 特性的值。</summary>
+      <returns>此控件的 Title 特性的值。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlControl.Type">
+      <summary>获取此控件的 Type 特性的值。</summary>
+      <returns>此控件的 Type 特性的值。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlControl.ValueAttribute">
+      <summary>获取此控件的 Value 特性的值。</summary>
+      <returns>此控件的 Value 特性的值。</returns>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlControl.PropertyNames">
+      <summary>包含每个属性的字段  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlControl" />用户界面 (UI) 测试的控件，其中的每个字段命名），并返回时，相应的属性的名称。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlControl.PropertyNames.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlControl.PropertyNames" />类。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlControl.PropertyNames.AccessKey">
+      <summary>返回“AccessKey”。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlControl.PropertyNames.Class">
+      <summary>返回“Class”。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlControl.PropertyNames.ControlDefinition">
+      <summary>返回“ControlDefinition”。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlControl.PropertyNames.HelpText">
+      <summary>返回“HelpText”。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlControl.PropertyNames.Id">
+      <summary>返回“Id”。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlControl.PropertyNames.InnerText">
+      <summary>返回“InnerText”。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlControl.PropertyNames.TagInstance">
+      <summary>返回“TagInstance”。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlControl.PropertyNames.TagName">
+      <summary>返回“TagName”。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlControl.PropertyNames.Title">
+      <summary>返回“Title”。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlControl.PropertyNames.Type">
+      <summary>返回“Type”。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlControl.PropertyNames.ValueAttribute">
+      <summary>返回“ValueAttribute”。</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlDiv">
+      <summary>表示用于测试网页用户界面 (UI) 的 Div 控件。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlDiv.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlDiv" />类。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlDiv.#ctor(Microsoft.VisualStudio.TestTools.UITesting.UITestControl)">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlDiv" />类。</summary>
+      <param name="parent"><see cref="T:Microsoft.VisualStudio.TestTools.UITesting.UITestControl" />，它包含此控件。</param>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlDiv.DisplayText">
+      <summary>获取此控件中的文本。</summary>
+      <returns>此控件中的文本。</returns>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlDiv.PropertyNames">
+      <summary>包含每个属性的字段  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlDiv" />用户界面 (UI) 测试的控件，其中的每个字段命名），并返回时，相应的属性的名称。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlDiv.PropertyNames.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlDiv.PropertyNames" />类。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlDiv.PropertyNames.DisplayText">
+      <summary>返回“DisplayText”。</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlEdit">
+      <summary>表示用于测试网页用户界面 (UI) 的 HTML 编辑控件。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlEdit.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlEdit" />类。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlEdit.#ctor(Microsoft.VisualStudio.TestTools.UITesting.UITestControl)">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlEdit" />通过提供的父控件的类。</summary>
+      <param name="parent"><see cref="T:Microsoft.VisualStudio.TestTools.UITesting.UITestControl" />，它包含此控件。</param>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlEdit.CopyPastedText">
+      <summary>使用复制和粘贴获取此编辑控件的文本内容。</summary>
+      <returns>此编辑控件的文本内容。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlEdit.DefaultText">
+      <summary>获取此编辑控件的默认文本。</summary>
+      <returns>此编辑控件的默认文本。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlEdit.IsPassword">
+      <summary>获取一个值，该值指示此编辑控件是否为密码控件。</summary>
+      <returns>如果此编辑控件为密码控件。 否则为则返回 false。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlEdit.LabeledBy">
+      <summary>获取此控件的标签的文本。</summary>
+      <returns>控件的标签文本。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlEdit.MaxLength">
+      <summary>获取此编辑控件的内容最大长度。</summary>
+      <returns>此编辑控件的内容最大长度。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlEdit.Password">
+      <summary>获取此编辑控件的已编码的内容。</summary>
+      <returns>此编辑控件的已编码的内容。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlEdit.ReadOnly">
+      <summary>获取一个值，该值指示此编辑控件是否为只读。</summary>
+      <returns>如果此编辑控件，是只读的 ； 否则为则返回 false。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlEdit.Text">
+      <summary>获取此编辑控件的内容。</summary>
+      <returns>此编辑控件的内容。</returns>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlEdit.PropertyNames">
+      <summary>包含每个属性的字段  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlEdit" />用户界面 (UI) 测试的控件，其中的每个字段命名），并返回时，相应的属性的名称。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlEdit.PropertyNames.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlEdit.PropertyNames" />类。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlEdit.PropertyNames.CopyPastedText">
+      <summary>返回“CopyPastedText”。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlEdit.PropertyNames.DefaultText">
+      <summary>返回“DefaultText”。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlEdit.PropertyNames.IsPassword">
+      <summary>返回“IsPassword”。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlEdit.PropertyNames.LabeledBy">
+      <summary>返回“LabeledBy”。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlEdit.PropertyNames.MaxLength">
+      <summary>返回“MaxLength”。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlEdit.PropertyNames.Password">
+      <summary>返回“Password”。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlEdit.PropertyNames.ReadOnly">
+      <summary>返回“ReadOnly”。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlEdit.PropertyNames.Text">
+      <summary>返回“Text”。</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlEditableDiv">
+      <summary>表示用于网页用户界面 (UI) 测试的可编辑 Div 控件。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlEditableDiv.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlEditableDiv" />类。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlEditableDiv.#ctor(Microsoft.VisualStudio.TestTools.UITesting.UITestControl)">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlEditableDiv" />通过提供的父控件的类。</summary>
+      <param name="parent"><see cref="T:Microsoft.VisualStudio.TestTools.UITesting.UITestControl" />，它包含此控件。</param>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlEditableDiv.CopyPastedText">
+      <summary>使用复制和粘贴获取或设置文本框中的文本。可用于进行搜索。</summary>
+      <returns>文本框中的文本。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlEditableDiv.DefaultText">
+      <summary>获取编辑控件的默认文本。</summary>
+      <returns>默认文本。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlEditableDiv.IsPassword">
+      <summary>获取一个值，该值指示控件是否为密码控件。</summary>
+      <returns>如果该控件为密码控件。 否则为则返回 false。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlEditableDiv.LabeledBy">
+      <summary>获取控件的标签文本。</summary>
+      <returns>控件的标签文本。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlEditableDiv.Password">
+      <summary>获取控件的已编码的内容。</summary>
+      <returns>已编码的内容。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlEditableDiv.ReadOnly">
+      <summary>获取一个值，该值指示控件是否为只读。</summary>
+      <returns>如果该控件是只读的 ； 否则为则返回 false。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlEditableDiv.Text">
+      <summary>获取或设置控件的内容。</summary>
+      <returns>控件的内容。</returns>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlEditableDiv.PropertyNames">
+      <summary>包含每个属性的字段  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlEditableDiv" />用户界面 (UI) 测试的控件，其中的每个字段命名），并返回时，相应的属性的名称。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlEditableDiv.PropertyNames.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlEditableDiv.PropertyNames" />类。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlEditableDiv.PropertyNames.CopyPastedText">
+      <summary>返回“CopyPastedText”。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlEditableDiv.PropertyNames.DefaultText">
+      <summary>返回“DefaultText”。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlEditableDiv.PropertyNames.IsPassword">
+      <summary>返回“IsPassword”。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlEditableDiv.PropertyNames.LabeledBy">
+      <summary>返回“LabeledBy”。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlEditableDiv.PropertyNames.Password">
+      <summary>返回“Password”。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlEditableDiv.PropertyNames.ReadOnly">
+      <summary>返回“ReadOnly”。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlEditableDiv.PropertyNames.Text">
+      <summary>返回“Text”。</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlEditableSpan.PropertyNames">
+      <summary>包含每个属性的字段  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlEditableSpan" />用户界面 (UI) 测试的控件，其中的每个字段命名），并返回时，相应的属性的名称。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlEditableSpan.PropertyNames.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlEditableSpan.PropertyNames" />类。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlEditableSpan.PropertyNames.CopyPastedText">
+      <summary>返回“CopyPastedText”。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlEditableSpan.PropertyNames.DefaultText">
+      <summary>返回“DefaultText”。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlEditableSpan.PropertyNames.IsPassword">
+      <summary>返回“IsPassword”。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlEditableSpan.PropertyNames.LabeledBy">
+      <summary>返回“LabeledBy”。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlEditableSpan.PropertyNames.Password">
+      <summary>返回“Password”。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlEditableSpan.PropertyNames.ReadOnly">
+      <summary>返回“ReadOnly”。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlEditableSpan.PropertyNames.Text">
+      <summary>返回“Text”。</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlFrame">
+      <summary>表示用于网页用户界面 (UI) 测试的框架控件。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlFrame.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlFrame" />类。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlFrame.#ctor(Microsoft.VisualStudio.TestTools.UITesting.UITestControl)">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlFrame" />类。</summary>
+      <param name="parent"><see cref="T:Microsoft.VisualStudio.TestTools.UITesting.UITestControl" />，它包含此控件。</param>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlFrame.AbsolutePath">
+      <summary>获取框架控件的内容的绝对路径。</summary>
+      <returns>框架控件的内容的绝对路径。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlFrame.PageUrl">
+      <summary>获取框架中出现的页面的 URL。</summary>
+      <returns>框架中出现的页面的 URL。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlFrame.Scrollable">
+      <summary>获取一个指示此框架控件是否可滚动的值。</summary>
+      <returns>如果该框架控件是可滚动的。 否则为则返回 false。</returns>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlFrame.PropertyNames">
+      <summary>包含每个属性的字段  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlFrame" />用户界面 (UI) 测试的控件，其中的每个字段命名），并返回时，相应的属性的名称。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlFrame.PropertyNames.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlFrame.PropertyNames" />类。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlFrame.PropertyNames.AbsolutePath">
+      <summary>返回“AbsolutePath”。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlFrame.PropertyNames.PageUrl">
+      <summary>返回“PageUrl”。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlFrame.PropertyNames.Scrollable">
+      <summary>返回“Scrollable”。</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlHeaderCell">
+      <summary>表示用于网页用户界面 (UI) 测试的复选框。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlHeaderCell.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlHeaderCell" />类。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlHeaderCell.#ctor(Microsoft.VisualStudio.TestTools.UITesting.UITestControl)">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlHeaderCell" />类。</summary>
+      <param name="parent"><see cref="T:Microsoft.VisualStudio.TestTools.UITesting.UITestControl" />，它包含此控件。</param>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlHeaderCell.ColumnIndex">
+      <summary>获取标题行中此标题单元格的索引。</summary>
+      <returns>标题行中此标题单元格的索引。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlHeaderCell.RowIndex">
+      <summary>获取包含此标题单元格的行的索引。</summary>
+      <returns>包含此标题单元格的行的索引。</returns>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlHyperlink">
+      <summary>表示用于网页用户界面 (UI) 测试的超链接控件。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlHyperlink.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlHyperlink" />类。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlHyperlink.#ctor(Microsoft.VisualStudio.TestTools.UITesting.UITestControl)">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlHyperlink" />类。</summary>
+      <param name="parent"><see cref="T:Microsoft.VisualStudio.TestTools.UITesting.UITestControl" />，它包含此控件。</param>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlHyperlink.AbsolutePath">
+      <summary>获取此超链接控件的绝对路径。</summary>
+      <returns>此超链接控件的绝对路径。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlHyperlink.Alt">
+      <summary>获取此控件的替换文字（如果目标不可用）。</summary>
+      <returns>此控件的替换文字（如果目标不可用）。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlHyperlink.Href">
+      <summary>获取此控件的 href 特性的值。</summary>
+      <returns>此控件的 href 特性的值。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlHyperlink.Target">
+      <summary>获取此超链接控件的目标。</summary>
+      <returns>此超链接控件的目标。</returns>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlHyperlink.PropertyNames">
+      <summary>包含每个属性的字段  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlCheckBox" />用户界面 (UI) 测试的控件，其中的每个字段命名），并返回时，相应的属性的名称。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlHyperlink.PropertyNames.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlHyperlink.PropertyNames" />类。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlHyperlink.PropertyNames.AbsolutePath">
+      <summary>返回“AbsolutePath”。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlHyperlink.PropertyNames.Alt">
+      <summary>返回“Alt”。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlHyperlink.PropertyNames.Href">
+      <summary>返回“Href”。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlHyperlink.PropertyNames.Target">
+      <summary>返回“Target”。</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlIFrame.PropertyNames">
+      <summary>包含每个属性的字段  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlIFrame" />用户界面 (UI) 测试的控件，其中的每个字段命名），并返回时，相应的属性的名称。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlIFrame.PropertyNames.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlIFrame.PropertyNames" />类。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlIFrame.PropertyNames.AbsolutePath">
+      <summary>返回“AbsolutePath”。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlIFrame.PropertyNames.PageUrl">
+      <summary>返回“PageUrl”。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlIFrame.PropertyNames.Scrollable">
+      <summary>返回“Scrollable”。</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlImage.PropertyNames">
+      <summary>包含每个属性的字段  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlImage" />用户界面 (UI) 测试的控件，其中的每个字段命名），并返回时，相应的属性的名称。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlImage.PropertyNames.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlImage.PropertyNames" />类。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlImage.PropertyNames.AbsolutePath">
+      <summary>返回“AbsolutePath”。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlImage.PropertyNames.Alt">
+      <summary>返回“Alt”。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlImage.PropertyNames.Href">
+      <summary>返回“Href”。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlImage.PropertyNames.LinkAbsolutePath">
+      <summary>返回“LinkAbsolutePath”。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlImage.PropertyNames.Src">
+      <summary>返回“Src”。</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlInputButton">
+      <summary>表示用于网页用户界面 (UI) 测试的输入按钮。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlInputButton.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlInputButton" />类。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlInputButton.#ctor(Microsoft.VisualStudio.TestTools.UITesting.UITestControl)">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlInputButton" />类。</summary>
+      <param name="parent"><see cref="T:Microsoft.VisualStudio.TestTools.UITesting.UITestControl" />，它包含此控件。</param>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlInputButton.DisplayText">
+      <summary>获取此输入按钮的显示文本。</summary>
+      <returns>此输入按钮的显示文本。</returns>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlLabel.PropertyNames">
+      <summary>包含每个属性的字段  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlLabel" />用户界面 (UI) 测试的控件，其中的每个字段命名），并返回时，相应的属性的名称。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlLabel.PropertyNames.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlLabel.PropertyNames" />类。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlLabel.PropertyNames.DisplayText">
+      <summary>返回“DisplayText”。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlLabel.PropertyNames.LabelFor">
+      <summary>返回“LabelFor”。</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlList">
+      <summary>表示用于网页用户界面 (UI) 测试的列表控件。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlList.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlList" />类。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlList.#ctor(Microsoft.VisualStudio.TestTools.UITesting.UITestControl)">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlList" />类。</summary>
+      <param name="parent"><see cref="T:Microsoft.VisualStudio.TestTools.UITesting.UITestControl" />，它包含此控件。</param>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlList.GetContent">
+      <summary>获取控件的内容。</summary>
+      <returns>该控件的内容。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlList.IsMultipleSelection">
+      <summary>获取一个值，该值此列表控件是否允许选择多个项。</summary>
+      <returns>如果此控件允许选择多个项。 否则为则返回 false。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlList.ItemCount">
+      <summary>获取此列表中的项数。</summary>
+      <returns>此列表中的项数。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlList.Items">
+      <summary>获取此列表中的项的集合。</summary>
+      <returns>此列表中的项的集合。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlList.LabeledBy">
+      <summary>获取此列表标签中的显示文本。</summary>
+      <returns>此列表标签中的显示文本。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlList.SelectedIndices">
+      <summary>获取所有选定项的索引号的数组。</summary>
+      <returns>所有选定项的索引号的数组。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlList.SelectedItems">
+      <summary>获取选定项的数组。</summary>
+      <returns>选定项的数组。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlList.SelectedItemsAsString">
+      <summary>获取一个字符串，该字符串包含此列表中选定项的逗号分隔列表。</summary>
+      <returns>一个字符串，该字符串包含列表中选定项的逗号分隔列表。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlList.Size">
+      <summary>获取此控件的 Size 特性的值。</summary>
+      <returns>此控件的 Size 特性的值。</returns>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlListItem">
+      <summary>表示用于网页用户界面 (UI) 测试的列表项控件。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlListItem.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlListItem" />类。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlListItem.#ctor(Microsoft.VisualStudio.TestTools.UITesting.UITestControl)">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlListItem" />类。</summary>
+      <param name="parent"><see cref="T:Microsoft.VisualStudio.TestTools.UITesting.UITestControl" />，它包含此控件。</param>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlListItem.DisplayText">
+      <summary>获取此列表项的显示文本。</summary>
+      <returns>此列表项的显示文本。</returns>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlListItem.Select">
+      <summary>选择列表或组合框列表中。</summary>
+      <exception cref="T:System.InvalidOperationException">列表项不充当列表或 combobox 控件的一部分。</exception>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlListItem.Selected">
+      <summary>获取一个值，该值指示此列表项是否处于选定状态。</summary>
+      <returns>如果此列表中的选定 ； 否则为则返回 false。</returns>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlMedia">
+      <summary>表示 Html 媒体控件。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlMedia.#ctor">
+      <summary>创建 HtmlMedia 类的新实例。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlMedia.#ctor(Microsoft.VisualStudio.TestTools.UITesting.UITestControl)"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlMedia.AutoPlay">
+      <summary>获取此媒体的自动播放特性的值。</summary>
+      <returns>返回 <see cref="T:System.Boolean" />。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlMedia.Controls">
+      <summary>获取此媒体的控件特性的值。</summary>
+      <returns>返回 <see cref="T:System.Boolean" />。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlMedia.CurrentSrc">
+      <summary>获取媒体的当前源。</summary>
+      <returns>返回 <see cref="T:System.String" />。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlMedia.CurrentTime">
+      <summary>获取媒体的当前播放时间。</summary>
+      <returns>返回 <see cref="T:System.TimeSpan" />。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlMedia.CurrentTimeAsString">
+      <summary>获取作为字符串的媒体的当前播放时间。</summary>
+      <returns>返回 <see cref="T:System.String" />。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlMedia.Duration">
+      <summary>获取媒体的持续时间。</summary>
+      <returns>返回 <see cref="T:System.TimeSpan" />。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlMedia.DurationAsString">
+      <summary>获取媒体作为字符串的持续时间。</summary>
+      <returns>返回 <see cref="T:System.String" />。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlMedia.Ended">
+      <summary>获取媒体的结束状态。</summary>
+      <returns>返回 <see cref="T:System.Boolean" />。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlMedia.Loop">
+      <summary>获取此媒体的循环特性的值。</summary>
+      <returns>返回 <see cref="T:System.Boolean" />。</returns>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlMedia.Mute">
+      <summary>将此媒体静音。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlMedia.Muted">
+      <summary>获取媒体的静音状态。</summary>
+      <returns>返回 <see cref="T:System.Boolean" />。</returns>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlMedia.Pause">
+      <summary>暂停媒体。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlMedia.Pause(System.TimeSpan)">
+      <summary>在指定的时间暂停媒体。</summary>
+      <param name="pauseTime">暂停媒体时间。</param>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlMedia.Paused">
+      <summary>获取媒体的暂停状态。</summary>
+      <returns>返回 <see cref="T:System.Boolean" />。</returns>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlMedia.Play">
+      <summary>播放媒介。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlMedia.Play(System.TimeSpan)">
+      <summary>从指定的开始时间播放媒介。</summary>
+      <param name="startTime">启动时间。</param>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlMedia.PlaybackRate">
+      <summary>获取媒体的播放速率。</summary>
+      <returns>返回 <see cref="T:System.Single" />。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlMedia.ReadyState">
+      <summary>获取媒体的就绪状态值。</summary>
+      <returns>返回 <see cref="T:System.Int32" />。</returns>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlMedia.Seek(System.TimeSpan)">
+      <summary>搜寻媒体为指定的时间。</summary>
+      <param name="seekToTime">查找时间。</param>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlMedia.Seeking">
+      <summary>获取媒体的查找状态。</summary>
+      <returns>返回 <see cref="T:System.Boolean" />。</returns>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlMedia.SetVolume(System.Single)">
+      <summary>设置媒体的音量。</summary>
+      <param name="volume">要设置的容量。</param>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlMedia.Src">
+      <summary>获取此媒体的 src 特性的值。</summary>
+      <returns>返回 <see cref="T:System.String" />。</returns>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlMedia.Unmute">
+      <summary>Unmutes 媒介。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlMedia.Volume">
+      <summary>获取媒体的当前量。</summary>
+      <returns>返回 <see cref="T:System.Single" />。</returns>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlMedia.PropertyNames">
+      <summary>包含属性名称的 HtmlMedia。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlMedia.PropertyNames.#ctor"></member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlMedia.PropertyNames.AutoPlay">
+      <summary>获取媒体的自动播放属性的值。数据类型：System.Boolean</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlMedia.PropertyNames.Controls">
+      <summary>获取媒体的控件特性的值。数据类型：System.Boolean</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlMedia.PropertyNames.CurrentSrc">
+      <summary>获取媒体的当前源。数据类型： System.String</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlMedia.PropertyNames.CurrentTime">
+      <summary>获取媒体的当前时间。数据类型：System.TimeSpan</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlMedia.PropertyNames.CurrentTimeAsString">
+      <summary>获取字符串形式的当前媒体的时间。数据类型： System.String</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlMedia.PropertyNames.Duration">
+      <summary>获取媒体的持续时间。数据类型：System.TimeSpan</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlMedia.PropertyNames.DurationAsString">
+      <summary>以字符串形式获取媒体的持续时间。数据类型：字符串</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlMedia.PropertyNames.Ended">
+      <summary>获取媒体的结束状态。数据类型：System.Boolean</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlMedia.PropertyNames.Loop">
+      <summary>获取媒体的循环属性的值。数据类型：System.Boolean</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlMedia.PropertyNames.Muted">
+      <summary>获取媒体的静音状态。数据类型：System.Boolean</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlMedia.PropertyNames.Paused">
+      <summary>获取媒体的暂停状态。数据类型：System.Boolean</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlMedia.PropertyNames.PlaybackRate">
+      <summary>获取或设置媒体的播放速率。数据类型：浮点数</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlMedia.PropertyNames.ReadyState">
+      <summary>获取媒体的就绪状态值。数据类型：int</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlMedia.PropertyNames.Seeking">
+      <summary>获取媒体的查找状态。数据类型：System.Boolean</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlMedia.PropertyNames.Src">
+      <summary>获取媒体的 src 属性的值。可用于进行搜索。数据类型： System.String</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlMedia.PropertyNames.Volume">
+      <summary>获取媒体的当前量。数据类型：浮点数</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlScrollBar">
+      <summary>表示用于网页用户界面 (UI) 测试的滚动条控件。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlScrollBar.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlScrollBar" />类。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlScrollBar.#ctor(Microsoft.VisualStudio.TestTools.UITesting.UITestControl)">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlScrollBar" />通过提供的父控件的类。</summary>
+      <param name="parent"><see cref="T:Microsoft.VisualStudio.TestTools.UITesting.UITestControl" />，它包含此控件。</param>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlScrollBar.Orientation">
+      <summary>获取此滚动条的方向说明。</summary>
+      <returns>此滚动条的方向说明。</returns>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlScrollBar.PropertyNames">
+      <summary>包含每个属性的字段  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlScrollBar" />用户界面 (UI) 测试的控件，其中的每个字段命名），并返回时，相应的属性的名称。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlScrollBar.PropertyNames.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlScrollBar.PropertyNames" />类。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlScrollBar.PropertyNames.Orientation">
+      <summary>返回“Orientation”。</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlSlider">
+      <summary>表示 HTML 滑块控件。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlSlider.#ctor">
+      <summary>创建的 HtmlSlider 类的新实例。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlSlider.#ctor(Microsoft.VisualStudio.TestTools.UITesting.UITestControl)"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlSlider.Disabled">
+      <summary>获取控件是否被禁用。</summary>
+      <returns>返回 <see cref="T:System.Boolean" />。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlSlider.Max">
+      <summary>获取滑块上允许的最大位置。</summary>
+      <returns>返回 <see cref="T:System.String" />。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlSlider.Min">
+      <summary>获取滑块上允许的最小位置。</summary>
+      <returns>返回 <see cref="T:System.String" />。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlSlider.Required">
+      <summary>获取一个值，该值指示控件必需。</summary>
+      <returns>返回 <see cref="T:System.Boolean" />。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlSlider.Step">
+      <summary>获取滑块上允许的步长值。</summary>
+      <returns>返回 <see cref="T:System.String" />。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlSlider.Value">
+      <summary>获取作为字符串的滑块的值。</summary>
+      <returns>返回 <see cref="T:System.String" />。</returns>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlSlider.ValueAsNumber">
+      <summary>获取浮点数形式的滑块的当前值。</summary>
+      <returns>返回 <see cref="T:System.Double" />。</returns>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlSlider.PropertyNames">
+      <summary>包含属性名称的 HtmlSlider</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlSlider.PropertyNames.#ctor"></member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlSlider.PropertyNames.Disabled"></member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlSlider.PropertyNames.Max"></member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlSlider.PropertyNames.Min"></member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlSlider.PropertyNames.Required"></member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlSlider.PropertyNames.Step"></member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlSlider.PropertyNames.Value"></member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlSlider.PropertyNames.ValueAsNumber"></member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlSpan">
+      <summary>表示用于网页用户界面 (UI) 测试的 span 控件。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlSpan.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlSpan" />类。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlSpan.#ctor(Microsoft.VisualStudio.TestTools.UITesting.UITestControl)">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlSpan" />类。</summary>
+      <param name="parent"><see cref="T:Microsoft.VisualStudio.TestTools.UITesting.UITestControl" />，它包含此控件。</param>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlSpan.DisplayText">
+      <summary>获取在此 span 控件中显示的文本。</summary>
+      <returns>在此 span 控件中显示的文本。</returns>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlSpan.PropertyNames">
+      <summary>包含每个属性的字段  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlSpan" />用户界面 (UI) 测试的控件，其中的每个字段命名），并返回时，相应的属性的名称。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlSpan.PropertyNames.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlSpan.PropertyNames" />类。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlSpan.PropertyNames.DisplayText">
+      <summary>返回“DisplayText”。</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlVideo.PropertyNames">
+      <summary>包含 HtmlVideo 的属性名称。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlVideo.PropertyNames.#ctor"></member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlVideo.PropertyNames.Poster">
+      <summary>获取此视频的发布者特性的值。可用于进行搜索。数据类型： System.String</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlVideo.PropertyNames.VideoHeight"></member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.HtmlControls.HtmlVideo.PropertyNames.VideoWidth">
+      <summary>获取视频的宽度。数据类型：System.Int32</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlButton">
+      <summary>表示一个 Xaml 按钮控件。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlButton.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlButton" />类。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlButton.#ctor(Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlControl)">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlButton" />类。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlButton.DisplayText">
+      <summary>获取此按钮的显示文本。</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlButton.PropertyNames">
+      <summary> 包含 XamlButton 的属性名称 </summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlButton.PropertyNames.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlButton.PropertyNames" />类。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlButton.PropertyNames.DisplayText">
+      <summary> 获取在按钮显示的文本数据类型：System.String </summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlCheckBox">
+      <summary>表示一个 Xaml 复选框控件。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlCheckBox.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlCheckBox" />类。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlCheckBox.#ctor(Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlControl)">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlCheckBox" />类。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlCheckBox.Checked">
+      <summary>获取或设置复选框的选中的状态。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlCheckBox.Indeterminate">
+      <summary> 获取或设置复选框的不确定状态。</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlCheckBox.PropertyNames">
+      <summary> 包含 XamlCheckBox 的属性名称。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlCheckBox.PropertyNames.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlCheckBox.PropertyNames" />类。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlCheckBox.PropertyNames.Checked">
+      <summary>获取或设置复选框的选中的状态。数据类型： System.Boolean</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlCheckBox.PropertyNames.Indeterminate">
+      <summary> 获取或设置复选框的不确定状态。数据类型： System.Boolean</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlComboBox">
+      <summary>表示一个 WinDotNet 组合框控件。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlComboBox.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlComboBox" />类。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlComboBox.#ctor(Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlControl)">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlComboBox" />类。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlComboBox.Expanded">
+      <summary>获取或设置组合框的扩展的状态。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlComboBox.GetContent">
+      <summary>获取控件的内容。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlComboBox.Items">
+      <summary> 获取 listitems 的集合在组合框下。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlComboBox.SelectedIndex">
+      <summary>获取或设置组合框中选定项的索引。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlComboBox.SelectedItem">
+      <summary>获取或设置组合框中的选定的项。</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlComboBox.PropertyNames">
+      <summary> 包含 WinDotNetComboBox 的属性名称。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlComboBox.PropertyNames.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlComboBox.PropertyNames" />类。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlComboBox.PropertyNames.Expanded">
+      <summary>获取或设置组合框的扩展的状态。数据类型： 布尔型</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlComboBox.PropertyNames.Items">
+      <summary> 获取 listitems 的集合在组合框下。数据类型：Microsoft.VisualStudio.TestTools.UITesting.UITestControlCollection </summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlComboBox.PropertyNames.SelectedIndex">
+      <summary>获取或设置组合框中选定项的索引。数据类型： System.Int32</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlComboBox.PropertyNames.SelectedItem">
+      <summary>获取或设置组合框中的选定的项。数据类型： System.String</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlControl">
+      <summary>表示一个 Xaml 控件。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlControl.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlControl" />类。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlControl.#ctor(Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlControl)">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlControl" />类。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlControl.AcceleratorKey">
+      <summary> 获取控件的快捷键。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlControl.AccessKey">
+      <summary>获取控件的访问键。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlControl.AutomationId">
+      <summary>获取控件的自动化 id。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlControl.Font">
+      <summary>，如果 TextProperty 支持，获取字体。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlControl.FontSize">
+      <summary> 获取控件的 FontSize。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlControl.FontWeight">
+      <summary> 获取控件的 FontWeight。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlControl.FrameworkId">
+      <summary>获取与控件关联的 FrameworkId。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlControl.GetUITestControlsForSearch">
+      <summary>获取将用于搜索的 UITestControl 的数组。重写验证搜索属性 </summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlControl.HelpText">
+      <summary>获取与控件关联的帮助文本。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlControl.ItemStatus"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlControl.LabeledBy">
+      <summary>获取控件的标签文本。</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlControl.PropertyNames">
+      <summary> 包含属性名称共有的所有 XAML 控件。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlControl.PropertyNames.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlControl.PropertyNames" />类。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlControl.PropertyNames.AcceleratorKey">
+      <summary> 获取控件的快捷键。可用于进行搜索。数据类型： System.String</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlControl.PropertyNames.AccessKey">
+      <summary>获取控件的访问键。可用于进行搜索。数据类型： System.String</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlControl.PropertyNames.AutomationId">
+      <summary> 获取控件的 automationId。可用于进行搜索。数据类型： System.String</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlControl.PropertyNames.Font">
+      <summary>获取控件的字体。可用于进行搜索。数据类型： System.String</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlControl.PropertyNames.FontSize">
+      <summary>获取控件的字体大小。可用于进行搜索。数据类型： System.Double</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlControl.PropertyNames.FontWeight">
+      <summary> 获取控件的字体权重。可用于进行搜索。数据类型： System.Int32</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlControl.PropertyNames.FrameworkId">
+      <summary> 获取控件的 FrameworkId。可用于进行搜索。数据类型： System.String</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlControl.PropertyNames.HelpText">
+      <summary>获取与控件关联的帮助文本。数据类型： System.String</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlControl.PropertyNames.ItemStatus">
+      <summary> 获取控件的项目状态。数据类型： System.String</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlControl.PropertyNames.LabeledBy">
+      <summary> 获取控件的 LabeledBy。可用于进行搜索。数据类型： System.String</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlEdit">
+      <summary>表示 Xaml 编辑控件。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlEdit.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlEdit" />类。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlEdit.#ctor(Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlControl)">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlEdit" />类。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlEdit.IsPassword">
+      <summary>获取一个值，该值指示编辑控件是否为密码控件。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlEdit.Password">
+      <summary> 将密码类型的编码文本编辑控件 </summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlEdit.ReadOnly">
+      <summary>获取一个值，该值指示编辑控件是否为只读。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlEdit.SelectionText">
+      <summary> 获取在编辑控件中选择的文本。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlEdit.Text">
+      <summary>获取或设置编辑控件中的文本。</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlEdit.PropertyNames">
+      <summary>包含属性名称的 XamlEdit。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlEdit.PropertyNames.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlEdit.PropertyNames" />类。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlEdit.PropertyNames.IsPassword">
+      <summary>获取一个值，该值指示编辑控件是否为密码控件。数据类型： System.Boolean</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlEdit.PropertyNames.Password">
+      <summary> 将密码类型的编码文本数据类型的编辑控件：System.String </summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlEdit.PropertyNames.ReadOnly">
+      <summary>获取一个值，该值指示编辑控件是否为只读。数据类型： System.Boolean</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlEdit.PropertyNames.SelectionText">
+      <summary> 获取在编辑控件中选择的文本。数据类型： System.String</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlEdit.PropertyNames.Text">
+      <summary>获取或设置编辑控件中的文本。数据类型： System.String</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlFlipView">
+      <summary> 表示 XAML FlipView 控件。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlFlipView.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlFlipView" />类。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlFlipView.#ctor(Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlControl)">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlFlipView" />类。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlFlipView.FlipNext">
+      <summary> 使用的方法接下来在 XamlFlipView 导航 </summary>
+      <exception cref="T:System.InvalidOperationException">导航，如果失败，则会引发 InvalidOperationException。</exception>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlFlipView.FlipPrevious">
+      <summary> 使用的方法定位以前在 XamlFlipView </summary>
+      <exception cref="T:System.InvalidOperationException">导航，如果失败，则会引发 InvalidOperationException。</exception>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlFlipView.ItemNames">
+      <summary>获取控件的 ItemNames。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlFlipView.Items">
+      <summary>获取子的 FlipView FlipViewItems 的集合。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlFlipView.SelectedIndex">
+      <summary>获取或设置选定项的索引的 FlipView。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlFlipView.SelectedItem">
+      <summary>获取或设置选定的项的 FlipView。</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlFlipView.PropertyNames">
+      <summary>包含属性名称的 XamlFlipView。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlFlipView.PropertyNames.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlFlipView.PropertyNames" />类。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlFlipView.PropertyNames.ItemNames"></member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlFlipView.PropertyNames.Items">
+      <summary> 获取子 FlipView 的 FlipView 项目的集合。数据类型：Microsoft.VisualStudio.TestTools.UITesting.UITestControlCollection </summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlFlipView.PropertyNames.SelectedIndex">
+      <summary>获取或设置选定项的索引的 FlipView。数据类型： System.Int32</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlFlipView.PropertyNames.SelectedItem">
+      <summary>获取选定的项的 FlipView。数据类型： System.String</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlFlipViewItem">
+      <summary> 表示 XAML FlipViewItem 控件。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlFlipViewItem.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlFlipViewItem" />类。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlFlipViewItem.#ctor(Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlControl)">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlFlipViewItem" />类。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlFlipViewItem.DisplayText">
+      <summary> 获取 FlipViewItem 的显示文本。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlFlipViewItem.Select">
+      <summary> 选择在 FlipView 的 FlipView 项目。</summary>
+      <exception cref="T:System.InvalidOperationException">FlipViewItem 不是 FlipView 控件的部分</exception>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlFlipViewItem.Selected">
+      <summary>获取的值，该值指示是否选择了 FlipViewItem。</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlFlipViewItem.PropertyNames">
+      <summary> 包含 XamlFlipViewItem 的属性名称。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlFlipViewItem.PropertyNames.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlFlipViewItem.PropertyNames" />类。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlFlipViewItem.PropertyNames.DisplayText">
+      <summary> 获取 flipViewitem 的显示文本。数据类型： System.String</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlFlipViewItem.PropertyNames.Selected">
+      <summary>获取的值，该值指示是否选择了 flipViewitem。数据类型： System.Boolean</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlHub"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlHub.#ctor"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlHub.#ctor(Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlControl)"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlHub.SectionNames"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlHub.Sections"></member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlHub.PropertyNames"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlHub.PropertyNames.#ctor"></member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlHub.PropertyNames.SectionNames"></member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlHub.PropertyNames.Sections"></member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlHubSection"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlHubSection.#ctor"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlHubSection.#ctor(Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlControl)"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlHubSection.DisplayText"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlHubSection.IsHeaderInteractable"></member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlHubSection.PropertyNames"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlHubSection.PropertyNames.#ctor"></member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlHubSection.PropertyNames.DisplayText"></member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlHubSection.PropertyNames.IsHeaderInteractable"></member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlHyperlink"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlHyperlink.#ctor"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlHyperlink.#ctor(Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlControl)"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlHyperlink.DisplayText"></member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlHyperlink.PropertyNames"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlHyperlink.PropertyNames.#ctor"></member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlHyperlink.PropertyNames.DisplayText"></member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlList">
+      <summary>表示一个 Xaml 列表控件。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlList.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlList" />类。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlList.#ctor(Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlControl)">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlList" />类。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlList.GetContent">
+      <summary>获取控件的内容。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlList.IsMultipleSelection"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlList.Items">
+      <summary> 获取子键的集合列表中的项。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlList.SelectedIndices">
+      <summary> 获取或设置列表中选定项的索引。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlList.SelectedItems">
+      <summary> 获取或设置列表中选定项的列表。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlList.SelectedItemsAsString">
+      <summary>获取或设置选定的项的列表，以逗号分隔的格式。</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlList.PropertyNames">
+      <summary>包含属性名称的 XamlList。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlList.PropertyNames.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlList.PropertyNames" />类。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlList.PropertyNames.IsMultipleSelection">
+      <summary> 获取指示列表是否的值支持数据类型的多个选择：System.Boolean </summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlList.PropertyNames.Items">
+      <summary> 获取子键的集合列表中的项。数据类型：Microsoft.VisualStudio.TestTools.UITesting.UITestControlCollection </summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlList.PropertyNames.SelectedIndices">
+      <summary> 获取或设置列表中选定项的索引。数据类型： System.Int32]</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlList.PropertyNames.SelectedItems">
+      <summary> 获取或设置列表中选定项的列表。数据类型： System.String]</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlList.PropertyNames.SelectedItemsAsString">
+      <summary>获取或设置选定的项的列表，以逗号分隔格式。数据类型： System.String</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlListItem">
+      <summary> 表示 XAML 列表项控件。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlListItem.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlListItem" />类。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlListItem.#ctor(Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlControl)">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlListItem" />类。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlListItem.DisplayText">
+      <summary>获取列表项的显示文本。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlListItem.Select">
+      <summary> 选择列表或组合框列表中。</summary>
+      <exception cref="T:System.InvalidOperationException">列表项不充当列表或组合框控件的部分。</exception>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlListItem.Selected">
+      <summary>获取的值，该值指示列表项是否被选定。</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlListItem.PropertyNames">
+      <summary>包含属性名称的 XamlListItem。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlListItem.PropertyNames.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlListItem.PropertyNames" />类。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlListItem.PropertyNames.DisplayText">
+      <summary>获取列表项的显示文本。数据类型： System.String</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlListItem.PropertyNames.Selected">
+      <summary>获取的值，该值指示列表项是否被选定。数据类型： System.Boolean</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlMenu"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlMenu.#ctor"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlMenu.#ctor(Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlControl)"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlMenu.Items"></member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlMenu.PropertyNames"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlMenu.PropertyNames.#ctor"></member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlMenu.PropertyNames.Items"></member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlMenuItem"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlMenuItem.#ctor"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlMenuItem.#ctor(Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlControl)"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlMenuItem.CanToggle"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlMenuItem.Checked"></member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlMenuItem.DisplayText"></member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlMenuItem.PropertyNames"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlMenuItem.PropertyNames.#ctor"></member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlMenuItem.PropertyNames.CanToggle"></member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlMenuItem.PropertyNames.Checked"></member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlMenuItem.PropertyNames.DisplayText"></member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlProgressBar">
+      <summary>表示 Xaml 进度栏控件。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlProgressBar.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlProgressBar" />类。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlProgressBar.#ctor(Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlControl)">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlProgressBar" />类。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlProgressBar.MaximumPosition">
+      <summary>获取进度栏的最大值。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlProgressBar.MinimumPosition">
+      <summary>获取进度栏的最小值。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlProgressBar.Position">
+      <summary>获取进度栏的当前位置。</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlProgressBar.PropertyNames">
+      <summary>包含属性名称的 XamlProgressBar。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlProgressBar.PropertyNames.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlProgressBar.PropertyNames" />类。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlProgressBar.PropertyNames.MaximumPosition">
+      <summary>获取进度栏的最大值。数据类型： System.Double</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlProgressBar.PropertyNames.MinimumPosition">
+      <summary>获取进度栏的最小值。数据类型： System.Double</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlProgressBar.PropertyNames.Position">
+      <summary>获取或设置进度栏的当前位置。数据类型： System.Double</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlRadioButton">
+      <summary>表示 Xaml 单选按钮控件。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlRadioButton.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlRadioButton" />类。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlRadioButton.#ctor(Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlControl)">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlRadioButton" />类。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlRadioButton.Group">
+      <summary> 获取下单选按钮存在的组。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlRadioButton.Selected">
+      <summary>获取或设置单选按钮的选定的状态。</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlRadioButton.PropertyNames">
+      <summary>包含属性名称的 XamlRadioButton。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlRadioButton.PropertyNames.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlRadioButton.PropertyNames" />类。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlRadioButton.PropertyNames.Group">
+      <summary> 获取下单选按钮存在的组。数据类型：Microsoft.VisualStudio.TestTools.UITesting.UITestControl </summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlRadioButton.PropertyNames.Selected">
+      <summary>获取或设置单选按钮的选定的状态。数据类型： System.Boolean</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlSemanticZoom">
+      <summary> 表示 XAML SemanticZoom 控件。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlSemanticZoom.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlSemanticZoom" />类。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlSemanticZoom.#ctor(Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlControl)">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlSemanticZoom" />类。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlSemanticZoom.ToggleActiveView">
+      <summary> 切换一个语义缩放控件的事件视图。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlSemanticZoom.ZoomedIn">
+      <summary> 获取或设置一个语义缩放控件的当前视图状态。</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlSemanticZoom.PropertyNames"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlSemanticZoom.PropertyNames.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlSemanticZoom.PropertyNames" />类。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlSemanticZoom.PropertyNames.ZoomedIn">
+      <summary> 获取或设置 SemanticZoom 控件的当前视图状态。数据类型： System.Boolean</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlSlider">
+      <summary>表示一个 Xaml 的滑块。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlSlider.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlSlider" />类。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlSlider.#ctor(Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlControl)">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlSlider" />类。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlSlider.LargeChange">
+      <summary>，在滑块由大型距离中时，将获取位置更改。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlSlider.MaximumPosition">
+      <summary>获取滑块上允许的最大位置。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlSlider.MinimumPosition">
+      <summary>获取滑块上允许的最小位置。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlSlider.Position">
+      <summary>获取或设置滑块上的位置。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlSlider.PositionAsString">
+      <summary> 获取或设置在滑块的位置指定为字符串。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlSlider.SmallChange">
+      <summary>，在滑块由一个小的距离中时，将获取位置更改。</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlSlider.PropertyNames">
+      <summary> 包含属性名称共有的所有 XAML 控件。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlSlider.PropertyNames.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlSlider.PropertyNames" />类。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlSlider.PropertyNames.LargeChange">
+      <summary>，在滑块由大型距离中时，将获取位置更改。数据类型： System.Double</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlSlider.PropertyNames.MaximumPosition">
+      <summary>获取滑块上允许的最大位置。数据类型： System.Double</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlSlider.PropertyNames.MinimumPosition">
+      <summary>获取滑块上允许的最小位置。数据类型： System.Double</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlSlider.PropertyNames.Position">
+      <summary>获取或设置滑块上的位置。数据类型： System.Double</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlSlider.PropertyNames.PositionAsString">
+      <summary> 获取或设置在滑块的位置指定为字符串。数据类型： System.String</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlSlider.PropertyNames.SmallChange">
+      <summary>，在滑块由一个小的距离中时，将获取位置更改。数据类型： System.Double</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlText">
+      <summary>表示一个 Xaml 文本控件。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlText.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlText" />类。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlText.#ctor(Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlControl)">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlText" />类。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlText.DisplayText">
+      <summary>获取文本控件的显示文本</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlText.PropertyNames"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlText.PropertyNames.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlText.PropertyNames" />类。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlText.PropertyNames.DisplayText">
+      <summary> 获取文本控件中显示文本数据类型：System.String </summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlToggleButton">
+      <summary> 表示 XAML 切换按钮控件。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlToggleButton.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlToggleButton" />类。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlToggleButton.#ctor(Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlControl)">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlToggleButton" />类。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlToggleButton.DisplayText">
+      <summary> 获取切换按钮的显示文本。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlToggleButton.Indeterminate">
+      <summary>获取或设置切换按钮的不确定状态。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlToggleButton.Pressed">
+      <summary>获取或设置按下的切换按钮的状态。</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlToggleButton.PropertyNames">
+      <summary>包含属性名称的 XamlToggleButton。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlToggleButton.PropertyNames.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlToggleButton.PropertyNames" />类。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlToggleButton.PropertyNames.DisplayText">
+      <summary> 获取切换按钮的显示文本。数据类型： System.String</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlToggleButton.PropertyNames.Indeterminate">
+      <summary>获取或设置切换按钮的不确定状态。数据类型： System.Boolean</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlToggleButton.PropertyNames.Pressed">
+      <summary>获取或设置按下的切换按钮的状态。数据类型： System.Boolean</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlToggleSwitch">
+      <summary> 表示 XAML 切换开关控件。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlToggleSwitch.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlToggleSwitch" />类。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlToggleSwitch.#ctor(Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlControl)">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlToggleSwitch" />类。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlToggleSwitch.DisplayText">
+      <summary>获取切换开关的显示的文本。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlToggleSwitch.IsOn">
+      <summary> 获取或设置切换开关的按下状态。</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlToggleSwitch.PropertyNames">
+      <summary>包含属性名称的 XamlToggleSwitch。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlToggleSwitch.PropertyNames.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlToggleSwitch.PropertyNames" />类。</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlToggleSwitch.PropertyNames.DisplayText">
+      <summary>获取切换开关的显示的文本。数据类型： System.String</summary>
+    </member>
+    <member name="F:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlToggleSwitch.PropertyNames.IsOn">
+      <summary> 获取或设置切换开关的状态。数据类型： System.Boolean</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlWebView">
+      <summary>表示一个 XamlWebView 控件。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlWebView.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlWebView" />类。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlWebView.#ctor(Microsoft.VisualStudio.TestTools.UITesting.UITestControl)">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlWebView" />类。</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlWebView.PropertyNames">
+      <summary> 包含 XamlWebView 的属性名称 </summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlWebView.PropertyNames.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlWebView.PropertyNames" />类。</summary>
+    </member>
+    <member name="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlWindow"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlWindow.#ctor">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlWindow" />类。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlWindow.#ctor(Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlControl)">
+      <summary>初始化新实例的  <see cref="T:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlWindow" />类。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlWindow.Close">
+      <summary>将关闭相关的窗口。</summary>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlWindow.CloseOnPlaybackCleanup">
+      <summary> 获取或设置是否自动关闭 ApplicationControl 在播放清除。</summary>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlWindow.CopyFrom(Microsoft.VisualStudio.TestTools.UITesting.UITestControl)"></member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlWindow.Find">
+      <summary> 查找 XamlWindow。</summary>
+      <exception cref="T:Microsoft.VisualStudio.TestTools.UITest.Extension.UITestControlNotAvailableException"> 如果窗口不可用或无效 </exception>
+      <exception cref="T:Microsoft.VisualStudio.TestTools.UITest.Extension.UITestControlNotFoundException"> 如果窗口未找到具有特定搜索属性 </exception>
+    </member>
+    <member name="M:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlWindow.Launch(System.String)">
+      <summary> 生成 XAML 应用程序使用给定的程序包姓，就好像该应用程序不在运行/挂起的状态，即使是。</summary>
+      <returns>使用 XAML 应用程序相对应的 XamlWindow</returns>
+      <param name="appPackageFamilyName">包 Windows 应用程序存储应用程序的姓</param>
+    </member>
+    <member name="P:Microsoft.VisualStudio.TestTools.UITesting.WindowsRuntimeControls.XamlWindow.Title">
+      <summary>获取窗口的标题。</summary>
+    </member>
+  </members>
+</doc>

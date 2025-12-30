@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<items>
+  <discovertitle id="discovertitle">了解 %VSSKU_INFO% 中的新增功能</discovertitle>
+  <discovertext id="discovertext">您可以通过查看以下章节在 %VSSKU_INFO% 中查找有关新功能和增强功能的信息。</discovertext>
+  <discovercommands>
+    <command>
+      <commandtype>Browse</commandtype>
+      <title id="learn_new_features_in_vs12">了解 %VSSKU_INFO% 中的新功能</title>
+      <parameter>http://go.microsoft.com/fwlink/p/?LinkId=294749&amp;clcid=%VSSPV_LCID_HEX%</parameter>
+    </command>
+    <command>
+      <commandtype>Browse</commandtype>
+      <title id="see_whatsnew_in_dotnet_45">查看 .NET Framework 4.5.1 的新增功能</title>
+      <parameter>http://go.microsoft.com/fwlink/p/?LinkId=294750&amp;clcid=%VSSPV_LCID_HEX%</parameter>
+    </command>
+    <command>
+      <commandtype>Browse</commandtype>
+      <title id="see_whatsnew_in_tfs">浏览 Team Foundation Service 的新增功能</title>
+      <parameter>http://go.microsoft.com/fwlink/p/?LinkId=294751&amp;clcid=%VSSPV_LCID_HEX%</parameter>
+    </command>
+  </discovercommands>
+  <discovernothanks id="discovernothanks">不，谢谢，以后再说。</discovernothanks>
+  <whatsnewtitle id="whatsnewtitle">Microsoft 平台的新增功能</whatsnewtitle>
+  <whatsnewcommands>
+    <command>
+      <commandtype>Browse</commandtype>
+      <image>windows8.png</image>
+      <title id="whats_new_in_win">Windows</title>
+      <parameter>http://go.microsoft.com/fwlink/p/?LinkId=294741&amp;clcid=%VSSPV_LCID_HEX%</parameter>
+    </command>
+    <command>
+      <commandtype>Browse</commandtype>
+      <image>winazure.png</image>
+      <title id="whats_new_in_winazure">Windows Azure</title>
+      <parameter>http://go.microsoft.com/fwlink/p/?LinkId=294742&amp;clcid=%VSSPV_LCID_HEX%</parameter>
+    </command>
+    <command>
+      <commandtype>Browse</commandtype>
+      <image>aspdotnet.png</image>
+      <title id="whats_new_in_aspdotnet">ASP.NET vNext 和 Web</title>
+      <parameter>http://go.microsoft.com/fwlink/p/?LinkId=294743&amp;clcid=%VSSPV_LCID_HEX%</parameter>
+    </command>
+    <command>
+      <commandtype>Browse</commandtype>
+      <image>winphone.png</image>
+      <title id="whats_new_in_winphone">Windows Phone</title>
+      <parameter>http://go.microsoft.com/fwlink/p/?LinkId=294744&amp;clcid=%VSSPV_LCID_HEX%</parameter>
+    </command>
+    <command>
+      <commandtype>Browse</commandtype>
+      <image>msoffice.png</image>
+      <title id="whats_new_in_msoffice">Microsoft Office</title>
+      <parameter>http://go.microsoft.com/fwlink/p/?LinkId=294745&amp;clcid=%VSSPV_LCID_HEX%</parameter>
+    </command>
+    <command>
+      <commandtype>Browse</commandtype>
+      <image>sharepoint.png</image>
+      <title id="whats_new_in_sharepoint">SharePoint 开发</title>
+      <parameter>http://go.microsoft.com/fwlink/p/?LinkId=294746&amp;clcid=%VSSPV_LCID_HEX%</parameter>
+    </command>
+  </whatsnewcommands>
+  <announcementsfeed>http://go.microsoft.com/fwlink/p/?LinkId=294747&amp;clcid=%VSSPV_LCID_HEX%</announcementsfeed>
+  <videorssfeed>http://go.microsoft.com/fwlink/p/?LinkId=294748&amp;clcid=%VSSPV_LCID_HEX%</videorssfeed>
+  <MoreVideosLink>http://go.microsoft.com/fwlink/p/?LinkId=294800&amp;clcid=%VSSPV_LCID_HEX%</MoreVideosLink>
+  <MoreAnnouncementsLink>http://go.microsoft.com/fwlink/p/?LinkId=294801&amp;clcid=%VSSPV_LCID_HEX%</MoreAnnouncementsLink>
+</items>

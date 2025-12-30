@@ -1,0 +1,8 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<PackageLanguagePackManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011">
+  <Metadata>
+    <Identity Id="Microsoft.LightSwitch.Extensions" Version="1.0" Language="zh-Hans" Publisher="Microsoft" />
+    <DisplayName>Microsoft LightSwitch 扩展插件</DisplayName>
+    <Description>Microsoft LightSwitch 内部扩展插件</Description>
+  </Metadata>
+</PackageLanguagePackManifest>
